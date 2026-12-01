@@ -4,7 +4,7 @@
 
 **把论文、开题报告、申报书丢给 AI，拿回一份能直接上台的 PPT。**
 
-两套技能，一套管学术汇报，一套管比赛与项目答辩。
+三套技能：一套管综合学术汇报，一套管开放获取文献精读，一套管比赛与项目答辩。
 
 </div>
 
@@ -20,6 +20,17 @@
 - **页型丰富不重样**：进展总表、问题拆解、论文框架、结果大图解读、对比表、时间轴计划等 17 种推荐页型、22 种版式，按内容自动搭配。
 - **图文比例拿捏好**：论文原图尽量完整放大，结果图配“怎么读 / 看到什么 / 说明什么”三段解读。
 - **学术语体**：标题和结论用名词化表述，没有口号、排比和“AI 味”套话，讲稿同步按同一口径写。
+
+## 开放获取文献精读：`bluewhite-paper-review-deck`
+
+组会文献汇报（Journal Club）、单篇深读与多篇各自独立精读。
+
+![bluewhite-paper-review-deck 生成效果](docs/images/paper-review-overview.jpg)
+
+- **单篇深读优先，也支持多篇独立**：8–16 页默认讲透一篇，也可按「分隔页 → 文献速览 → 精读页」放多篇且互不混杂。
+- **内置 12 套默认学术版式**：除封面/目录/速览/英中对照精读外，内置背景对比、步骤拆解、双图对照、因果闭环、全链路模型、批判评述 6 套多样版式，相邻页面自动轮换不单调。
+- **原文图表精准裁入 + 读图提示**：先核查 CC BY 等开放获取许可再裁原文图，每张数据图/机理图自带一句话「读图提示」，帮听众 3 秒抓重点。
+- **学术排版细节到位**：分点统一 `➢` 箭头，支持红字关键词、深蓝术语与局部斜体；配图清单与回填脚本完整配套。
 
 ## 比赛与项目答辩：`dachuang-ppt`
 
@@ -41,12 +52,13 @@
 
 ## 怎么用
 
-**1. 放进 AI 助手的技能目录**（两套可以只装一套）
+**1. 放进 AI 助手的技能目录**（三套可按需安装）
 
 ```bash
 git clone https://github.com/dminghao12-dotcom/bluewhite-ppt-skills.git
-cp -R bluewhite-ppt-skills/research-ppt-skill ~/.claude/skills/
-cp -R bluewhite-ppt-skills/dachuang-ppt      ~/.claude/skills/
+cp -R bluewhite-ppt-skills/research-ppt-skill          ~/.claude/skills/
+cp -R bluewhite-ppt-skills/bluewhite-paper-review-deck ~/.claude/skills/
+cp -R bluewhite-ppt-skills/dachuang-ppt                ~/.claude/skills/
 ```
 
 | 你用的是 | 放到哪里 |

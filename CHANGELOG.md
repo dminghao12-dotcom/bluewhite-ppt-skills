@@ -1,5 +1,13 @@
 # 更新记录
 
+## 2.1（2026-12-01）
+
+**新增 `bluewhite-paper-review-deck`（开源蓝白文献汇报技能）**
+- 面向开放获取论文的组会文献汇报（Journal Club），支持单篇深读（默认，8–16 页）与多篇各自独立精读。
+- 内置 12 套默认学术版式：基础 6 套（`cover / toc / divider / brief / closeread / ending`）+ 新增 6 套默认内容版式（`bgCompare / stepsFig / dualFig / ctrlFig / modelFlow / review`），并写入相邻页面轮换规则。
+- 细节优化：分点默认统一使用 `➢` 箭头；富文本新增 `<<斜体>>` 支持；所有带图版式统一支持一句话 `note`（读图提示）。
+- 修复原包 `make_hermes_md.py` 换行符语法错误及 `closeread` 无 `note` 时图片框高度溢出问题；同步更新 14 页全版式自检与 README 预览图。
+
 ## 2.0（2026-11-10）
 
 **通用**

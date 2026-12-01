@@ -1,0 +1,14 @@
+{
+  "name": "bluewhite-paper-review-deck",
+  "version": "1.0.0",
+  "description": "蓝白学术风文献汇报 PPT 生成库（开放获取论文：分隔页→文献速览→精读页）",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "pptxgenjs": "^3.12.0",
+    "jszip": "^3.10.1"
+  },
+  "scripts": {
+    "smoke": "node examples/smoke_test.js"
+  }
+}
