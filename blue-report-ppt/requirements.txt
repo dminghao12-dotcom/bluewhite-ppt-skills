@@ -1,0 +1,2 @@
+lxml>=4.9
+openpyxl>=3.0  # optional: keeps chart 'edit data' workbooks in sync

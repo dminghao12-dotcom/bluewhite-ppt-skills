@@ -1,10 +1,10 @@
 <div align="center">
 
-# 蓝白学术风 PPT 技能包
+# 蓝白 PPT 技能包
 
-**把论文、开题报告、申报书丢给 AI，直接拿回一份能上台的原生可编辑 PPT。**
+**四套技能，生成可编辑的 PowerPoint。**
 
-覆盖「开放获取文献精读 / 综合学术汇报 / 比赛与项目答辩」三大高频场景，统一蓝白学术视觉体系。
+三套用于科研汇报，覆盖文献精读、学术汇报和项目答辩。一套用于工作汇报，覆盖述职、复盘和工作计划。
 
 </div>
 
@@ -18,17 +18,17 @@
 >
 > 如果只想装其中一套，把「全部」替换成对应技能名即可。
 
-### 三套技能怎么选？
+## 科研汇报（3 套）
 
 | 技能 | 适用场景 | 核心特点 |
 |---|---|---|
-| **`bluewhite-paper-review-deck`**（最新） | 组会文献汇报（Journal Club）、单篇深读、多篇各自独立精读 | 内置 12 套默认多版式、开放获取原文图直裁、`➢` 箭头分点、局部斜体、全图配「读图提示」 |
+| **`bluewhite-paper-review-deck`** | 组会文献汇报（Journal Club）、单篇深读、多篇各自独立精读 | 内置 12 套默认多版式、开放获取原文图直裁、`➢` 箭头分点、局部斜体、全图配「读图提示」 |
 | **`research-ppt-skill`** | 开题、中期、毕业答辩、组会进展、综合学术报告 | 17 种页型与 22 种版式自动搭配、一页一结论、配套 Word 讲稿 |
 | **`dachuang-ppt`** | 大创、挑战杯、互联网+、学科竞赛、校级 / 省级项目答辩 | 直接套用你给的学校/赛事模板、以申报书为唯一事实来源、短时评审友好 |
 
 ---
 
-## 1. 开放获取文献精读：`bluewhite-paper-review-deck`（最新）
+### 1. 开放获取文献精读：`bluewhite-paper-review-deck`
 
 专为**组会文献汇报（Journal Club）**打造，把开放获取论文做成结构清晰、图文并茂的蓝白学术 PPT。
 
@@ -41,7 +41,7 @@
 
 ---
 
-## 2. 综合学术汇报：`research-ppt-skill`
+### 2. 综合学术汇报：`research-ppt-skill`
 
 适用于**开题、中期、毕业答辩、组会进展汇报与学术报告**。
 
@@ -54,7 +54,7 @@
 
 ---
 
-## 3. 比赛与项目答辩：`dachuang-ppt`
+### 3. 比赛与项目答辩：`dachuang-ppt`
 
 适用于**大创、挑战杯、互联网+、学科竞赛、校级 / 省级项目申报与结题答辩**。
 
@@ -66,13 +66,29 @@
 
 ---
 
-## 三套共同的默认规范
+### 科研汇报的默认规范
 
 - **每一页都是 PowerPoint 原生元素**（文本框、表格、形状、原生图表/原图），不是整页截图，打开就能直接改。
 - **投影友好字号**：正文保持 18 pt 左右，后排也看得清；内容过密时精简条目或拆页，不靠缩小字号硬塞。
 - **克制的蓝白红配色**：红字只点核心关键词，不用廉价红框色块，也不用“左侧竖条 + 大号数字”的 AI 味卡片。
 - **示意图不乱画**：流程图、机理图缺少合适素材时留出按比例定好的空图位，并输出生图提示词清单，生图后一键回填。
 - **自检后再交付**：每份稿件都会导出 PDF 并逐页渲染检查断行、重叠与裁图边界，交齐 PPTX、PDF（及配套讲稿 / 配图清单）。
+
+---
+
+## 工作汇报（1 套）
+
+### 1. 蓝色数据看板工作汇报：`blue-report-ppt`
+
+适用于**述职、试用期总结、年中和年终总结、季度复盘、晋升汇报与年度规划**。可以从汇报素材起稿，也可以把已有 PPT 调整为蓝色数据看板风格。
+
+![blue-report-ppt 15 页工作汇报样稿中的封面、数据看板、复盘和交付计划](docs/images/blue-report-overview.jpg)
+
+- **36 页模板库**覆盖封面、目录、章节页、指标看板、成果展示、问题复盘和工作计划。
+- **支持整页复用和跨页拼接**，保留模板中的形状、图标和原生图表。可以替换文字、图表数据与演讲备注。
+- **图表可以继续编辑**。安装 `openpyxl` 后，图表数据和内嵌工作簿一起更新。包内附页库索引、带网格的预览图和 JSON 示例。
+
+[工作汇报 Skill 使用说明](blue-report-ppt/README.md) · [36 页版式目录](blue-report-ppt/references/catalog.md)
 
 ---
 
@@ -85,6 +101,7 @@ git clone https://github.com/dminghao12-dotcom/bluewhite-ppt-skills.git
 cp -R bluewhite-ppt-skills/bluewhite-paper-review-deck ~/.claude/skills/
 cp -R bluewhite-ppt-skills/research-ppt-skill          ~/.claude/skills/
 cp -R bluewhite-ppt-skills/dachuang-ppt                ~/.claude/skills/
+cp -R bluewhite-ppt-skills/blue-report-ppt             ~/.claude/skills/
 ```
 
 | 你用的是 | 放到哪里 |
@@ -103,6 +120,11 @@ cp -R bluewhite-ppt-skills/dachuang-ppt                ~/.claude/skills/
   python -m pip install python-pptx python-docx lxml Pillow pymupdf numpy matplotlib
   ```
 
+- **`blue-report-ppt`**：Python 3 和 `lxml`。建议一起装上 `openpyxl`，以同步更新原生图表的内嵌工作簿。用 LibreOffice 和 poppler 渲染后可逐页预览。
+  ```bash
+  python -m pip install -r blue-report-ppt/requirements.txt
+  ```
+
 ### 直接这样跟 AI 说
 
 > 用开源蓝白文献汇报那套，把附件这篇论文做成 12 页左右的组会精读 PPT，重点讲清方法和核心图表。
@@ -110,6 +132,8 @@ cp -R bluewhite-ppt-skills/dachuang-ppt                ~/.claude/skills/
 > 帮我做开题答辩 PPT，讲 15 分钟，开题报告在附件里，学校模板只保留校徽。
 
 > 帮我做大创中期答辩，模板和申报书都在附件里，控制在 10 分钟内。
+
+> 用蓝色工作汇报那套，根据附件的季度数据和工作记录做一份 15 页左右的 PPT，包含成果、问题复盘和下季度计划。
 
 <details>
 <summary>不用 AI 助手，直接跑本地示例脚本</summary>
@@ -128,7 +152,17 @@ python ../scripts/lint.py --input demo.pptx
 # 3. 比赛答辩：7 页骨架
 cd ../../dachuang-ppt/deck-starter
 python -m deck.build2          # 输出 out/样张.pptx
+
+# 4. 工作汇报：按自带示例选页、填字和更新图表
+cd ../../blue-report-ppt
+python -m pip install -r requirements.txt
+python scripts/tpl.py pick assets/library.pptx ../work-report.pptx 1,4,6,9,11,12,18,21,25,27,33,2
+python scripts/tpl.py fill ../work-report.pptx examples/fill.json
+python scripts/tpl.py chart ../work-report.pptx examples/chart.json
+python scripts/tpl.py check ../work-report.pptx
 ```
+
+工作汇报的自带示例用于演示流程。遇到 `WIDTH WARNINGS` 时，按提示缩短相关文案并重新渲染检查。
 
 </details>
 
