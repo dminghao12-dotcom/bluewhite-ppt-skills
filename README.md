@@ -2,119 +2,138 @@
 
 # 蓝白学术风 PPT 技能包
 
-**把论文、开题报告、申报书丢给 AI，拿回一份能直接上台的 PPT。**
+**把论文、开题报告、申报书丢给 AI，直接拿回一份能上台的原生可编辑 PPT。**
 
-三套技能：一套管综合学术汇报，一套管开放获取文献精读，一套管比赛与项目答辩。
+覆盖「开放获取文献精读 / 综合学术汇报 / 比赛与项目答辩」三大高频场景，统一蓝白学术视觉体系。
 
 </div>
 
 > **一句话安装 / 更新（WorkBuddy、Codex、Claude Code 等通用）**
 >
-> 直接把下面这句话发给你的 AI 助手即可，首次安装和后续拉取最新版都是同一句：
+> 直接把下面这句话发给你的 AI 助手，首次安装和后续拉取最新版都用同一句：
 >
 > ```text
 > 帮我安装（或更新到最新版）这个仓库里的全部 PPT 技能，并把对应依赖装好：https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
 > ```
 >
-> 想只装某一套时，把「全部」换成技能名即可（如 `research-ppt-skill`、`bluewhite-paper-review-deck` 或 `dachuang-ppt`）。
+> 如果只想装其中一套，把「全部」替换成对应技能名即可。
+
+### 三套技能怎么选？
+
+| 技能 | 适用场景 | 核心特点 |
+|---|---|---|
+| **`bluewhite-paper-review-deck`**（最新） | 组会文献汇报（Journal Club）、单篇深读、多篇各自独立精读 | 内置 12 套默认多版式、开放获取原文图直裁、`➢` 箭头分点、局部斜体、全图配「读图提示」 |
+| **`research-ppt-skill`** | 开题、中期、毕业答辩、组会进展、综合学术报告 | 17 种页型与 22 种版式自动搭配、一页一结论、配套 Word 讲稿 |
+| **`dachuang-ppt`** | 大创、挑战杯、互联网+、学科竞赛、校级 / 省级项目答辩 | 直接套用你给的学校/赛事模板、以申报书为唯一事实来源、短时评审友好 |
 
 ---
 
-## 学术场景：`research-ppt-skill`
+## 1. 开放获取文献精读：`bluewhite-paper-review-deck`（最新）
 
-开题、中期、毕业答辩、组会进展、文献汇报、学术报告。
+专为**组会文献汇报（Journal Club）**打造，把开放获取论文做成结构清晰、图文并茂的蓝白学术 PPT。
+
+![bluewhite-paper-review-deck 生成效果](docs/images/paper-review-overview.jpg)
+
+- **单篇深读优先，也支持多篇独立**：8–16 页默认围绕一篇论文从背景、机制、实验因果到评述完整讲透；提供多篇论文时自动按「分隔页 → 文献速览 → 精读页」独立成章，互不混杂。
+- **内置 12 套默认学术版式，相邻页面不重样**：除封面、目录、速览、英中对照精读外，内置**背景对比、步骤拆解、双图对照、因果闭环、全链路模型、批判评述** 6 套内容版式，按论证逻辑自动轮换。
+- **原文图表精准裁入 + 读图提示**：先核查 CC BY 等开放获取许可再裁原图，每张数据图 / 机理图统一配一句「读图提示」，帮听众 3 秒抓住坐标轴与核心对比。
+- **学术排版细节到位**：分点统一 `➢` 箭头，支持红字关键词、深蓝术语与局部斜体（基因名、英文术语、统计量）；配套配图任务清单与无损回填脚本。
+
+---
+
+## 2. 综合学术汇报：`research-ppt-skill`
+
+适用于**开题、中期、毕业答辩、组会进展汇报与学术报告**。
 
 ![research-ppt-skill 生成效果](docs/images/research-scenes-overview.jpg)
 
 - **一页只讲一件事**：页顶一句判断，中间是图、表和分点，页底一句结论，评委扫一眼就知道这页想说什么。
 - **页型丰富不重样**：进展总表、问题拆解、论文框架、结果大图解读、对比表、时间轴计划等 17 种推荐页型、22 种版式，按内容自动搭配。
-- **图文比例拿捏好**：论文原图尽量完整放大，结果图配“怎么读 / 看到什么 / 说明什么”三段解读。
-- **学术语体**：标题和结论用名词化表述，没有口号、排比和“AI 味”套话，讲稿同步按同一口径写。
+- **图文比例拿捏好**：论文原图尽量完整放大，结果图配「怎么读 / 看到什么 / 说明什么」三段解读。
+- **学术语体**：标题和结论用名词化表述，拒绝口号、排比和“AI 味”套话，同步生成逐页讲稿。
 
-## 开放获取文献精读：`bluewhite-paper-review-deck`
+---
 
-组会文献汇报（Journal Club）、单篇深读与多篇各自独立精读。
+## 3. 比赛与项目答辩：`dachuang-ppt`
 
-![bluewhite-paper-review-deck 生成效果](docs/images/paper-review-overview.jpg)
-
-- **单篇深读优先，也支持多篇独立**：8–16 页默认讲透一篇，也可按「分隔页 → 文献速览 → 精读页」放多篇且互不混杂。
-- **内置 12 套默认学术版式**：除封面/目录/速览/英中对照精读外，内置背景对比、步骤拆解、双图对照、因果闭环、全链路模型、批判评述 6 套多样版式，相邻页面自动轮换不单调。
-- **原文图表精准裁入 + 读图提示**：先核查 CC BY 等开放获取许可再裁原文图，每张数据图/机理图自带一句话「读图提示」，帮听众 3 秒抓重点。
-- **学术排版细节到位**：分点统一 `➢` 箭头，支持红字关键词、深蓝术语与局部斜体；配图清单与回填脚本完整配套。
-
-## 比赛与项目答辩：`dachuang-ppt`
-
-大创、挑战杯、互联网+、学科竞赛、校级 / 省级项目申报与结题答辩。
+适用于**大创、挑战杯、互联网+、学科竞赛、校级 / 省级项目申报与结题答辩**。
 
 ![dachuang-ppt 生成效果](docs/images/dachuang-overview.jpg)
 
-- **套你的模板**：在你给的学校或赛事模板上改，封面、目录、结束页原样保留风格；没有模板就用自带的蓝白模板。
-- **短时评审友好**：通常 20 页以内、10 分钟左右，页数按答辩时长定，申报书是唯一内容来源，不编数据。
-- **版面规整**：蓝色判断句开头、深蓝结论条收尾，分点带 ➤ 箭头和悬挂缩进，表格、卡片、指标一目了然。
+- **直接套你的模板**：在你给的学校或赛事模板上增量修改，封面、目录、结束页原样保留风格；没有模板就用自带的蓝白模板。
+- **短时评审友好**：通常 20 页以内、10 分钟左右，页数按答辩时长定，申报书是唯一事实来源，不编数据。
+- **版面规整**：蓝色判断句开头、深蓝结论条收尾，分点带 `➢` 箭头和悬挂缩进，表格、卡片、指标一目了然。
 
-## 两套共同的默认规则
+---
 
-- **正文 18 pt**，投影坐在后排也看得清；放不下就压缩条目或拆页，不缩小字号硬塞。
-- **每一页都是 PowerPoint 原生元素**（文字框、表格、形状），不是截图，打开就能改。
-- **红色只点关键词**，一页最多 4 处；不用红框色块，也不用“左侧竖条 + 大号数字”的卡片。
-- **示意图不乱画**：流程图、机理图没有合适的素材时留出空图位，并写好生图提示词，交给网页端 ChatGPT 等工具生成后再填进去。
-- **一次交齐**：PPTX、PDF、逐页对应的 Word 讲稿。
+## 三套共同的默认规范
 
-## 怎么用
+- **每一页都是 PowerPoint 原生元素**（文本框、表格、形状、原生图表/原图），不是整页截图，打开就能直接改。
+- **投影友好字号**：正文保持 18 pt 左右，后排也看得清；内容过密时精简条目或拆页，不靠缩小字号硬塞。
+- **克制的蓝白红配色**：红字只点核心关键词，不用廉价红框色块，也不用“左侧竖条 + 大号数字”的 AI 味卡片。
+- **示意图不乱画**：流程图、机理图缺少合适素材时留出按比例定好的空图位，并输出生图提示词清单，生图后一键回填。
+- **自检后再交付**：每份稿件都会导出 PDF 并逐页渲染检查断行、重叠与裁图边界，交齐 PPTX、PDF（及配套讲稿 / 配图清单）。
 
-**1. 放进 AI 助手的技能目录**（三套可按需安装）
+---
+
+## 手动安装与用法参考
+
+如果不想用开头的「一句话安装」，也可以手动克隆并复制到对应助手的技能目录：
 
 ```bash
 git clone https://github.com/dminghao12-dotcom/bluewhite-ppt-skills.git
-cp -R bluewhite-ppt-skills/research-ppt-skill          ~/.claude/skills/
 cp -R bluewhite-ppt-skills/bluewhite-paper-review-deck ~/.claude/skills/
+cp -R bluewhite-ppt-skills/research-ppt-skill          ~/.claude/skills/
 cp -R bluewhite-ppt-skills/dachuang-ppt                ~/.claude/skills/
 ```
 
 | 你用的是 | 放到哪里 |
 |---|---|
-| WorkBuddy / Codex | 直接发上面的「一句话安装 / 更新」，或放到对应的 `skills/` 目录 |
+| WorkBuddy / Codex | 直接发开头的「一句话安装 / 更新」，或放到对应的 `skills/` 目录 |
 | Claude Code | `~/.claude/skills/`（或项目里的 `.claude/skills/`） |
 | Claude 网页 / 桌面应用 | 把单个技能文件夹压成 zip，在设置的技能页上传 |
 | Hermes Agent | `~/.hermes/skills/productivity/` |
 | 其他支持 `SKILL.md` 的助手 | 放进它的技能目录，或让它先读 `SKILL.md` |
 
-**2. 装依赖**：Python 3.10+，另需 LibreOffice（导出 PDF 和预览用）
+### 依赖说明
 
-```bash
-python -m pip install python-pptx python-docx lxml Pillow pymupdf numpy matplotlib
-```
+- **`bluewhite-paper-review-deck`**：Node.js（`pptxgenjs`、`jszip`）+ Python 3（`python-pptx`、`Pillow`）+ LibreOffice + poppler，在目录内执行 `bash install.sh` 即可自动装齐并自检。
+- **`research-ppt-skill` / `dachuang-ppt`**：Python 3.10+ + LibreOffice：
+  ```bash
+  python -m pip install python-pptx python-docx lxml Pillow pymupdf numpy matplotlib
+  ```
 
-**3. 直接跟 AI 助手说**
+### 直接这样跟 AI 说
 
-> 帮我做开题答辩 PPT，讲 15 分钟，开题报告在附件里，学校模板只要用校徽。
+> 用开源蓝白文献汇报那套，把附件这篇论文做成 12 页左右的组会精读 PPT，重点讲清方法和核心图表。
 
-> 用这篇论文做一次组会文献汇报，12 页左右，重点讲方法和 Fig. 3。
+> 帮我做开题答辩 PPT，讲 15 分钟，开题报告在附件里，学校模板只保留校徽。
 
-> 帮我做大创中期答辩，模板和申报书都在附件里，10 分钟。
-
-它会先问清场合、时长、署名和材料，给出逐页大纲（每页写明页型和图位大小），再生成、自检、逐页看渲染图，最后交给你 PPTX、PDF 和 Word 讲稿。
+> 帮我做大创中期答辩，模板和申报书都在附件里，控制在 10 分钟内。
 
 <details>
-<summary>不用 AI 助手，直接跑脚本</summary>
+<summary>不用 AI 助手，直接跑本地示例脚本</summary>
 
 ```bash
-# 学术场景：用自带示例生成
-cd research-ppt-skill/assets
+# 1. 文献精读：跑 14 页全版式自检
+cd bluewhite-paper-review-deck
+bash install.sh
+bash bluedeck/render.sh examples/smoke_out.pptx
+
+# 2. 综合学术：用自带示例生成
+cd ../research-ppt-skill/assets
 python ../scripts/dense_deck.py --content scenes-demo.json --output demo.pptx
 python ../scripts/lint.py --input demo.pptx
 
-# 比赛答辩：7 页骨架（回到仓库根目录再进）
+# 3. 比赛答辩：7 页骨架
 cd ../../dachuang-ppt/deck-starter
 python -m deck.build2          # 输出 out/样张.pptx
 ```
-
-写自己的稿子时，复制 `research-ppt-skill/assets/page-types.json` 里的页型骨架，只替换文字和图片。
 
 </details>
 
 ---
 
 <div align="center">
-<sub>示例页面均为技能包实际生成，内容与数据为演示用；示例中的校徽请换成你自己单位的。安装细节见各技能的 <code>INSTALL.md</code>，更新记录见 <a href="CHANGELOG.md">CHANGELOG.md</a>。MIT 许可。</sub>
+<sub>示例页面均为技能包实际生成，内容与数据为演示用；示例中的校徽请换成你自己单位的。安装细节见各技能目录内文档，更新记录见 <a href="CHANGELOG.md">CHANGELOG.md</a>。MIT 许可。</sub>
 </div>
