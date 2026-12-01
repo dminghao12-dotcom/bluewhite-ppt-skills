@@ -8,6 +8,16 @@
 
 </div>
 
+> **一句话安装 / 更新（WorkBuddy、Codex、Claude Code 等通用）**
+>
+> 直接把下面这句话发给你的 AI 助手即可，首次安装和后续拉取最新版都是同一句：
+>
+> ```text
+> 帮我安装（或更新到最新版）这个仓库里的全部 PPT 技能，并把对应依赖装好：https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
+> ```
+>
+> 想只装某一套时，把「全部」换成技能名即可（如 `research-ppt-skill`、`bluewhite-paper-review-deck` 或 `dachuang-ppt`）。
+
 ---
 
 ## 学术场景：`research-ppt-skill`
@@ -63,10 +73,11 @@ cp -R bluewhite-ppt-skills/dachuang-ppt                ~/.claude/skills/
 
 | 你用的是 | 放到哪里 |
 |---|---|
+| WorkBuddy / Codex | 直接发上面的「一句话安装 / 更新」，或放到对应的 `skills/` 目录 |
 | Claude Code | `~/.claude/skills/`（或项目里的 `.claude/skills/`） |
 | Claude 网页 / 桌面应用 | 把单个技能文件夹压成 zip，在设置的技能页上传 |
 | Hermes Agent | `~/.hermes/skills/productivity/` |
-| Codex 等其他支持 `SKILL.md` 的助手 | 放进它的技能目录，或让它先读 `SKILL.md` |
+| 其他支持 `SKILL.md` 的助手 | 放进它的技能目录，或让它先读 `SKILL.md` |
 
 **2. 装依赖**：Python 3.10+，另需 LibreOffice（导出 PDF 和预览用）
 
