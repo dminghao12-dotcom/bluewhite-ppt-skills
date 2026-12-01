@@ -145,3 +145,5 @@
 <div align="center">
 <sub>示例页面均为技能包实际生成，内容与数据为演示用；示例中的校徽请换成你自己单位的。安装细节见各技能目录内文档，更新记录见 <a href="CHANGELOG.md">CHANGELOG.md</a>。MIT 许可。</sub>
 </div>
+
+skill更新时间：每个月1号
