@@ -18,6 +18,26 @@
 >
 > 如果只想装其中一套，把「全部」替换成对应技能名即可。
 
+## 安装后怎么用
+
+把素材发给 AI 助手，在同一条消息里说明汇报场景、页数或时长。有指定模板时，可以一起发。
+
+### 科研场景
+
+- **组会文献精读**（`bluewhite-paper-review-deck`）
+  > 用蓝白文献精读 Skill，把附件论文做成 12 页组会 PPT，重点讲清研究问题、核心图表和局限。
+- **开题、中期、毕业答辩或进展汇报**（`research-ppt-skill`）
+  > 用综合学术汇报 Skill，根据附件里的开题报告和学校模板，做一份 15 分钟的答辩 PPT，配逐页讲稿。
+- **大创、竞赛或项目答辩**（`dachuang-ppt`）
+  > 用项目答辩 Skill，依据附件里的申报书和赛事模板，做一份 10 分钟的大创中期答辩 PPT。
+
+### 工作场景
+
+- **根据工作材料新建 PPT**
+  > 用蓝色工作汇报 Skill，把附件里的季度数据和工作记录做成约 15 页的 PPT，包含主要成果、问题复盘和下季度计划。
+- **重排已有 PPT**
+  > 用蓝色工作汇报 Skill，把附件里的述职 PPT 改成蓝色数据看板风格，保留原数据和演讲备注。
+
 ## 科研汇报（3 套）
 
 | 技能 | 适用场景 | 核心特点 |
@@ -82,89 +102,43 @@
 
 适用于**述职、试用期总结、年中和年终总结、季度复盘、晋升汇报与年度规划**。可以从汇报素材起稿，也可以把已有 PPT 调整为蓝色数据看板风格。
 
-![blue-report-ppt 15 页工作汇报样稿中的封面、数据看板、复盘和交付计划](docs/images/blue-report-overview.jpg)
+#### 15 页工作汇报样稿
+
+点击缩略图可查看大图。
+
+<table>
+  <tr>
+    <td align="center"><a href="docs/images/blue-report/01.jpg"><img src="docs/images/blue-report/01.jpg" width="320" alt="01 · 封面"></a><br>01 · 封面</td>
+    <td align="center"><a href="docs/images/blue-report/02.jpg"><img src="docs/images/blue-report/02.jpg" width="320" alt="02 · 目录"></a><br>02 · 目录</td>
+    <td align="center"><a href="docs/images/blue-report/03.jpg"><img src="docs/images/blue-report/03.jpg" width="320" alt="03 · 交付回顾"></a><br>03 · 交付回顾</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/images/blue-report/04.jpg"><img src="docs/images/blue-report/04.jpg" width="320" alt="04 · 交付范围"></a><br>04 · 交付范围</td>
+    <td align="center"><a href="docs/images/blue-report/05.jpg"><img src="docs/images/blue-report/05.jpg" width="320" alt="05 · 页库构成"></a><br>05 · 页库构成</td>
+    <td align="center"><a href="docs/images/blue-report/06.jpg"><img src="docs/images/blue-report/06.jpg" width="320" alt="06 · 交付清单"></a><br>06 · 交付清单</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/images/blue-report/07.jpg"><img src="docs/images/blue-report/07.jpg" width="320" alt="07 · 方案亮点"></a><br>07 · 方案亮点</td>
+    <td align="center"><a href="docs/images/blue-report/08.jpg"><img src="docs/images/blue-report/08.jpg" width="320" alt="08 · 制作流程"></a><br>08 · 制作流程</td>
+    <td align="center"><a href="docs/images/blue-report/09.jpg"><img src="docs/images/blue-report/09.jpg" width="320" alt="09 · 区块复用方法"></a><br>09 · 区块复用方法</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/images/blue-report/10.jpg"><img src="docs/images/blue-report/10.jpg" width="320" alt="10 · 问题复盘"></a><br>10 · 问题复盘</td>
+    <td align="center"><a href="docs/images/blue-report/11.jpg"><img src="docs/images/blue-report/11.jpg" width="320" alt="11 · 模板验收要点"></a><br>11 · 模板验收要点</td>
+    <td align="center"><a href="docs/images/blue-report/12.jpg"><img src="docs/images/blue-report/12.jpg" width="320" alt="12 · 发布计划"></a><br>12 · 发布计划</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/images/blue-report/13.jpg"><img src="docs/images/blue-report/13.jpg" width="320" alt="13 · 交付安排"></a><br>13 · 交付安排</td>
+    <td align="center"><a href="docs/images/blue-report/14.jpg"><img src="docs/images/blue-report/14.jpg" width="320" alt="14 · 发布检查清单"></a><br>14 · 发布检查清单</td>
+    <td align="center"><a href="docs/images/blue-report/15.jpg"><img src="docs/images/blue-report/15.jpg" width="320" alt="15 · 结束页"></a><br>15 · 结束页</td>
+  </tr>
+</table>
 
 - **36 页模板库**覆盖封面、目录、章节页、指标看板、成果展示、问题复盘和工作计划。
 - **支持整页复用和跨页拼接**，保留模板中的形状、图标和原生图表。可以替换文字、图表数据与演讲备注。
 - **图表可以继续编辑**。安装 `openpyxl` 后，图表数据和内嵌工作簿一起更新。包内附页库索引、带网格的预览图和 JSON 示例。
 
 [工作汇报 Skill 使用说明](blue-report-ppt/README.md) · [36 页版式目录](blue-report-ppt/references/catalog.md)
-
----
-
-## 手动安装与用法参考
-
-如果不想用开头的「一句话安装」，也可以手动克隆并复制到对应助手的技能目录：
-
-```bash
-git clone https://github.com/dminghao12-dotcom/bluewhite-ppt-skills.git
-cp -R bluewhite-ppt-skills/bluewhite-paper-review-deck ~/.claude/skills/
-cp -R bluewhite-ppt-skills/research-ppt-skill          ~/.claude/skills/
-cp -R bluewhite-ppt-skills/dachuang-ppt                ~/.claude/skills/
-cp -R bluewhite-ppt-skills/blue-report-ppt             ~/.claude/skills/
-```
-
-| 你用的是 | 放到哪里 |
-|---|---|
-| WorkBuddy / Codex | 直接发开头的「一句话安装 / 更新」，或放到对应的 `skills/` 目录 |
-| Claude Code | `~/.claude/skills/`（或项目里的 `.claude/skills/`） |
-| Claude 网页 / 桌面应用 | 把单个技能文件夹压成 zip，在设置的技能页上传 |
-| Hermes Agent | `~/.hermes/skills/productivity/` |
-| 其他支持 `SKILL.md` 的助手 | 放进它的技能目录，或让它先读 `SKILL.md` |
-
-### 依赖说明
-
-- **`bluewhite-paper-review-deck`**：Node.js（`pptxgenjs`、`jszip`）+ Python 3（`python-pptx`、`Pillow`）+ LibreOffice + poppler，在目录内执行 `bash install.sh` 即可自动装齐并自检。
-- **`research-ppt-skill` / `dachuang-ppt`**：Python 3.10+ + LibreOffice：
-  ```bash
-  python -m pip install python-pptx python-docx lxml Pillow pymupdf numpy matplotlib
-  ```
-
-- **`blue-report-ppt`**：Python 3 和 `lxml`。建议一起装上 `openpyxl`，以同步更新原生图表的内嵌工作簿。用 LibreOffice 和 poppler 渲染后可逐页预览。
-  ```bash
-  python -m pip install -r blue-report-ppt/requirements.txt
-  ```
-
-### 直接这样跟 AI 说
-
-> 用开源蓝白文献汇报那套，把附件这篇论文做成 12 页左右的组会精读 PPT，重点讲清方法和核心图表。
-
-> 帮我做开题答辩 PPT，讲 15 分钟，开题报告在附件里，学校模板只保留校徽。
-
-> 帮我做大创中期答辩，模板和申报书都在附件里，控制在 10 分钟内。
-
-> 用蓝色工作汇报那套，根据附件的季度数据和工作记录做一份 15 页左右的 PPT，包含成果、问题复盘和下季度计划。
-
-<details>
-<summary>不用 AI 助手，直接跑本地示例脚本</summary>
-
-```bash
-# 1. 文献精读：跑 14 页全版式自检
-cd bluewhite-paper-review-deck
-bash install.sh
-bash bluedeck/render.sh examples/smoke_out.pptx
-
-# 2. 综合学术：用自带示例生成
-cd ../research-ppt-skill/assets
-python ../scripts/dense_deck.py --content scenes-demo.json --output demo.pptx
-python ../scripts/lint.py --input demo.pptx
-
-# 3. 比赛答辩：7 页骨架
-cd ../../dachuang-ppt/deck-starter
-python -m deck.build2          # 输出 out/样张.pptx
-
-# 4. 工作汇报：按自带示例选页、填字和更新图表
-cd ../../blue-report-ppt
-python -m pip install -r requirements.txt
-python scripts/tpl.py pick assets/library.pptx ../work-report.pptx 1,4,6,9,11,12,18,21,25,27,33,2
-python scripts/tpl.py fill ../work-report.pptx examples/fill.json
-python scripts/tpl.py chart ../work-report.pptx examples/chart.json
-python scripts/tpl.py check ../work-report.pptx
-```
-
-工作汇报的自带示例用于演示流程。遇到 `WIDTH WARNINGS` 时，按提示缩短相关文案并重新渲染检查。
-
-</details>
 
 ---
 
