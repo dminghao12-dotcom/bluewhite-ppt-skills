@@ -24,6 +24,11 @@ NS = {'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
       'rel': 'http://schemas.openxmlformats.org/package/2006/relationships'}
 
 
+def _fwd(p):
+    """OOXML part paths always use forward slashes, even when os.sep is '\\' (Windows)."""
+    return p.replace('\\', '/')
+
+
 def unzip(src):
     d = tempfile.mkdtemp(prefix='tpl_')
     zipfile.ZipFile(src).extractall(d)
@@ -37,7 +42,7 @@ def rezip(d, out):
         z.write(ct, '[Content_Types].xml')
         for root, _, files in os.walk(d):
             for f in files:
-                full = os.path.join(root, f); arc = os.path.relpath(full, d)
+                full = os.path.join(root, f); arc = _fwd(os.path.relpath(full, d))
                 if arc != '[Content_Types].xml': z.write(full, arc)
 
 
@@ -78,7 +83,7 @@ def _dup_slide(d, part):
             if t.endswith('/chart') or t.endswith('/package') or t.endswith('/oleObject'):
                 tgt = os.path.normpath(os.path.join(folder, r.get('Target')))
                 np_ = _copy_part(d, d, tgt, ct, ct, copied)
-                r.set('Target', os.path.relpath(np_, folder))
+                r.set('Target', _fwd(os.path.relpath(np_, folder)))
         save(rt, os.path.join(d, 'ppt', folder, '_rels', name + '.rels'))
     root = ct.getroot(); CTNS = root.nsmap[None]
     o = etree.SubElement(root, '{%s}Override' % CTNS); o.set('PartName', '/ppt/' + new)
@@ -99,19 +104,19 @@ def prune(d):
         for r in load(rp).getroot():
             if r.get('TargetMode') == 'External': continue
             t = r.get('Target')
-            tp = t.lstrip('/') if t.startswith('/') else os.path.normpath(os.path.join(os.path.dirname(part), t))
+            tp = t.lstrip('/') if t.startswith('/') else _fwd(os.path.normpath(os.path.join(os.path.dirname(part), t)))
             if tp not in reach and os.path.exists(os.path.join(d, tp)):
                 reach.add(tp); stack.append(tp)
     removed = set()
     for root, _, fs in os.walk(d):
         for f in fs:
-            rel = os.path.relpath(os.path.join(root, f), d)
+            rel = _fwd(os.path.relpath(os.path.join(root, f), d))
             if rel == '[Content_Types].xml' or '/_rels/' in '/' + rel or rel.startswith('_rels/'): continue
             if rel not in reach: os.remove(os.path.join(root, f)); removed.add(rel)
     for root, _, fs in os.walk(d):  # orphan rels
         for f in fs:
             if f.endswith('.rels') and os.path.basename(root) == '_rels':
-                owner = os.path.relpath(os.path.join(os.path.dirname(root), f[:-5]), d)
+                owner = _fwd(os.path.relpath(os.path.join(os.path.dirname(root), f[:-5]), d))
                 if owner != '.' and not os.path.exists(os.path.join(d, owner)): os.remove(os.path.join(root, f))
     ct, ctp = _ct(d)
     for o in list(ct.getroot()):
@@ -501,7 +506,7 @@ def compose(deck, lib, spec):
                                 continue
                             tgt = os.path.normpath(os.path.join(os.path.dirname(spart), r.get('Target')))
                             np_ = _copy_part(L, d, tgt, ct_src, ct_dst, copied)
-                            e.set(an, _add_rel(rels_tree, r.get('Type'), os.path.relpath(np_, os.path.dirname(part))))
+                            e.set(an, _add_rel(rels_tree, r.get('Type'), _fwd(os.path.relpath(np_, os.path.dirname(part)))))
                 spTree.append(new)
         save(tree, path); save(rels_tree, rels_path)
     save(ct_dst, ct_path)
@@ -601,7 +606,7 @@ def check(deck):
     defs = {o.get('Extension', '').lower() for o in ct.getroot() if o.tag.endswith('Default')}
     for root, _, fs in os.walk(d):
         for f in fs:
-            full = os.path.join(root, f); rel = os.path.relpath(full, d)
+            full = os.path.join(root, f); rel = _fwd(os.path.relpath(full, d))
             if f.endswith('.xml') or f.endswith('.rels'):
                 try: load(full)
                 except Exception as e: errs.append(f'bad xml {rel}: {e}')
@@ -611,7 +616,7 @@ def check(deck):
                 owner_dir = os.path.dirname(os.path.dirname(rel))
                 for r in load(full).getroot():
                     if r.get('TargetMode') == 'External': continue
-                    t = r.get('Target'); tp = t.lstrip('/') if t.startswith('/') else os.path.normpath(os.path.join(owner_dir, t))
+                    t = r.get('Target'); tp = t.lstrip('/') if t.startswith('/') else _fwd(os.path.normpath(os.path.join(owner_dir, t)))
                     if not os.path.exists(os.path.join(d, tp)): errs.append(f'missing target {tp} (from {rel})')
     for o in over:
         if not os.path.exists(os.path.join(d, o)): errs.append(f'override without part: {o}')
