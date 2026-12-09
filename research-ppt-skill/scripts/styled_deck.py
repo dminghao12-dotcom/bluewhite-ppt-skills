@@ -341,26 +341,35 @@ def figure(slide, definition, x, y, width, height):
                 outline._element.remove(style)
             outline.name = '图框-' + label
     else:
-        # Visible frame + prompt text stay as ordinary shapes (empty placeholders are hidden
+        # Visible frame + size/ratio hint stay as ordinary shapes (empty placeholders are hidden
         # in slide show/export); a transparent picture placeholder on top takes insert_picture.
-        frame = box(slide, x, y, width, height, GRAY, line='A9C0DA')
+        frame = box(slide, x, y, width, height, 'EEF3FB', line='8FA8CC')
         frame.name = '图位-' + label
+        ln = frame.line._get_or_add_ln()
+        dash = OxmlElement('a:prstDash')
+        dash.set('val', 'dash')
+        ln.append(dash)
         tf = frame.text_frame
         tf.vertical_anchor = MSO_ANCHOR.MIDDLE
         tf.word_wrap = True
-        tf.text = '预留图位\n' + label
-        for paragraph in tf.paragraphs:
+        raw_ratio = width / max(height, 0.1)
+        aspect_txt = definition.get('aspect') or ('16:9' if abs(raw_ratio - 16 / 9) < 0.12 else ('4:3' if abs(raw_ratio - 4 / 3) < 0.1 else f'{raw_ratio:.1f}:1'))
+        tier = '大图' if (width >= 6.0 or height >= 3.6) else ('中图' if width >= 3.2 else '小图')
+        hint = definition.get('placeholder_hint') or f'按 images/{label}.prompt.md 生图后替换'
+        tf.text = f'预留图位：{label}\n{tier} · 建议 {aspect_txt}（{width:.1f}×{height:.1f} in）\n{hint}'
+        for idx_p, paragraph in enumerate(tf.paragraphs):
             paragraph.alignment = PP_ALIGN.CENTER
-            paragraph.space_after = Pt(6)
+            paragraph.space_after = Pt(3 if height < 2.2 else 5)
             props = paragraph._p.get_or_add_pPr()
             props.set('marL', '0')
             props.set('indent', '0')
             props.append(OxmlElement('a:buNone'))
+            sz = 12 if height < 2.2 else (13 if idx_p == 0 else 12)
             for run in paragraph.runs:
                 run.font.name = 'Arial'
-                run.font.size = Pt(14)
-                run.font.bold = False
-                run.font.color.rgb = RGBColor.from_string('687D93')
+                run.font.size = Pt(sz)
+                run.font.bold = (idx_p == 0)
+                run.font.color.rgb = RGBColor.from_string('3B5984' if idx_p == 0 else '647B9C')
                 ea = OxmlElement('a:ea')
                 ea.set('typeface', '微软雅黑')
                 zh_run(run._r).append(ea)

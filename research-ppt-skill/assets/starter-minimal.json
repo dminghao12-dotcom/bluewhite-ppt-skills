@@ -188,6 +188,15 @@
               "items": []
             },
             {
+              "type": "figure",
+              "file": "images/fusion.png",
+              "label": "fusion",
+              "aspect": "16:9",
+              "caption": "",
+              "weight": 1.3,
+              "prompt": "多尺度特征融合结构简图：负荷、气象、电价三路输入经时段解耦汇聚为融合特征，白底蓝灰扁平风，每框仅短标签，16:9。"
+            },
+            {
               "type": "markers",
               "items": [
                 {
@@ -197,20 +206,8 @@
                 {
                   "label": "跨能关联",
                   "text": "引入热冷滞后项"
-                },
-                {
-                  "label": "轻量推理",
-                  "text": "适配日内滚动"
                 }
               ]
-            },
-            {
-              "type": "note",
-              "text": "输入：负荷、气象与电价"
-            },
-            {
-              "type": "note",
-              "text": "输出：15 min 点预测基线"
             },
             {
               "type": "note",
@@ -227,6 +224,15 @@
               "items": []
             },
             {
+              "type": "figure",
+              "file": "images/calib.png",
+              "label": "calib",
+              "aspect": "16:9",
+              "caption": "",
+              "weight": 1.3,
+              "prompt": "自适应区间校准示意：残差分布经滑窗在线校准后上下界包络收窄，白底蓝灰学术风，仅简短标签，16:9。"
+            },
+            {
               "type": "markers",
               "items": [
                 {
@@ -236,20 +242,8 @@
                 {
                   "label": "在线更新",
                   "text": "滑窗修正覆盖率"
-                },
-                {
-                  "label": "收窄带宽",
-                  "text": "压缩保守冗余"
                 }
               ]
-            },
-            {
-              "type": "note",
-              "text": "机制：分位数回归加残差"
-            },
-            {
-              "type": "note",
-              "text": "指标：覆盖率与平均带宽"
             },
             {
               "type": "note",
@@ -266,6 +260,15 @@
               "items": []
             },
             {
+              "type": "figure",
+              "file": "images/sched.png",
+              "label": "sched",
+              "aspect": "16:9",
+              "caption": "",
+              "weight": 1.3,
+              "prompt": "电热储协同调度示意：光伏、电网、储热与冷热负荷协同优化流向，白底蓝灰学术风，每节点仅 2-4 字标签，16:9。"
+            },
+            {
               "type": "markers",
               "items": [
                 {
@@ -275,20 +278,8 @@
                 {
                   "label": "错峰消纳",
                   "text": "午间储热消纳光伏"
-                },
-                {
-                  "label": "快速求解",
-                  "text": "列约束生成收敛"
                 }
               ]
-            },
-            {
-              "type": "note",
-              "text": "约束：电热功率与储能界"
-            },
-            {
-              "type": "note",
-              "text": "策略：日前启停日内修正"
             },
             {
               "type": "note",

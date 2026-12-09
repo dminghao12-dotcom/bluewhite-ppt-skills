@@ -271,15 +271,16 @@ class Deck {
     const tierName = { L: "大图", M: "中图", S: "小图" }[tier];
     const baseW = { L: 1920, M: 1600, S: 1280 }[tier];
     const px = ar ? [baseW, Math.round(baseW / R)] : { L: [1920, 1080], M: [1600, 900], S: [1280, 720] }[tier];
+    const arStr = ar ? `${R.toFixed(2)}:1` : "16:9";
     s.addText([
-      { text: `${id} · ${tierName} ${ar ? R.toFixed(2) + ":1" : "16:9"}${meta && meta.kind && meta.kind !== "gpt" ? " · " + { paper: "原文图", real: "本人提供" }[meta.kind] : ""}`, options: { bold: true, color: C.PH_TXT, fontSize: tier === "S" ? 9 : 10.5, fontFace: F, breakLine: true } },
-      { text: desc, options: { bold: false, color: "7488A6", fontSize: tier === "S" ? 8.5 : 10, fontFace: F } },
+      { text: `${id} · ${tierName} ${arStr}（${w.toFixed(1)}×${h.toFixed(1)} in）${meta && meta.kind && meta.kind !== "gpt" ? " · " + { paper: "原文图", real: "本人提供" }[meta.kind] : ""}`, options: { bold: true, color: C.PH_TXT, fontSize: tier === "S" ? 8.5 : 10, fontFace: F, breakLine: true } },
+      { text: desc, options: { bold: false, color: "7488A6", fontSize: tier === "S" ? 8 : 9.5, fontFace: F } },
     ], { x, y, w, h, shape: this.S.RECTANGLE, fill: { color: C.PH_FILL }, line: { color: C.PH_LINE, width: 1, dashType: "dash" },
       align: "center", valign: "middle", margin: 5, objectName: id, fit: "none" });
     const kind = (meta && meta.kind) || "gpt";   // gpt=AI生图 | paper=检索论文裁原图 | real=本人提供
     const e = { id, page: s._no, kind, tier, tierName, aspect: ar ? R.toFixed(3) : "16:9", px,
       x: +x.toFixed(3), y: +y.toFixed(3), w: +w.toFixed(3), h: +h.toFixed(3), desc,
-      prompt: prompt || `${desc}。科研论文插图风格，16:9 横版，白色或极浅蓝背景，主色深蓝 #0046A5、点缀红 #C8161D，干净的矢量/写实 3D 渲染，构图留白。` };
+      prompt: prompt || `${desc}。科研论文插图风格，画幅比例 ${arStr}，白色或极浅蓝背景，主色深蓝 #0046A5、点缀红 #C8161D，干净的矢量/写实 3D 渲染，构图留白。` };
     if (meta && meta.source) e.source = meta.source;   // {ref, doi, url, fig, crop}
     this.PH.push(e);
     return { x, y, w, h };

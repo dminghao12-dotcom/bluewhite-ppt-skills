@@ -425,3 +425,29 @@ def badge(slide, x, y, d, text, fill=BLUE, size=15):
     para(box.text_frame, text, size=size, color=WHITE, bold=True, first=True,
          align=PP_ALIGN.CENTER, space_after=0, line=1.0)
     return s
+
+
+def placeholder(slide, x, y, w, h, label, desc='按提示词生图后替换此占位框', aspect=None):
+    """清晰的预留图位：浅蓝底虚线框 + 标明图位名、推荐画幅比例、英寸尺寸与用途，留给用户自行生图替换。"""
+    s = shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, x, y, w, h,
+              fill='EEF3FB', line='8FA8CC', line_w=1.0, radius=0.04)
+    s.name = f'图位-{label}'
+    ln = s.line._get_or_add_ln()
+    dash = etree.SubElement(ln, qn('a:prstDash'))
+    dash.set('val', 'dash')
+    raw_r = w / max(h, 0.1)
+    ar_txt = aspect or ('16:9' if abs(raw_r - 16 / 9) < 0.12 else ('4:3' if abs(raw_r - 4 / 3) < 0.1 else f'{raw_r:.1f}:1'))
+    tier = '大图' if (w >= 5.5 or h >= 3.4) else ('中图' if w >= 3.0 else '小图')
+    box = textbox(slide, x + 0.15, y + 0.10, w - 0.30, h - 0.20,
+                  align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    box.name = f'图位说明-{label}'
+    sz_head = 13 if h >= 2.2 else 11
+    sz_sub = 11.5 if h >= 2.2 else 9.5
+    para(box.text_frame, f'预留图位：{label}', size=sz_head, color='3B5984', bold=True,
+         first=True, align=PP_ALIGN.CENTER, space_after=4, line=1.1)
+    para(box.text_frame, f'{tier} · 建议比例 {ar_txt}（{w:.1f}×{h:.1f} in）',
+         size=sz_sub, color='4E6B94', bold=True, align=PP_ALIGN.CENTER, space_after=5, line=1.15)
+    for line_t in str(desc).split('\n'):
+        para(box.text_frame, line_t, size=sz_sub, color='647B9C', bold=False,
+             align=PP_ALIGN.CENTER, space_after=2, line=1.2)
+    return s

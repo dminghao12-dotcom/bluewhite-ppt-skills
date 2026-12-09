@@ -8,7 +8,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 
 from .lib import (BLUE, BLUE_D, BLUE_L, BLUE_PALE, RED, BORDER, BG_SOFT, TXT, GRAY,
                   WHITE, FS, textbox, para, shape, card, bullets, conclude, caption,
-                  chip, arrow_right, header, judgment, rich)
+                  chip, arrow_right, header, judgment, rich, placeholder)
 
 
 # ------------------------------------------------------------------ 2.1 背景与问题
@@ -46,40 +46,31 @@ def s03(prs):
 def s05(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     header(s, '3.1', '技术路线')
-    judgment(s, '四步闭环：数据治理 → 模型构建 → 迁移适配 → 现场验证')
+    judgment(s, '四步主线：【数据治理】→【模型构建】→【迁移适配】→【现场验证】')
 
-    steps = [('① 数据治理', '清洗/对齐/缺失补全'),
-             ('② 模型构建', '机理约束 + 数据驱动'),
-             ('③ 迁移适配', '小样本微调策略'),
-             ('④ 现场验证', '实测对比 + 误差分析')]
-    x = 0.55
-    for i, (head, sub) in enumerate(steps):
-        card(s, x, 1.80, 2.72, 1.50)
-        box = textbox(s, x + 0.14, 1.88, 2.44, 1.34, align=PP_ALIGN.CENTER,
-                      anchor=MSO_ANCHOR.MIDDLE)
-        para(box.text_frame, head, size=FS['sub'], color=BLUE, bold=True, first=True,
-             align=PP_ALIGN.CENTER, space_after=3)
-        para(box.text_frame, sub, size=FS['label'], color=GRAY, align=PP_ALIGN.CENTER,
-             space_after=0, line=1.1)
-        if i < 3:
-            arrow_right(s, x + 2.80, 2.42, 0.42, 0.30, fill=BLUE_L)
-        x += 3.22
+    # 左：标准 16:9 大图占位（7.20×4.05 in），留给用户自行生图替换，不用代码色块硬拼
+    placeholder(s, 0.44, 1.74, 7.20, 4.05, '技术路线总图',
+                '内容：数据治理 → 模型构建 → 迁移适配 → 现场验证（附反馈校正）\n留给用户按 16:9 生图后直接替换',
+                aspect='16:9')
+    caption(s, 0.44, 5.84, 7.20, '图 1  项目总体技术路线示意（待生图替换）')
 
-    # 每步的关键产出
-    rows = [('交付物', ['标准化数据集', '基线模型 + 训练脚本', '迁移权重与配置', '验证报告'])]
-    box = textbox(s, 0.55, 3.50, 12.3, 1.40)
-    bullets(box.text_frame, [rich('数据治理阶段交付【标准化数据集】，指标口径与甲方对齐'),
-                             '模型构建阶段交付基线模型，误差较现有方法下降 15% 以上',
-                             '迁移适配阶段交付权重与配置，支持新场景快速上线'],
-            space_after=6)
+    # 右上：三阶段核心产出
+    card(s, 7.88, 1.74, 5.02, 2.72, ribbon='阶段交付物')
+    box = textbox(s, 8.08, 2.38, 4.64, 1.98)
+    bullets(box.text_frame, [
+        {'label': '数据治理', 'text': '对齐口径并交付标准化数据集'},
+        {'label': '模型构建', 'text': '基线误差较现有方法下降 15%'},
+        {'label': '迁移适配', 'text': '交付权重配置，支持快速上线'},
+    ], size=16, hang=0.24, space_after=6, line=1.35)
 
-    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, 0.42, 5.06, 12.48, 1.30,
-          fill=WHITE, line=BORDER, line_w=0.75, radius=0.06)
-    box = textbox(s, 0.62, 5.12, 12.08, 1.18)
-    para(box.text_frame, '关键节点', size=FS['sub'], color=BLUE, bold=True, first=True, space_after=4)
-    para(box.text_frame, [('第 1–4 月 ', GRAY, True), ('数据与方法确定　　', TXT, False),
-                          ('第 5–8 月 ', GRAY, True), ('模型开发与内测　　', TXT, False),
-                          ('第 9–12 月 ', GRAY, True), ('现场验证与结题', TXT, False)],
-         size=16, space_after=0, line=1.2)   # 一行三段放不下 18，按规则留 16
+    # 右下：关键里程碑
+    card(s, 7.88, 4.62, 5.02, 1.62, ribbon='关键时间节点')
+    box = textbox(s, 8.08, 5.20, 4.64, 0.96)
+    para(box.text_frame, [('第 1–4 月  ', BLUE, True), ('完成数据治理与方法确定', TXT, False)],
+         size=15, first=True, space_after=3, line=1.15)
+    para(box.text_frame, [('第 5–8 月  ', BLUE, True), ('模型开发与小样本内测', TXT, False)],
+         size=15, space_after=3, line=1.15)
+    para(box.text_frame, [('第 9–12 月 ', BLUE, True), ('现场验证与结题验收', TXT, False)],
+         size=15, space_after=0, line=1.15)
 
     conclude(s, '路线按【月度节点】推进，任一步延误都能在双周例会暴露')
