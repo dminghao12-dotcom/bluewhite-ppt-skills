@@ -17,13 +17,13 @@
 
 - 能读写文件、能执行命令行。
 - Python 3 和 lxml：`pip install -r requirements.txt`。openpyxl 可选，装了之后在 PowerPoint 里「编辑数据」能看到新数字。
-- 可选：LibreOffice（`soffice`）和 poppler（`pdftoppm`）。装了才能把成品渲染成图片自查，没装也能生成 PPT。
+- 可选：LibreOffice（`soffice`）和 poppler（`pdftoppm`）。装了才能把成品渲染成图片自查，没装也能生成 PPT；Windows 上如果没装 LibreOffice 但装了 PowerPoint 或 WPS，可安装 `pywin32` 通过 `python tpl.py render out.pptx` 走 COM 兜底渲染。
 
 ## 目录
 
 ```
 SKILL.md                 流程与规则（agent 读这个）
-scripts/tpl.py           唯一工具：pick / dump / fill / chart / compose / blocks / notes / notes-out / check
+scripts/tpl.py           唯一工具：pick / dump / fill / chart / compose / blocks / notes / notes-out / check / render
 assets/library.pptx      36 页页库（内嵌字体）
 assets/overview-*.jpg    页库总览缩略图
 assets/pages/Lxx.jpg     单页大图（带 1 英寸网格，用于组合时选区域）
@@ -41,4 +41,5 @@ python tpl.py fill out.pptx fill.json  # 替换文字（宽度超出会提示）
 python tpl.py chart out.pptx chart.json
 python tpl.py notes out.pptx notes.json
 python tpl.py check out.pptx
+python tpl.py render out.pptx          # 出 PDF + preview/page-*.png 自查（Windows 无 LibreOffice 时自动退回 PowerPoint/WPS COM）
 ```

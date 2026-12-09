@@ -1,5 +1,10 @@
 # 更新记录
 
+## 2.2.1（2026-12-09）
+
+- **blue-report-ppt**：修复 Windows 下因反斜杠路径导致 `.rels` 被误删以及重复页 / 跨页拼装 / 复制图表写入非法路径的问题，`check` 新增反斜杠校验；`tpl.py` 新增 `render` 子命令，支持 LibreOffice + poppler（或 PyMuPDF），并在 Windows 无 LibreOffice 时自动回退到 PowerPoint / WPS COM 导出 PDF 与逐页预览图。
+- **bluewhite-paper-review-deck**：`render.sh` 在无 LibreOffice / poppler 时新增 Windows PowerPoint / WPS COM 兜底渲染（`render_wps.py`），同步更新 `SKILL.md` 真源与 `README.md`，并补齐页码补零、Python 命令探测与非 Windows 提示优化。
+
 ## 2.2（2026-12-01）
 
 - 新增 `blue-report-ppt` 工作汇报技能。通用版内置 36 页蓝色看板模板，支持整页复用、跨页拼接，以及替换文字、原生图表数据和演讲备注。

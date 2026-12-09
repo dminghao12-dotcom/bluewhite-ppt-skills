@@ -10,11 +10,12 @@
   python tpl.py notes-out ANY.pptx OUT.json                # export speaker notes of any deck (for re-layout jobs)
   python tpl.py check DECK.pptx                            # structure check + leftover template sample copy
   python tpl.py chart DECK.pptx CHART.json                   # {"3": [{"chart":0, "cats":[...], "series":[[...],[...]]}], ...}
+  python tpl.py render DECK.pptx [OUT_DIR]                   # render PDF + page-*.png (LibreOffice, or Windows PowerPoint/WPS COM)
 
 fill rules: the paragraph keeps its first run's formatting; other runs are emptied. "" empties the paragraph.
 "a||b" keeps two runs: text before || goes to run 1, after to the LAST run (for big-number + unit pairs like "86"+"%").
 """
-import sys, os, json, re, shutil, zipfile, tempfile, copy
+import sys, os, json, re, shutil, subprocess, zipfile, tempfile, copy
 from lxml import etree
 
 NS = {'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
@@ -647,6 +648,100 @@ def check(deck):
     print('sample copy: none left' if not left else 'LEFTOVER SAMPLE COPY:\n  ' + '\n  '.join(left))
 
 
+# ---------------- render ----------------
+def _find_soffice():
+    office = shutil.which('soffice') or shutil.which('libreoffice')
+    if office:
+        return office
+    for cand in ('/Applications/LibreOffice.app/Contents/MacOS/soffice',
+                 r'C:\Program Files\LibreOffice\program\soffice.exe',
+                 r'C:\Program Files (x86)\LibreOffice\program\soffice.exe'):
+        if os.path.exists(cand):
+            return cand
+    return None
+
+
+def _render_com(src, out_dir, stem, width=1600):
+    try:
+        import win32com.client
+    except ImportError:
+        sys.exit('缺少 pywin32：python -m pip install pywin32；或安装 LibreOffice + poppler 渲染')
+    app = win32com.client.DispatchEx('PowerPoint.Application')
+    deck = None
+    try:
+        deck = app.Presentations.Open(src, ReadOnly=True, Untitled=False, WithWindow=False)
+        count = deck.Slides.Count
+        if not count:
+            sys.exit(f'{os.path.basename(src)} 里没有幻灯片')
+        sw, sh = deck.PageSetup.SlideWidth, deck.PageSetup.SlideHeight
+        height = round(width * sh / sw) if sw and sh else round(width * 9 / 16)
+        pad = len(str(count))
+        for i in range(1, count + 1):
+            deck.Slides(i).Export(os.path.join(out_dir, f'page-{i:0{pad}d}.png'), 'PNG', width, height)
+        try:
+            deck.SaveAs(os.path.join(out_dir, f'{stem}.pdf'), 32)  # ppSaveAsPDF
+        except Exception as exc:  # PDF 失败不影响逐页 PNG 自检
+            print(f'⚠ PDF 导出失败（逐页 PNG 已生成）：{exc}', file=sys.stderr)
+    finally:
+        if deck is not None:
+            try:
+                deck.Close()
+            except Exception:
+                pass
+        try:
+            app.Quit()
+        except Exception:
+            pass
+    return count
+
+
+def render(deck, out_dir=None):
+    """render deck to PDF + per-slide PNGs using LibreOffice, falling back to Windows PowerPoint/WPS COM"""
+    src = os.path.abspath(deck)
+    if not os.path.exists(src):
+        sys.exit(f'找不到文件：{src}')
+    stem = os.path.splitext(os.path.basename(src))[0]
+    out_dir = os.path.abspath(out_dir) if out_dir else os.path.join(os.path.dirname(src), 'preview')
+    os.makedirs(out_dir, exist_ok=True)
+    for f in os.listdir(out_dir):
+        if re.match(r'^page-\d+\.(png|jpg|jpeg)$', f):
+            os.remove(os.path.join(out_dir, f))
+
+    office = _find_soffice()
+    pdftoppm = shutil.which('pdftoppm')
+    fitz = None
+    if office and not pdftoppm:
+        try:
+            import fitz as _fitz
+            fitz = _fitz
+        except ImportError:
+            pass
+
+    if office and (pdftoppm or fitz):
+        subprocess.run([office, '--headless', '--convert-to', 'pdf', '--outdir', out_dir, src],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        pdf = os.path.join(out_dir, f'{stem}.pdf')
+        if pdftoppm:
+            subprocess.run([pdftoppm, '-r', '100', '-png', pdf, os.path.join(out_dir, 'page')], check=True)
+            count = len([f for f in os.listdir(out_dir) if re.match(r'^page-\d+\.png$', f)])
+        else:
+            doc = fitz.open(pdf)
+            count = len(doc)
+            pad = len(str(count))
+            for i, page in enumerate(doc, 1):
+                page.get_pixmap(dpi=100).save(os.path.join(out_dir, f'page-{i:0{pad}d}.png'))
+            doc.close()
+        engine = 'LibreOffice'
+    elif sys.platform == 'win32':
+        print('未找到 soffice/pdftoppm，改用 PowerPoint/WPS COM 渲染', file=sys.stderr)
+        count = _render_com(src, out_dir, stem)
+        engine = 'PowerPoint/WPS COM'
+    else:
+        sys.exit('未找到 soffice / pdftoppm；非 Windows 环境请安装 LibreOffice 与 poppler（或 pymupdf）')
+
+    print(f'{out_dir}: {count} pages rendered ({engine})')
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'pick': pick(sys.argv[2], sys.argv[3], [int(x) for x in sys.argv[4].split(',')])
@@ -658,4 +753,5 @@ if __name__ == '__main__':
     elif cmd == 'notes-out': notes_out(sys.argv[2], sys.argv[3])
     elif cmd == 'check': check(sys.argv[2])
     elif cmd == 'chart': chart(sys.argv[2], json.load(open(sys.argv[3], encoding='utf-8')))
+    elif cmd == 'render': render(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
     else: sys.exit(__doc__)

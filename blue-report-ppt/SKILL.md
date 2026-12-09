@@ -26,6 +26,7 @@ Copy `scripts/tpl.py` into your working directory and run it there. Never write 
 | `blocks DECK N` / `compose DECK LIB spec.json` | list shapes with inch coordinates / copy regions of library pages onto a deck page |
 | `notes DECK notes.json` / `notes-out ANY.pptx out.json` | write speaker notes / export a deck's notes |
 | `check DECK` | package-structure check + leftover template sample copy |
+| `render DECK [OUT_DIR]` | render PDF + per-slide PNGs to `OUT_DIR` (default `preview/`); uses LibreOffice + poppler (or PyMuPDF), and falls back to PowerPoint/WPS COM (`pywin32`) on Windows |
 
 ## Style rules
 - Royal blue `002AD8` dominates. Sky blue `00B0F0` supports, with `006DEC` in between. Yellow and red are only for highlights and warnings.
@@ -74,7 +75,7 @@ Copy `scripts/tpl.py` into your working directory and run it there. Never write 
 8. `chart out.pptx chart.json` = `{"<page>": [{"chart": 0, "cats": [...], "names": [...], "series": [[...]]}]}`. Keep the original series and category counts; use decimals where the original uses ratios.
 9. `notes out.pptx notes.json` = `{"<page>": "speaker notes"}`. For a re-layout, carry over every page's notes from `notes-out`, re-keyed to the new page order. A source 目录 page's note («首先汇报第一部分…») goes on the matching 章节页.
 10. **Check.** Run `python tpl.py check out.pptx`. Then render and look at every page:
-    `soffice --headless --convert-to pdf out.pptx && pdftoppm -jpeg -r 70 out.pdf page`
+    `python tpl.py render out.pptx` (exports `preview/out.pdf` and `preview/page-*.png`; falls back to PowerPoint/WPS COM on Windows when LibreOffice is absent).
     Look for wrapped titles, numbers split from units, text sitting on graphics, and empty pills. Fix in fill.json, then re-run `pick → (compose) → fill → chart → notes` from scratch. Every step is idempotent from the library, so keep the JSON files as the source of truth.
 11. Deliver the .pptx.
 
