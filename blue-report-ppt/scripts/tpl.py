@@ -31,7 +31,8 @@ def _fwd(p):
 
 def unzip(src):
     d = tempfile.mkdtemp(prefix='tpl_')
-    zipfile.ZipFile(src).extractall(d)
+    with zipfile.ZipFile(src) as z:
+        z.extractall(d)
     return d
 
 
@@ -71,8 +72,9 @@ def rels_of(d, part):
 def _dup_slide(d, part):
     """duplicate a slide part; charts are deep-copied, media/layout shared, notes dropped. returns new part"""
     ct, ctp = _ct(d)
+    part = _fwd(part)
     folder, base = os.path.dirname(part), os.path.basename(part)
-    name = _new_name(d, folder, 'slide', '.xml'); new = os.path.join(folder, name)
+    name = _new_name(d, folder, 'slide', '.xml'); new = _fwd(os.path.join(folder, name))
     shutil.copy(os.path.join(d, 'ppt', part), os.path.join(d, 'ppt', new))
     rt, _ = rels_of(d, part)
     copied = {}
@@ -81,9 +83,9 @@ def _dup_slide(d, part):
             t = r.get('Type', '')
             if t.endswith('/notesSlide'): rt.getroot().remove(r); continue
             if t.endswith('/chart') or t.endswith('/package') or t.endswith('/oleObject'):
-                tgt = os.path.normpath(os.path.join(folder, r.get('Target')))
+                tgt = _fwd(os.path.normpath(os.path.join(folder, r.get('Target'))))
                 np_ = _copy_part(d, d, tgt, ct, ct, copied)
-                r.set('Target', _fwd(os.path.relpath(np_, folder)))
+                r.set('Target', _fwd(os.path.relpath(np_, folder or '.')))
         save(rt, os.path.join(d, 'ppt', folder, '_rels', name + '.rels'))
     root = ct.getroot(); CTNS = root.nsmap[None]
     o = etree.SubElement(root, '{%s}Override' % CTNS); o.set('PartName', '/ppt/' + new)
@@ -171,7 +173,7 @@ def charts_of(d, part):
     out = []
     for gf in tree.getroot().iter('{%s}chart' % NS['c']):
         t = rid2t.get(gf.get('{%s}id' % NS['r']))
-        if t: out.append(os.path.normpath(os.path.join(os.path.dirname(part), t)))
+        if t: out.append(_fwd(os.path.normpath(os.path.join(os.path.dirname(part), t))))
     return out
 
 
@@ -423,24 +425,29 @@ def _add_rel(rels_tree, rtype, target):
     i = 1
     while f'rIdc{i}' in ids: i += 1
     el = etree.SubElement(root, '{http://schemas.openxmlformats.org/package/2006/relationships}Relationship')
-    el.set('Id', f'rIdc{i}'); el.set('Type', rtype); el.set('Target', target)
+    el.set('Id', f'rIdc{i}'); el.set('Type', rtype); el.set('Target', _fwd(target))
     return f'rIdc{i}'
 
 
 def _copy_part(src_d, dst_d, src_part, ct_src, ct_dst, copied):
     """copy a part (path relative to ppt/) and, recursively, its rels. returns new part path relative to ppt/"""
+    src_part = _fwd(src_part)
     key = src_part
     if key in copied: return copied[key]
     folder, base = os.path.dirname(src_part), os.path.basename(src_part)
     stem = re.sub(r'\d+$', '', os.path.splitext(base)[0]); ext = os.path.splitext(base)[1]
     os.makedirs(os.path.join(dst_d, 'ppt', folder), exist_ok=True)
-    src_bytes = open(os.path.join(src_d, 'ppt', src_part), 'rb').read()
+    with open(os.path.join(src_d, 'ppt', src_part), 'rb') as fp:
+        src_bytes = fp.read()
     if folder == 'media':  # reuse identical media
         same = os.path.join(dst_d, 'ppt', src_part)
-        if os.path.exists(same) and open(same, 'rb').read() == src_bytes:
-            copied[key] = src_part; return src_part
-    new = os.path.join(folder, _new_name(dst_d, folder, stem + ('c' if folder != 'media' else 'c'), ext))
-    open(os.path.join(dst_d, 'ppt', new), 'wb').write(src_bytes)
+        if os.path.exists(same):
+            with open(same, 'rb') as fp:
+                if fp.read() == src_bytes:
+                    copied[key] = src_part; return src_part
+    new = _fwd(os.path.join(folder, _new_name(dst_d, folder, stem + ('c' if folder != 'media' else 'c'), ext)))
+    with open(os.path.join(dst_d, 'ppt', new), 'wb') as fp:
+        fp.write(src_bytes)
     copied[key] = new
     # content type
     ct_root = ct_dst.getroot(); CTNS = ct_root.nsmap[None]
@@ -459,9 +466,9 @@ def _copy_part(src_d, dst_d, src_part, ct_src, ct_dst, copied):
         rt = load(srels)
         for r in rt.getroot():
             if r.get('TargetMode') == 'External': continue
-            tgt = os.path.normpath(os.path.join(folder, r.get('Target')))
+            tgt = _fwd(os.path.normpath(os.path.join(folder, r.get('Target'))))
             nt = _copy_part(src_d, dst_d, tgt, ct_src, ct_dst, copied)
-            r.set('Target', os.path.relpath(nt, folder))
+            r.set('Target', _fwd(os.path.relpath(nt, folder or '.')))
         os.makedirs(os.path.join(dst_d, 'ppt', folder, '_rels'), exist_ok=True)
         save(rt, os.path.join(dst_d, 'ppt', folder, '_rels', os.path.basename(new) + '.rels'))
     return new
@@ -504,9 +511,9 @@ def compose(deck, lib, spec):
                             if r is None or r.get('TargetMode') == 'External' or r.get('Type', '').endswith('/slide'):
                                 if an.endswith('}id') and e.tag.endswith('hlinkClick'): e.getparent().remove(e) if e.getparent() is not None else None
                                 continue
-                            tgt = os.path.normpath(os.path.join(os.path.dirname(spart), r.get('Target')))
+                            tgt = _fwd(os.path.normpath(os.path.join(os.path.dirname(spart), r.get('Target'))))
                             np_ = _copy_part(L, d, tgt, ct_src, ct_dst, copied)
-                            e.set(an, _add_rel(rels_tree, r.get('Type'), _fwd(os.path.relpath(np_, os.path.dirname(part)))))
+                            e.set(an, _add_rel(rels_tree, r.get('Type'), _fwd(os.path.relpath(np_, os.path.dirname(part) or '.'))))
                 spTree.append(new)
         save(tree, path); save(rels_tree, rels_path)
     save(ct_dst, ct_path)
@@ -539,16 +546,18 @@ def notes(deck, spec):
         npart = None
         for r in rt.getroot():
             if r.get('Type', '').endswith('/notesSlide'):
-                npart = os.path.normpath(os.path.join(os.path.dirname(part), r.get('Target')))
+                npart = _fwd(os.path.normpath(os.path.join(os.path.dirname(part), r.get('Target'))))
         if npart is None:
             if not master: print('  no notesMaster; skip slide', sn); continue
             os.makedirs(os.path.join(d, 'ppt/notesSlides/_rels'), exist_ok=True)
             npart = 'notesSlides/' + _new_name(d, 'notesSlides', 'notesSlide', '.xml')
-            open(os.path.join(d, 'ppt', npart), 'w', encoding='utf-8').write(NOTES_XML)
+            with open(os.path.join(d, 'ppt', npart), 'w', encoding='utf-8') as fp:
+                fp.write(NOTES_XML)
             nr = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-                  f'<Relationship Id="rId1" Type="{REL}notesMaster" Target="../{master[0]}"/>'
-                  f'<Relationship Id="rId2" Type="{REL}slide" Target="../{part}"/></Relationships>')
-            open(os.path.join(d, 'ppt/notesSlides/_rels', os.path.basename(npart) + '.rels'), 'w', encoding='utf-8').write(nr)
+                  f'<Relationship Id="rId1" Type="{REL}notesMaster" Target="../{_fwd(master[0])}"/>'
+                  f'<Relationship Id="rId2" Type="{REL}slide" Target="../{_fwd(part)}"/></Relationships>')
+            with open(os.path.join(d, 'ppt/notesSlides/_rels', os.path.basename(npart) + '.rels'), 'w', encoding='utf-8') as fp:
+                fp.write(nr)
             _add_rel(rt, REL + 'notesSlide', '../' + npart)
             os.makedirs(os.path.dirname(rp), exist_ok=True); save(rt, rp)
             root = ct.getroot(); o = etree.SubElement(root, '{%s}Override' % root.nsmap[None])
@@ -589,7 +598,8 @@ def notes_out(deck, out):
                             text = '\n'.join(ptext(p_) for p_ in sp.iter('{%s}p' % NS['a'])).strip()
         res[str(i)] = text
     shutil.rmtree(d)
-    json.dump(res, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    with open(out, 'w', encoding='utf-8') as fp:
+        json.dump(res, fp, ensure_ascii=False, indent=1)
     print(f'{out}: notes of {len(res)} slides')
 
 
@@ -602,7 +612,10 @@ def check(deck):
     errs = []
     d = unzip(deck)
     ct, _ = _ct(d)
-    over = {o.get('PartName').lstrip('/') for o in ct.getroot() if o.get('PartName')}
+    raw_over = [o.get('PartName') for o in ct.getroot() if o.get('PartName')]
+    for pn in raw_over:
+        if '\\' in pn: errs.append(f'backslash in content type PartName: {pn}')
+    over = {pn.lstrip('/') for pn in raw_over}
     defs = {o.get('Extension', '').lower() for o in ct.getroot() if o.tag.endswith('Default')}
     for root, _, fs in os.walk(d):
         for f in fs:
@@ -616,7 +629,9 @@ def check(deck):
                 owner_dir = os.path.dirname(os.path.dirname(rel))
                 for r in load(full).getroot():
                     if r.get('TargetMode') == 'External': continue
-                    t = r.get('Target'); tp = t.lstrip('/') if t.startswith('/') else _fwd(os.path.normpath(os.path.join(owner_dir, t)))
+                    t = r.get('Target')
+                    if '\\' in t: errs.append(f'backslash in rel target {t} (from {rel})')
+                    tp = _fwd(t).lstrip('/') if t.startswith('/') else _fwd(os.path.normpath(os.path.join(owner_dir, t)))
                     if not os.path.exists(os.path.join(d, tp)): errs.append(f'missing target {tp} (from {rel})')
     for o in over:
         if not os.path.exists(os.path.join(d, o)): errs.append(f'override without part: {o}')

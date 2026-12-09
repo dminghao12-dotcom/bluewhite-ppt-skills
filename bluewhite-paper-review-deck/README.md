@@ -83,7 +83,8 @@ bluedeck/
   fill_figs.py            ← 回填原文图：不裁切，必要时白底补边
   fill_images.py          ← 回填生成图：裁成图位比例填满
   make_hermes_md.py       ← 图位清单 → Hermes 任务书（A生图/B裁论文图/C本人提供）
-  render.sh               ← 出 PDF + 逐页 PNG
+  render.sh               ← 出 PDF + 逐页 PNG（无 LibreOffice 时在 Windows 退回 COM）
+  render_wps.py           ← Windows PowerPoint / WPS COM 兜底渲染
 examples/
   build.example.js        ← 最小示例
   smoke_test.js           ← 版式自检
