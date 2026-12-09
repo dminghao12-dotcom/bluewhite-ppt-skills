@@ -13,14 +13,27 @@ metadata:
 
 本文件只放骨架、硬规则和指针；每一节的完整细则（含实测参数与踩坑）在 `references/` 里，**做到哪一步就读哪一份，不要凭印象**。
 
-## 〇、运行约定（任何 agent 通用）
+## 〇、运行约定与极速避坑（先读这 10 条）
 
-- `$S` = 本技能目录；`$PY` = 装好依赖的 Python（见 `INSTALL.md`，最少 `python-pptx Pillow lxml python-docx pymupdf`，渲染要 LibreOffice）。下文命令都按这两个变量写。
+- `$S` = 本技能目录；`$PY` = 装好依赖的 Python（见 `INSTALL.md`，最少 `python-pptx Pillow lxml python-docx pymupdf`，渲染要 LibreOffice，Windows 装 `pywin32` 可走 PowerPoint/WPS COM）。
+- **起步样例**：首次做稿或不确定 JSON 写法时，**直接复制 `assets/starter-minimal.json` 起步**（7 页最小合规样板，`dense_deck` + `lint` + `spec_audit` 全部通过），再按需从 `assets/page-types.json` 增补页型。**不要照抄 `info-demo.json` / `scenes-demo.json` 的旧栏首写法。**
 - **提问**：有提问/澄清工具就用，没有就直接文字问；一次问齐，不挤牙膏。
-- **看图**：文中的 “vision / 看图” 指用 agent 的读图能力打开 PNG 逐页看；没有读图能力时把渲染图发给用户确认。
-- **生图通道**：用户指定的是**网页端 ChatGPT**（不用本机生图模型、不用 agent 内置生图工具）。agent 能操作浏览器就自己发需求、取图；不能就把每张图的提示词写进 `images/*.prompt.md` 交给用户，先用占位框排版。细则见 [visuals-rules.md](references/visuals-rules.md)。
+- **看图**：文中的 “vision / 看图” 指用 agent 的读图能力打开 `out/render/slide-*.png` 逐页看；没有读图能力时把渲染图发给用户确认。
+- **生图通道（按环境分级）**：① 论文原图 / 真实数据图 / 实拍图永远最高优先；② 概念 / 流程 / 机理 / 架构示意图，优先用用户指定的生图通道（如网页端 ChatGPT）；若未配置网页端但当前 Agent **自带云端生图工具**且用户未禁用，可直接按图位比例生成并逐张核对标签无错字乱码后贴入；③ 两者都不可用时，留空图位并导出 `images/*.prompt.md` 提示词清单供用户补图回填（仍**禁止**用 matplotlib / PPT 色块硬拼丑示意图）。细则见 [visuals-rules.md](references/visuals-rules.md)。
 - **交付文件**：用所在 agent 的发送文件/附件方式把文件直接给用户，不只报路径。
 - **配套技能都是可选的**：文中提到的 `chatgpt-web-planning`、`humanizer`、`sci-ppt`、`biz-ppt-skill` 等未安装时，按本技能里的手工做法完成，不要去找。
+
+**10 条决定观感的硬铁律**（不读完 20 份细则也必须守住）：
+1. 标题 ≤14 字、引导句 ≤40 字、总结条 ≤40 字、标题带 ≤26 字，一页只讲清一件事。
+2. 正文默认 18 pt 不退回小字，放不下就压条目或拆页。
+3. 同一版式不连续超过 2 页，长稿至少混用 8 种版式。
+4. 强调只用红色加粗文字（`highlights` 每页 ≤4 处，必须是正文原样子串），禁用红框、浅红底、左侧竖条和大号数字 KPI 卡。
+5. 三栏 / 四格页的栏首必须用 `section(head, head_align:"center", items:[])`，严禁用 `region.head`，也不在栏首下面再套第二个带 `head` 的 `section`。
+6. 先定图位大小与比例再裁图/生图，普通图 ≥2.6 in、三/四栏插画 ≥3.5 in 宽、大图（`role: big`）≥7.5 in 宽或 ≥4 in 高。
+7. 学术名词化语体，清掉口播句、排比口号和“AI 生成 / 待补 / 此处插入”字样。
+8. 每次出稿必跑：`prep_figs.py` → `dense_deck.py` → `lint.py` → `spec_audit.py`（跑到“全部通过”）。
+9. 必跑 `render.py` 并逐页看渲染图修溢出与留白，不能只靠 lint 过关就交差。
+10. 讲稿单一来源写入备注并导出 Word，交付前用 `verify_delivery.py` 三件齐检。
 
 ## 一、先选对技能
 
@@ -96,11 +109,11 @@ metadata:
 
 ### 3. 配图
 
-- 分工：概念 / 流程 / 机制 / 架构 → 网页端 GPT；定量对比 → 本机 matplotlib（图注写“示意数据”）；必须精确到分钟的时点链、≥6:1 页底超宽条 → 本机 PIL 自绘。**其余默认交 GPT，不要自己画。**
-- 提示词写“这张图说明什么 + 画哪些对象和关系 + 净图位比例 + 逐字标签 + 字量上限”，**不替 GPT 定画风**。
+- 分工：概念 / 流程 / 机制 / 架构 → AI 生图（优先网页端 ChatGPT；未配置时若 Agent 自带云端生图工具且用户未禁用也可直接按比例生成）；定量对比 → 本机 matplotlib（图注写“示意数据”）；必须精确到分钟的时点链、≥6:1 页底超宽条 → 本机 PIL 自绘。**其余概念/机理图不要用代码硬拼。**
+- 提示词写“这张图说明什么 + 画哪些对象和关系 + 净图位比例 + 逐字标签 + 字量上限”，**不替模型定死色号**。
 - 取回后逐张核对主题、标签（对回源材料）、箭头语义、风格是否与全稿一致；错一处只发一条定点返工指令。
 - 贴图前 `trim_margins.py` 裁白边（保留完整画布）；插画多时转 JPG 压体积。
-- **GPT 图还没拿到时直接留空图位**（图位只写 `label` + `prompt`，或用 `prep_figs.py` 降级为占位框）：流程、结构、机理、架构这类示意图**本机一律不画**——PIL、matplotlib、原生形状拼图都不行，也不为了“没有空框”改成别的组件凑数。交付回复里列出仍空着的页码和对应的 `images/*.prompt.md`，由用户补图。
+- **暂时没拿到示意图时留空图位**（图位只写 `label` + `prompt`，由 `prep_figs.py` 降级为占位框）：流程、结构、机理、架构这类示意图**本机一律不用 matplotlib / PIL / 原生形状硬拼**，也不为了“没有空框”改成别的组件凑数。交付回复里列出仍空着的页码和对应的 `images/*.prompt.md`，方便用户补图后用 `insert_image.py` 回填。
 - 图注要解释图例；化学式、指标的下标不能省。完整规则 → [visuals-rules.md](references/visuals-rules.md)、[visuals.md](references/visuals.md)。
 
 ### 4. 生成 → 检查 → 渲染 → 修
@@ -186,4 +199,4 @@ $PY $S/scripts/render.py      --input out/slides.pptx --directory out/render [--
 
 **scripts/**：`dense_deck.py` 生成；`info_style.py` 版式、组件与字号档位；`theme.py` 配色档位；`lint.py` / `spec_audit.py` 检查；`render.py` 渲染；`prep_figs.py` 缺图占位；`trim_margins.py` 裁白边；`prep_gpt_figs.py` 整理 GPT 插画；`insert_image.py` 填图；`paper_cover.py` 文献封面；`add_cover_logo.py` / `add_footer.py` 后处理；`timeline_cards.py` 年代流向图；`apply_notes.py` / `notes_docx.py` 讲稿；`verify_delivery.py` 交付验收；`revision_audit.py` 改稿比对；`embed_video.py` 视频；`omml.py` / `fix_subscripts.py` 公式与下标；`set_font.py` 统一字体；`delivery_doc.py` md 转 docx。
 
-**assets/**：`info-demo.json`（28 页开题 / 答辩示例）、`scenes-demo.json`（19 页组会 / 文献 / 竞选 / 活动示例）——两份示例在 18 档下生成与 lint 全部清零，但早于 `spec_audit`，图片尺寸下限、栏首写法等仍有多条不合规，**只当组件与版式的写法参考，不当验收样板**；新稿以 `page-types.json` 骨架起步、以 `spec_audit` 为准；`page-types.json` / `page-types.jpg`（页型骨架与总览）、`images/`（示例图，`make_demo_figs.py` 可重画）、`components/`（可复用图标）、`branding/`（示例机构标识）。
+**assets/**：`starter-minimal.json`（**推荐起步**：7 页最小合规样例，生成/lint/`spec_audit` 全部通过）；`info-demo.json`（28 页开题 / 答辩示例）、`scenes-demo.json`（19 页组会 / 文献 / 竞选 / 活动示例）——后两份示例早于 `spec_audit`，图片尺寸下限、栏首写法等仍有多条不合规，**只当组件与版式的写法参考，不当验收样板**；新稿以 `starter-minimal.json` 或 `page-types.json` 骨架起步、以 `spec_audit` 为准；`page-types.json` / `page-types.jpg`（页型骨架与总览）、`images/`（示例图，`make_demo_figs.py` 可重画）、`components/`（可复用图标）、`branding/`（示例机构标识）。

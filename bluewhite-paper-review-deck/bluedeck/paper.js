@@ -1,6 +1,6 @@
 // paper.js — 文献汇报专用版式：封面 / 目录 / 分隔页 / 文献速览 / 精读页 / 结束页
 // 约定：一个 PPT 可含多篇文献，每篇为独立一部分，篇与篇之间不做对比、不互相引用。
-// 图片字段两种写法：{ path, ratio } 直接贴真实图（论文原图/首页截图）；{ d, p, ar } 留空图位交 Hermes 生图。
+// 图片字段两种写法：{ path, ratio } 直接贴真实图（论文原图/首页截图）；{ d, p, ar } 留空图位待生图回填。
 const { C, G, F, W, rich, fitSize } = require("./bd");
 C.LB = C.LB || "E6EEF8"; C.LB_LINE = C.LB_LINE || "C9D7EA";   // 引文框浅蓝底与细边
 const EN = "Cambria";                   // 原文英文用衬线体，与中文拆解区分

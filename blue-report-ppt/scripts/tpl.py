@@ -8,7 +8,7 @@
   python tpl.py compose DECK.pptx LIB.pptx SPEC.json       # copy regions from library pages onto deck pages (see compose doc)
   python tpl.py notes DECK.pptx NOTES.json                 # {"3": "speaker notes\nsecond paragraph"}; "" clears
   python tpl.py notes-out ANY.pptx OUT.json                # export speaker notes of any deck (for re-layout jobs)
-  python tpl.py check DECK.pptx                            # structure check + leftover template sample copy
+  python tpl.py check DECK.pptx [--lib LIB.pptx]             # structure check + leftover template copy (auto-compares with library.pptx)
   python tpl.py chart DECK.pptx CHART.json                   # {"3": [{"chart":0, "cats":[...], "series":[[...],[...]]}], ...}
   python tpl.py render DECK.pptx [OUT_DIR]                   # render PDF + page-*.png (LibreOffice, or Windows PowerPoint/WPS COM)
 
@@ -256,7 +256,8 @@ def fill(deck, spec):
     rezip(d, deck); shutil.rmtree(d)
     print('filled', deck)
     if warn:
-        print('WIDTH WARNINGS (new text wider than the slot\'s original; likely to wrap/overflow - shorten, then render to confirm):')
+        big_cnt = sum(1 for w in warn if '[大字/页眉' in w)
+        print(f'WIDTH WARNINGS: 共 {len(warn)} 处超宽（其中大字/页眉 {big_cnt} 处必须缩短；正文请在渲染图确认）:')
         print('\n'.join(warn))
 
 
@@ -606,10 +607,51 @@ def notes_out(deck, out):
 
 # ---------------- check ----------------
 SAMPLE_WORDS = ['康小熙', '青阳', '新零售事业部', '清北大学', '特斯拉', '蔚来', '理想L9', '小鹏', '比亚迪', '输入关键信息', 'Brand marketing',
-                '生鲜物流岗', '招聘完成率', '3F女装', '星导购', '青阳PPT', 'Qing']
+                '生鲜物流岗', '招聘完成率', '3F女装', '星导购', '青阳PPT', 'Qing', '户外穿搭', '高端健身房', '狼性文化', '旧衣回收',
+                '生鲜品类', '618大促', 'KIP整体达成', 'STPE  01', '总结报告--']
+
+GENERIC_KEEP = {
+    '工作汇报', '述职报告', '年度总结', '年终总结', '年中总结', '汇报目录', '个人简介',
+    '回顾总结', '亮点呈现', '复盘不足', '工作计划', '其它附加', '其他附加',
+    '感谢聆听', '谢谢观看', '工作成果展示', '核心目标与整体规划', '核心数据分析',
+    'WORK REPORT', 'CONTENTS', 'ANNUAL', 'KPI达成率',
+}
 
 
-def check(deck):
+def _norm_txt(s):
+    return re.sub(r'[\u200b\ufeff\xa0\s]+', ' ', s).strip()
+
+
+def _find_library(lib=None):
+    if lib and os.path.exists(lib):
+        return lib
+    here = os.path.dirname(os.path.abspath(__file__))
+    for cand in (os.path.join(here, '..', 'assets', 'library.pptx'),
+                 os.path.join(os.getcwd(), 'assets', 'library.pptx'),
+                 os.path.join(os.getcwd(), 'blue-report-ppt', 'assets', 'library.pptx')):
+        if os.path.exists(cand):
+            return os.path.abspath(cand)
+    return None
+
+
+def _library_phrases(lib_path):
+    """Collect template-specific phrases (>=6 chars) from library.pptx for exact leftover detection."""
+    ld = unzip(lib_path)
+    phrases = set()
+    try:
+        lfiles, _, _ = slide_files(ld)
+        for lf in lfiles:
+            tree = load(os.path.join(ld, 'ppt', lf))
+            for p in paras(tree):
+                s = _norm_txt(ptext(p))
+                if len(s) >= 6 and s not in GENERIC_KEEP and not re.fullmatch(r'[\d.,+%$¥€\-\s/:：年月日万亿千百元个项人台次↑↓▲▼]+', s):
+                    phrases.add(s)
+    finally:
+        shutil.rmtree(ld)
+    return phrases
+
+
+def check(deck, lib=None):
     errs = []
     d = unzip(deck)
     ct, _ = _ct(d)
@@ -636,16 +678,32 @@ def check(deck):
                     if not os.path.exists(os.path.join(d, tp)): errs.append(f'missing target {tp} (from {rel})')
     for o in over:
         if not os.path.exists(os.path.join(d, o)): errs.append(f'override without part: {o}')
+
+    lib_path = _find_library(lib)
+    lib_phrases = _library_phrases(lib_path) if lib_path else set()
+
     files, _, _ = slide_files(d)
     left = []
     for i, f in enumerate(files, 1):
-        txt = ''.join(t.text or '' for t in load(os.path.join(d, 'ppt', f)).getroot().iter('{%s}t' % NS['a']))
-        for w in SAMPLE_WORDS:
-            if w in txt: left.append(f'slide {i}: "{w}"')
+        tree = load(os.path.join(d, 'ppt', f))
+        seen_slide = set()
+        for p in paras(tree):
+            raw = ptext(p)
+            norm = _norm_txt(raw)
+            if not norm: continue
+            if '||' in raw:
+                errs.append(f'slide {i}: leftover "||" delimiter in "{norm[:24]}"')
+            for w in SAMPLE_WORDS:
+                if w in norm and w not in seen_slide:
+                    left.append(f'slide {i}: "{w}"'); seen_slide.add(w)
+            if lib_phrases and norm in lib_phrases and norm not in seen_slide:
+                left.append(f'slide {i}: [未替换原模板文案] "{norm[:32]}"'); seen_slide.add(norm)
     shutil.rmtree(d)
-    print(f'{deck}: {len(files)} slides')
+    print(f'{deck}: {len(files)} slides' + (f' (compared against {os.path.basename(lib_path)})' if lib_path else ''))
     print('structure: OK' if not errs else 'STRUCTURE ERRORS:\n  ' + '\n  '.join(errs[:30]))
-    print('sample copy: none left' if not left else 'LEFTOVER SAMPLE COPY:\n  ' + '\n  '.join(left))
+    print('sample copy: none left' if not left else f'LEFTOVER SAMPLE COPY ({len(left)} items):\n  ' + '\n  '.join(left[:30]))
+    if errs:
+        sys.exit(1)
 
 
 # ---------------- render ----------------
@@ -751,7 +809,9 @@ if __name__ == '__main__':
     elif cmd == 'compose': compose(sys.argv[2], sys.argv[3], json.load(open(sys.argv[4], encoding='utf-8')))
     elif cmd == 'notes': notes(sys.argv[2], json.load(open(sys.argv[3], encoding='utf-8')))
     elif cmd == 'notes-out': notes_out(sys.argv[2], sys.argv[3])
-    elif cmd == 'check': check(sys.argv[2])
+    elif cmd == 'check':
+        lib_arg = sys.argv[4] if len(sys.argv) > 4 and sys.argv[3] == '--lib' else (sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '--lib' else None)
+        check(sys.argv[2], lib_arg)
     elif cmd == 'chart': chart(sys.argv[2], json.load(open(sys.argv[3], encoding='utf-8')))
     elif cmd == 'render': render(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
     else: sys.exit(__doc__)

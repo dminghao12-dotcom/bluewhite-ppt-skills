@@ -26,12 +26,10 @@ DACHUANG_SKILL_DIR=<技能目录>/dachuang-ppt python -m deck.build2
 
 找不到模板时，`build2.py` 会依次找：`DACHUANG_SKILL_DIR`、`../assets/`、`~/.claude/skills`、`~/.codex/skills`、`~/.agents/skills`、`~/.hermes/skills[/productivity]` 下的 `dachuang-ppt/assets/default-template.pptx`；都没有就提示你手放 `tpl2/t.pptx`。
 
-想要预览图：
+想要预览图（自动支持 LibreOffice，Windows 无 LibreOffice 时自动走 PowerPoint / WPS COM）：
 
 ```bash
-soffice --headless --convert-to pdf --outdir out out/样张.pptx
-# 或用 research-ppt-skill 的渲染脚本（若已安装）：
-python <技能目录>/research-ppt-skill/scripts/render.py --input out/样张.pptx --directory out/render
+python <技能目录>/dachuang-ppt/scripts/render.py out/样张.pptx out/render
 ```
 
 实测（2.0 版）：7 页，`saved out/样张.pptx  slides=7`，渲染正常，没有溢出和裁切；结束页按规则整块重绘。

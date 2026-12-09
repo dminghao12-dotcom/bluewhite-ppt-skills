@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""由 *_图片占位清单.json 生成给 Hermes 的任务 .md：① GPT 生图 ② 检索论文并裁剪原图 ③ 本人提供。
-与蓝白答辩那套的同名脚本输出同一种格式，Hermes 两边通用。
-用法：python3 make_hermes_md.py 清单.json [输出.md] ["汇报标题"]
+"""由 *_图片占位清单.json 生成配图与补图任务清单 .md：① AI 生图 ② 检索论文并裁剪原图 ③ 本人提供。
+用法：python make_hermes_md.py 清单.json [输出.md] ["汇报标题"]
 """
 import json, sys, os
 
 man = json.load(open(sys.argv[1], encoding="utf-8"))
-out = sys.argv[2] if len(sys.argv) > 2 else sys.argv[1].replace(".json", "_Hermes任务.md")
+out = sys.argv[2] if len(sys.argv) > 2 else sys.argv[1].replace(".json", "_配图任务.md")
 title = sys.argv[3] if len(sys.argv) > 3 else "文献汇报 PPT"
 
 seen, G = set(), {"gpt": [], "paper": [], "real": []}
@@ -17,9 +16,9 @@ pages = lambda pid: "、".join(sorted({f"P{e['page']}" for e in man if e["id"] =
 one = lambda t: str(t).replace("\n", " ")
 ratio = lambda e: e["aspect"] if ":" in str(e["aspect"]) else f'{e["aspect"]}:1'
 
-L = [f"# {title} · 配图任务（给 Hermes）", "",
-     f"共三类：**A. GPT 生图 {len(G['gpt'])} 张**；**B. 检索论文并裁剪原图 {len(G['paper'])} 张**；"
-     f"C. 本人提供 {len(G['real'])} 项（Hermes 不处理，仅核对）。", "",
+L = [f"# {title} · 配图与补图任务清单", "",
+     f"共三类：**A. AI 生图 {len(G['gpt'])} 张**；**B. 检索论文并裁剪原图 {len(G['paper'])} 张**；"
+     f"C. 本人提供 {len(G['real'])} 项（仅核对）。", "",
      "## 通用规则", "",
      "1. **命名**：文件名严格等于编号（如 `IMG_P4_a.png`），PNG 格式，不加前缀、后缀或序号。",
      "2. **打包**：A、B 两类所有 PNG 直接放进**一个 zip**（不套文件夹），命名 `配图.zip` 发回。",
@@ -55,7 +54,7 @@ if G["paper"]:
               f"- 版位：约 {e['w']}×{e['h']} in（宽×高），按原比例放入，不必刻意凑比例", ""]
 
 if G["real"]:
-    L += ["## C. 本人提供（Hermes 不处理）", "", "| 文件名 | 用于 | 内容 |", "|---|---|---|"]
+    L += ["## C. 本人提供（需用户自行补图）", "", "| 文件名 | 用于 | 内容 |", "|---|---|---|"]
     L += [f"| `{e['id']}` | {pages(e['id'])} | {one(e['desc'])} |" for e in G["real"]]
     L.append("")
 

@@ -276,7 +276,7 @@ class Deck {
       { text: desc, options: { bold: false, color: "7488A6", fontSize: tier === "S" ? 8.5 : 10, fontFace: F } },
     ], { x, y, w, h, shape: this.S.RECTANGLE, fill: { color: C.PH_FILL }, line: { color: C.PH_LINE, width: 1, dashType: "dash" },
       align: "center", valign: "middle", margin: 5, objectName: id, fit: "none" });
-    const kind = (meta && meta.kind) || "gpt";   // gpt=生图 | paper=Hermes 检索论文裁原图 | real=本人提供
+    const kind = (meta && meta.kind) || "gpt";   // gpt=AI生图 | paper=检索论文裁原图 | real=本人提供
     const e = { id, page: s._no, kind, tier, tierName, aspect: ar ? R.toFixed(3) : "16:9", px,
       x: +x.toFixed(3), y: +y.toFixed(3), w: +w.toFixed(3), h: +h.toFixed(3), desc,
       prompt: prompt || `${desc}。科研论文插图风格，16:9 横版，白色或极浅蓝背景，主色深蓝 #0046A5、点缀红 #C8161D，干净的矢量/写实 3D 渲染，构图留白。` };

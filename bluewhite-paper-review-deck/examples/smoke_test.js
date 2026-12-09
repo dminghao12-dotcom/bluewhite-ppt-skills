@@ -42,14 +42,14 @@ P.closeread(d, { no: "1.3", title: "精读二（图在左）", figFirst: true,
   pairs: [{ en: "A single original sentence.", zh: "中文拆解。" }],
   figCap: "原文 Fig. Y（CC BY 4.0）" });
 
-// 三类图位各一个：gpt 生图 / Hermes 检索论文裁图 / 本人提供
+// 三类图位各一个：AI 生图 / 检索论文裁图 / 本人提供
 P.closeread(d, { no: "2.1", title: "三类图位自检",
   pairs: [{ en: "Mixed image-slot kinds in one page.", zh: "同页混用三类图位。" }],
-  fig: { d: "Hermes 去检索并裁的原文图", ar: 1.33, kind: "paper",
+  fig: { d: "待检索并裁剪的原文图", ar: 1.33, kind: "paper",
          source: { ref: "First A et al., Journal 2024;15:1277", doi: "10.xxxx/xxxxx",
                    fig: "Fig. 3b", crop: "只要 b 面板，保留比例尺与显著性标记" } },
   figCap: "原文 Fig. 3b（CC BY 4.0）",
-  note: "自检：本页图位 kind=paper，应出现在 Hermes 任务书的 B 段。" });
+  note: "自检：本页图位 kind=paper，应出现在配图任务清单的 B 段。" });
 
 // 新增 6 套默认多版式自检
 P.bgCompare(d, { no: "2.2", title: "背景对比自检（bgCompare）",

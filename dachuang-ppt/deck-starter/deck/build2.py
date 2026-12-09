@@ -102,7 +102,7 @@ def ensure_tpl():
     if os.environ.get('DACHUANG_SKILL_DIR'):
         cands.insert(0, os.path.join(os.environ['DACHUANG_SKILL_DIR'], 'assets', 'default-template.pptx'))
     home = os.path.expanduser('~')
-    for base in ('.claude/skills', '.codex/skills', '.agents/skills', '.hermes/skills/productivity', '.hermes/skills'):
+    for base in ('.claude/skills', '.codex/skills', '.agents/skills', '.gemini/config/skills', '.cursor/skills', '.hermes/skills/productivity', '.hermes/skills'):
         cands.append(os.path.join(home, base, 'dachuang-ppt', 'assets', 'default-template.pptx'))
     for cand in cands:
         if os.path.exists(cand):

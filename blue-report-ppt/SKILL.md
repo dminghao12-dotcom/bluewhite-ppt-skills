@@ -1,88 +1,77 @@
 ---
 name: blue-report-ppt
-description: Builds Chinese work-report decks (述职报告、试用期/年终/年中总结、晋升述职、工作汇报、季度复盘、年度规划) in the 蓝色数据看板 style from a built-in 36-page library, or re-lays out an existing deck into that style. Picks whole pages, composes new pages from blocks of different pages, then rewrites text, native chart data and speaker notes. Use for 述职PPT、工作汇报PPT、年终总结PPT、蓝色汇报风格、按这个风格重排PPT.
+description: 蓝色数据看板风格的中文工作汇报 PPT（述职报告、试用期/年中/年终总结、晋升述职、工作汇报、季度复盘、年度规划），支持从 36 页内置精品模板库整页复用或跨页拼装，也支持把已有 PPT 按这套风格重排。只替换文字、原生图表数据和演讲备注，完整保留模板形状、图标与字体。
 ---
 
-# 蓝色数据看板式述职汇报 PPT
+# 蓝色数据看板式工作汇报 PPT
 
-Build every deck from the built-in page library. Reuse its real shapes, icons, embedded fonts and native charts; only replace text, chart data and notes. Never redraw these components with code (pptxgenjs, python-pptx shapes, HTML…): the library is the design.
+**核心原则**：直接复用内置 36 页精品页库（形状、图标、内嵌字体和原生图表），只替换文字、图表数据与演讲备注。**禁止**用 pptxgenjs / python-pptx / HTML 从零重画组件——页库本身就是视觉保障。
 
-`SKILL_DIR` = the folder containing this file.
-- `assets/library.pptx`: 36 curated pages (L01–L36), deduplicated from a 136-page template.
-- `assets/overview-1..3.jpg`: contact sheets of all 36 pages, labelled. Look at these first.
-- `assets/pages/Lxx.jpg`: one page with a 1-inch grid, for choosing compose regions.
-- `references/catalog.md`: per-page purpose, header/page-code paragraph index, charts, and common block regions.
-- `scripts/tpl.py`: the only tool. Requires python3 + lxml; openpyxl is optional (`pip install -r requirements.txt`).
-- `examples/`: fill / chart / compose JSON from a finished 12-page deck.
+`SKILL_DIR` = 本文件所在目录：
+- `assets/library.pptx`：36 页精选模板库（L01–L36）。
+- `assets/overview-1..3.jpg`：36 页带编号总览图，**选页前先看**。
+- `assets/pages/Lxx.jpg`：单页 1 英寸网格大图，跨页拼装选区域用。
+- `references/catalog.md`：每页用途、页眉/页码段落号、图表与常用区块坐标。
+- `scripts/tpl.py`：唯一全能脚本（需 Python 3 + lxml；建议装 openpyxl 同步图表底层表格）。
+- `examples/`：一份 12 页成品的 `fill.json` / `chart.json` / `compose.json` 范本。
 
-Copy `scripts/tpl.py` into your working directory and run it there. Never write into SKILL_DIR.
+把 `scripts/tpl.py` 拷到工作目录运行，不要往 `SKILL_DIR` 里写文件。
 
-| command | purpose |
+## 命令速查
+
+| 命令 | 作用 |
 |---|---|
-| `pick LIB OUT 1,4,6,…` | new deck from library pages, in order (repeats allowed; charts are duplicated) |
-| `dump DECK [N…]` | every paragraph as `page:index  text`, plus chart series/categories/values. Works on any .pptx, including a source deck |
-| `fill DECK fill.json` | replace paragraph text; **prints WIDTH WARNINGS** when new text is wider than the slot's original |
-| `chart DECK chart.json` | rewrite native chart data and the embedded workbook |
-| `blocks DECK N` / `compose DECK LIB spec.json` | list shapes with inch coordinates / copy regions of library pages onto a deck page |
-| `notes DECK notes.json` / `notes-out ANY.pptx out.json` | write speaker notes / export a deck's notes |
-| `check DECK` | package-structure check + leftover template sample copy |
-| `render DECK [OUT_DIR]` | render PDF + per-slide PNGs to `OUT_DIR` (default `preview/`); uses LibreOffice + poppler (or PyMuPDF), and falls back to PowerPoint/WPS COM (`pywin32`) on Windows |
+| `pick LIB OUT 1,4,6,…` | 按顺序从页库选页生成新稿（支持重复页，图表自动深拷贝） |
+| `dump DECK [N…]` | 导出每页所有段落编号 `页:号  文本` 及图表结构（也适用于读取旧 PPT） |
+| `fill DECK fill.json` | 按编号替换文字；**超宽会打印 `WIDTH WARNINGS`** |
+| `chart DECK chart.json` | 改写原生图表数据并同步内嵌 Excel 工作簿 |
+| `blocks DECK N` / `compose DECK LIB spec.json` | 查看形状英寸坐标 / 从页库跨页截取区块拼成新页 |
+| `notes DECK notes.json` / `notes-out ANY.pptx out.json` | 写入演讲备注 / 导出已有 PPT 的演讲备注 |
+| `check DECK [--lib LIB]` | 结构检查 + **自动比对模板库，揪出所有未替换的原模板文案** |
+| `render DECK [OUT_DIR]` | 渲染 PDF + `page-*.png`（默认 `preview/`；Windows 无 LibreOffice 自动退回 PowerPoint/WPS COM） |
 
-## Style rules
-- Royal blue `002AD8` dominates. Sky blue `00B0F0` supports, with `006DEC` in between. Yellow and red are only for highlights and warnings.
-- Content pages: header 「述职报告--页标题」 top-left (one paragraph containing `--`) and page code 「章-序」 top-right (1-01, 1-02, 2-01…). Renumber page codes per chapter.
-- Dense dashboard copy: big number + small unit, ▲/▼ deltas, 4–6-character labels, 「关键词：内容」 lines.
-- Default chapters: 回顾总结 / 亮点呈现 / 复盘不足 / 工作计划 / 其它附加. Rename or drop chapters to fit the content.
+## 做好这套 PPT 的五条铁律
 
-## Workflow
-1. **Get the content.**
-   - New deck: collect facts from the user.
-   - Re-layout of an existing deck: `dump source.pptx` for text and `notes-out source.pptx notes_src.json` for speaker notes.
+1. **绝不留模板残字**：`dump` 出来的每一条原模板文案，要么替换为真实业务内容，要么填 `""` 清空（只有纯编号如 `01`/`02` 可留）。`check --lib SKILL_DIR/assets/library.pptx` 必须做到 **0 结构错误 + 0 模板残字**。
+2. **宁短勿长，大字/页眉严禁超宽**：新文案宽度不得超过原槽位（中文按 2、英文数字按 1 算）。页眉超宽会向左顶出画布；`fill` 报出的 **`[大字/页眉,优先检查]` 必须全部缩短清零**，正文超宽在渲染图里逐页确认。
+3. **只用用户提供的事实**：绝不编造数字。无数据的大数字槽位改放短词标（`车次↓`、`4类`、`全覆盖`），或改选无数字槽位的版式。
+4. **保持槽位角色与双字号**：标题槽放标题、`A./B.` 行放要点、大数字+小单位用 `"27||所"` 写入双 run，避免数字和单位字号混掉或被拆行。
+5. **必须渲染看图后再交付**：跑 `python tpl.py render out.pptx` 并逐页查看 `preview/page-*.png`，查标题折行、数字单位分离、文字压图、空胶囊；改完 `fill.json` 后从 `pick` 重跑整条流水线保证幂等。
 
-   **Use only facts the user gave.** Never invent figures. Where a big-number slot has no data, use a short verbal marker (车次↓, 信任↑, 4类, 全覆盖) or pick a page type without number slots.
-2. **Outline.** One message per page: 封面 → 目录 → 章节页 → content → 结尾.
-3. **Choose pages** from the overview sheets and catalog.md:
-   - 封面: L01, L03
-   - 目录: L04 (5 章), L05 (4 章)
-   - 章节: L06
-   - 结尾: L02
-   - 个人简介: L36
-   - data overview: L09, L07, L10, L11, L12, L13, L32
-   - results: L18, L17, L16, L19
-   - before/after comparison: L15
-   - problems: L22 (4 categories), L24, L25, L23
-   - plans: L27, L31, L30
-   - models: L28, L29, L35
-   - schedule: L33, L34
+## 标准制作流程
 
-   Prefer the page whose slot count matches the content (4 items → a 4-slot page). Don't repeat a page type back-to-back. Proven sets:
-   - 12-page 年度述职: `1,4,6,9,11,12,18,21,25,27,33,2`
-   - 18-page 试用期汇报 re-layout: `1,5,6,36,32,17,22,6,15,19,18,6,25,31,30,6,24,2`
-4. `python tpl.py pick SKILL_DIR/assets/library.pptx out.pptx <list>`
-5. **Compose (optional), before filling.** Use it when no single page fits. Start from any content page, clear its body, and paste blocks:
-   `{"6": {"clear": [[0,0.92,13.4,6.6]], "blocks": [{"from": 11, "region": [0.3,0.95,8.7,2.05], "to": [0.34,1.0]}]}}`
-   - Units are inches on a 13.333×7.5 canvas, with content at y ≥ 0.95. A shape is copied when its center is inside `region`.
-   - Take regions from `assets/pages/Lxx.jpg` and catalog.md, and refine them with `blocks`.
-   - Keep scale 1 (fonts don't scale). Leave ≥0.15″ between blocks.
-6. **`dump out.pptx`**, then write `fill.json` = `{"<page>": {"<paragraph>": "text"}}`.
-   - **Length is the main risk.** New text must not be wider than the original in its slot; count a Chinese character as 2, a Latin character as 1. This matters most for headers, cover titles, 目录 cards, pills, tags and big words.
-   - **Headers must not exceed the length of the page's original header.** Some header boxes grow leftward past the slide edge.
-   - Body paragraphs may run up to about 1.25× the original. Cut words; never shrink fonts.
-   - Keep each paragraph's role: titles stay titles, `A./B.` lines stay lines, the number slot holds the number.
-   - `"27||所"` writes number and unit into the slot's two runs (big number + small unit).
-   - `""` blanks a paragraph you don't need. Fill every paragraph that holds template copy; `dump` again and list the unfilled ones (only bare numbers like 01/02 may stay).
-7. `python tpl.py fill out.pptx fill.json`. Fix every WIDTH WARNING tagged 大字/页眉 by shortening; check the 正文 ones in the render and shorten any that wrap or overflow.
-8. `chart out.pptx chart.json` = `{"<page>": [{"chart": 0, "cats": [...], "names": [...], "series": [[...]]}]}`. Keep the original series and category counts; use decimals where the original uses ratios.
-9. `notes out.pptx notes.json` = `{"<page>": "speaker notes"}`. For a re-layout, carry over every page's notes from `notes-out`, re-keyed to the new page order. A source 目录 page's note («首先汇报第一部分…») goes on the matching 章节页.
-10. **Check.** Run `python tpl.py check out.pptx`. Then render and look at every page:
-    `python tpl.py render out.pptx` (exports `preview/out.pdf` and `preview/page-*.png`; falls back to PowerPoint/WPS COM on Windows when LibreOffice is absent).
-    Look for wrapped titles, numbers split from units, text sitting on graphics, and empty pills. Fix in fill.json, then re-run `pick → (compose) → fill → chart → notes` from scratch. Every step is idempotent from the library, so keep the JSON files as the source of truth.
-11. Deliver the .pptx.
+1. **收材料**：
+   - 新建稿：向用户收集事实、数据、章节与页数目标。
+   - 重排旧 PPT：`dump source.pptx` 提取文字，`notes-out source.pptx notes_src.json` 提取原备注。
+2. **定大纲与选页**（一页一主题：封面 → 目录 → 章节页 → 内容页 → 结尾；相邻页尽量不重样）：
+   - 封面：`L01`、`L03` ｜ 目录：`L04`（5 章）、`L05`（4 章） ｜ 章节页：`L06` ｜ 结尾：`L02` ｜ 个人简介：`L36`
+   - 数据总览：`L09`、`L07`、`L10`、`L11`、`L12`、`L13`、`L32`
+   - 成果亮点：`L18`、`L17`、`L16`、`L19` ｜ 对比：`L15`
+   - 问题复盘：`L22`、`L24`、`L25`、`L23` ｜ 计划规划：`L27`、`L31`、`L30`
+   - 模型方法：`L28`、`L29`、`L35` ｜ 排期甘特：`L33`、`L34`
+   - 推荐组合：12 页年度述职 `1,4,6,9,11,12,18,21,25,27,33,2`；18 页试用期重排 `1,5,6,36,32,17,22,6,15,19,18,6,25,31,30,6,24,2`。
+3. **选页（及可选拼装）**：
+   ```bash
+   python tpl.py pick SKILL_DIR/assets/library.pptx out.pptx <页序>
+   # 若需跨页拼装，在 fill 之前执行 compose（坐标见 catalog.md 与 assets/pages/Lxx.jpg，scale 保持 1，块间距 ≥0.15 in）：
+   python tpl.py compose out.pptx SKILL_DIR/assets/library.pptx compose.json
+   ```
+4. **导出段落并写 `fill.json`**：
+   - 执行 `python tpl.py dump out.pptx`，按 `{"页码": {"段落号": "新文本"}}` 全量替换。
+   - 内容页统一保留左上角页眉「述职报告--页标题」（单段含 `--`）与右上角页码「章-序」（如 `1-01`、`2-01`）。
+   - 执行 `python tpl.py fill out.pptx fill.json`，先把所有 `[大字/页眉]` 超宽警告压短消除。
+5. **改图表与写备注**：
+   - `python tpl.py chart out.pptx chart.json`：保持原有系列数与类目数，占比图表按原格式填小数。
+   - `python tpl.py notes out.pptx notes.json`：重排旧稿时将原备注按新页序完整迁移（原目录备注放到对应章节页）。
+6. **硬体检 + 渲染看图 + 交付**：
+   ```bash
+   python tpl.py check out.pptx --lib SKILL_DIR/assets/library.pptx
+   python tpl.py render out.pptx
+   ```
+   确认 `structure: OK`、`sample copy: none left`，逐页检查 `preview/page-*.png` 无溢出重叠后再交付 `.pptx`（及可选预览 `.pdf`）。
 
-## Known preview artifact
-LibreOffice reuses glyph layouts from the vertical text on L04 目录. Characters that also appear there can look scrambled on other pages in the preview (「重点」 overlapping, 「回款」 shown as 「款回」). PowerPoint and WPS render correctly. To confirm, `pick out.pptx chk.pptx <pages without the L04 page>` and render that.
+## 风格与已知预览说明
 
-## Rules
-- L36 has a placeholder circle instead of a photo. Insert only a photo the user supplies.
-- Use the user's placeholders (XXX, XXXX.XX) as-is; don't invent names or dates.
-- Keep figures consistent across pages. Don't add color bars or change font sizes. If content doesn't fit, choose another page or compose one.
+- 配色固定：皇家蓝 `#002AD8` 主导、天蓝 `#00B0F0` 辅助、`#006DEC` 过渡，黄/红仅做少量高亮；**不要私自加色条或乱缩字号**。
+- `L36` 照片位为占位圆，仅在用户提供照片时插入；用户给的 `XXX` / `XXXX.XX` 占位原样保留，不编造姓名日期。
+- **LibreOffice 已知预览小问题**：`L04` 目录页的竖排文字在 LibreOffice 里偶尔会让其他页的同字出现错位（如“回款”显示成“款回”），PowerPoint 和 WPS 均正常。可用 `pick out.pptx chk.pptx <不含L04的页>` 渲染复核确认。

@@ -1,0 +1,411 @@
+{
+  "title": "园区多能系统区间预测与鲁棒调度",
+  "meta": {
+    "style": "info"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "园区多能系统区间预测与鲁棒调度",
+      "subtitle": "蓝白信息图式科研汇报最小合规样例",
+      "info": [
+        "汇报人：示例姓名",
+        "指导教师：示例导师",
+        "示例大学 · 2026 年 12 月"
+      ]
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "研究背景与问题",
+        "核心思路与框架",
+        "三项关键方法",
+        "研究计划与安排"
+      ],
+      "active": 0
+    },
+    {
+      "style": "info",
+      "title": "1.1 现有方法的两个瓶颈",
+      "layout": "info_split",
+      "lead": {
+        "text": "现有方法在预测表征与调度响应两个环节脱节，导致高峰时段备用冗余与运行成本上升",
+        "highlights": [
+          "预测表征",
+          "调度响应"
+        ]
+      },
+      "regions": {
+        "left": {
+          "band": "瓶颈一：点值预测缺少可信区间",
+          "items": [
+            {
+              "type": "figure",
+              "file": "@/images/forecast.png",
+              "label": "forecast",
+              "caption": "",
+              "weight": 1.6
+            },
+            {
+              "type": "markers",
+              "items": [
+                {
+                  "label": "误差放大",
+                  "text": "爬坡时段偏差明显高于平段"
+                },
+                {
+                  "label": "缺乏量化",
+                  "text": "点值难以刻画极端波动范围"
+                }
+              ],
+              "fill": "light"
+            }
+          ]
+        },
+        "right": {
+          "band": "瓶颈二：确定性调度依赖经验备用",
+          "items": [
+            {
+              "type": "figure",
+              "file": "@/images/dispatch.png",
+              "label": "dispatch",
+              "caption": "",
+              "weight": 1.6
+            },
+            {
+              "type": "markers",
+              "items": [
+                {
+                  "label": "策略保守",
+                  "text": "统一按最坏场景预留备用"
+                },
+                {
+                  "label": "调节滞后",
+                  "text": "骤降时需实时高价购电补足"
+                }
+              ],
+              "fill": "light"
+            }
+          ]
+        }
+      },
+      "summary": {
+        "text": "核心问题：建立误差可量化、备用可动态分配的预测与调度协同方法",
+        "highlights": [
+          "预测与调度协同"
+        ]
+      }
+    },
+    {
+      "style": "info",
+      "title": "2.1 总体研究框架与数据流",
+      "layout": "info_big",
+      "lead": {
+        "text": "以多源运行数据为输入，通过条件区间预测与两阶段鲁棒调度形成一体化优化链路",
+        "highlights": [
+          "条件区间预测",
+          "两阶段鲁棒调度"
+        ]
+      },
+      "regions": {
+        "main": {
+          "items": [
+            {
+              "type": "figure",
+              "role": "big",
+              "file": "images/framework.png",
+              "label": "framework",
+              "aspect": "16:9",
+              "caption": "总体研究框架示意：数据输入、区间预测、风险校准与鲁棒调度模块关系",
+              "prompt": "学术信息图风总体研究框架：横向四阶段（多源数据输入 → 分时段区间预测 → 动态覆盖率校准 → 两阶段鲁棒调度），底部反馈回路指向模型在线更新，每框仅 1 个 4-6 字中文标题，无小字，白底蓝灰配色，比例 16:9。"
+            }
+          ]
+        },
+        "side": {
+          "items": [
+            {
+              "type": "section",
+              "head": "模块分工",
+              "head_align": "center",
+              "items": []
+            },
+            {
+              "type": "markers",
+              "items": [
+                {
+                  "label": "输入层",
+                  "text": "负荷气象融合"
+                },
+                {
+                  "label": "预测层",
+                  "text": "15分钟区间"
+                },
+                {
+                  "label": "校准层",
+                  "text": "分时段修正"
+                },
+                {
+                  "label": "调度层",
+                  "text": "两阶段鲁棒"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "同步检验精度与成本"
+            },
+            {
+              "type": "note",
+              "text": "在线反馈更新模型"
+            }
+          ]
+        }
+      },
+      "summary": {
+        "text": "框架特点：将预测不确定性显式写入调度约束，兼顾运行经济性与安全裕度",
+        "highlights": [
+          "经济性与安全裕度"
+        ]
+      }
+    },
+    {
+      "style": "info",
+      "title": "3.1 三项关键技术方案",
+      "layout": "info_three",
+      "lead": {
+        "text": "围绕特征提取、区间校准与协同优化三项任务展开设计，逐层降低预测与执行偏差",
+        "highlights": [
+          "逐层降低预测与执行偏差"
+        ]
+      },
+      "regions": {
+        "a": {
+          "items": [
+            {
+              "type": "section",
+              "head": "多尺度特征融合",
+              "head_align": "center",
+              "items": []
+            },
+            {
+              "type": "markers",
+              "items": [
+                {
+                  "label": "时段解耦",
+                  "text": "分离基线与扰动"
+                },
+                {
+                  "label": "跨能关联",
+                  "text": "引入热冷滞后项"
+                },
+                {
+                  "label": "轻量推理",
+                  "text": "适配日内滚动"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "输入：负荷、气象与电价"
+            },
+            {
+              "type": "note",
+              "text": "输出：15 min 点预测基线"
+            },
+            {
+              "type": "note",
+              "text": "目标：降低爬坡时段误差"
+            }
+          ]
+        },
+        "b": {
+          "items": [
+            {
+              "type": "section",
+              "head": "自适应区间校准",
+              "head_align": "center",
+              "items": []
+            },
+            {
+              "type": "markers",
+              "items": [
+                {
+                  "label": "残差分组",
+                  "text": "高峰平段分标定"
+                },
+                {
+                  "label": "在线更新",
+                  "text": "滑窗修正覆盖率"
+                },
+                {
+                  "label": "收窄带宽",
+                  "text": "压缩保守冗余"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "机制：分位数回归加残差"
+            },
+            {
+              "type": "note",
+              "text": "指标：覆盖率与平均带宽"
+            },
+            {
+              "type": "note",
+              "text": "目标：90%置信度下紧凑"
+            }
+          ]
+        },
+        "c": {
+          "items": [
+            {
+              "type": "section",
+              "head": "电热储协同调度",
+              "head_align": "center",
+              "items": []
+            },
+            {
+              "type": "markers",
+              "items": [
+                {
+                  "label": "分层约束",
+                  "text": "区间定义不确定集"
+                },
+                {
+                  "label": "错峰消纳",
+                  "text": "午间储热消纳光伏"
+                },
+                {
+                  "label": "快速求解",
+                  "text": "列约束生成收敛"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "约束：电热功率与储能界"
+            },
+            {
+              "type": "note",
+              "text": "策略：日前启停日内修正"
+            },
+            {
+              "type": "note",
+              "text": "目标：压降备用与购电费"
+            }
+          ]
+        }
+      },
+      "summary": {
+        "text": "三项方案依次衔接，分别解决特征表征、不确定性量化与多能协同执行问题",
+        "highlights": [
+          "不确定性量化"
+        ]
+      }
+    },
+    {
+      "style": "info",
+      "title": "4.1 研究计划与阶段安排",
+      "layout": "info_full",
+      "lead": {
+        "text": "按数据构建、模型验证与系统集成三个阶段推进，每阶段设置可核查的里程碑产出",
+        "highlights": [
+          "可核查的里程碑产出"
+        ]
+      },
+      "band": "年度实施路径：分阶段推进与滚动验证",
+      "regions": {
+        "main": {
+          "fill": "none",
+          "pad": 0,
+          "items": [
+            {
+              "type": "timeline",
+              "items": [
+                {
+                  "stage": "阶段一",
+                  "title": "数据清洗与基线搭建",
+                  "time": "2026.09 — 2026.12",
+                  "blocks": [
+                    {
+                      "head": "主要任务",
+                      "items": [
+                        "整理园区多能运行数据",
+                        "复现点值预测基线模型"
+                      ]
+                    },
+                    {
+                      "head": "预期产出",
+                      "items": [
+                        "标准测试数据集",
+                        "基线评测报告"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "stage": "阶段二",
+                  "title": "区间预测与校准验证",
+                  "time": "2027.01 — 2027.05",
+                  "blocks": [
+                    {
+                      "head": "主要任务",
+                      "items": [
+                        "构建条件区间预测网络",
+                        "完成极端天气覆盖率测试"
+                      ]
+                    },
+                    {
+                      "head": "预期产出",
+                      "items": [
+                        "校准模型与消融结果",
+                        "期刊论文初稿 1 篇"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "stage": "阶段三",
+                  "title": "鲁棒调度与综合评估",
+                  "time": "2027.06 — 2027.10",
+                  "blocks": [
+                    {
+                      "head": "主要任务",
+                      "items": [
+                        "接入两阶段鲁棒求解器",
+                        "对比经济性与碳排指标"
+                      ]
+                    },
+                    {
+                      "head": "预期产出",
+                      "items": [
+                        "完整仿真评估结果",
+                        "学位论文与答辩稿"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "summary": {
+        "text": "进度控制：以季度里程碑检验模型精度与求解效率，保障按期完成结题目标",
+        "highlights": [
+          "季度里程碑"
+        ]
+      }
+    },
+    {
+      "type": "end",
+      "title": "感谢各位老师聆听",
+      "subtitle": "敬请批评指正",
+      "info": [
+        "汇报人：示例姓名",
+        "示例大学 · 2026 年 12 月"
+      ]
+    }
+  ]
+}

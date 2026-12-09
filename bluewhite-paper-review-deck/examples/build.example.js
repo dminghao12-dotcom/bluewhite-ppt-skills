@@ -4,10 +4,10 @@ const P = require("./bluedeck/paper");
 const d = new Deck();                          // new Deck({ logo: "logo.png" }) 可放学校 LOGO
 
 // 真实图：{ path, ratio }，ratio 来自 paperfig.py crop 的输出
-// 交 Hermes 生图的空位：给说明 + 比例，prompt 省略则套库里的默认风格后缀
+// 待 AI 生图的空位：给说明 + 比例，prompt 省略则套库里的默认风格后缀
 const F  = (ar, label, prompt) => ({ d: label, p: prompt, ar });
-// 自己有 PDF 就用 { path, ratio } 直接贴；没有就留 kind:"paper" 让 Hermes 去找
-const FP = (ar, label, src) => ({ d: label, ar, kind: "paper", source: src });  // 交 Hermes 检索裁图
+// 自己有 PDF 就用 { path, ratio } 直接贴；暂时没 PDF 可留 kind:"paper" 写入补图清单
+const FP = (ar, label, src) => ({ d: label, ar, kind: "paper", source: src });
 
 P.cover(d, { tag: "文献汇报", title: "汇报主题",
   info: ["汇 报 人：【待填】", "指导教师：【待填】", "汇报日期：【待填】"],
@@ -59,4 +59,7 @@ Object.entries(SRC).forEach(([n, f]) => d.T(d.all[+n - 1],
 // 注：底部已被深蓝通栏占用的版式，把来源并进通栏文字里
 
 d.save("文献汇报.pptx");
-// 然后：python3 bluedeck/make_hermes_md.py 文献汇报_图片占位清单.json Hermes任务.md "文献汇报"
+// 接着：
+//   python bluedeck/audit.py 文献汇报.pptx
+//   bash bluedeck/render.sh 文献汇报.pptx
+//   python bluedeck/make_hermes_md.py 文献汇报_图片占位清单.json 配图任务.md "文献汇报"

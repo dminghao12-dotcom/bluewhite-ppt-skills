@@ -1,5 +1,14 @@
 # 更新记录
 
+## 2.3（2026-12-09）
+
+**全面提升跨模型、跨 Agent 与跨平台稳定性**
+- **仓库通用**：新增零依赖环境体检脚本 `check_env.py`（检查依赖、渲染引擎与中文字体并输出四套就绪总览）；总说明新增「做出示例效果的 3 个关键」与选型建议。
+- **`bluewhite-paper-review-deck`**：`SKILL.md` 瘦身 82%（移除文档内重复粘贴的上千行源码，改为直接引用 `bluedeck/`），清理内部工具名词；`paperfig.py` 支持跨平台临时目录与 `PyMuPDF` 自动兜底（Windows 无 poppler 也可裁论文原图，并新增 `cover` 命令与宽泛图注识别）；新增自动体检脚本 `bluedeck/audit.py`；放宽配图通道分级策略。
+- **`blue-report-ppt`**：`SKILL.md` 改为精简中文并置顶五条防呆铁律；`tpl.py check` 升级为自动比对原始模板库，可揪出所有未替换的原模板文案并拦截非法反斜杠与残余分隔符；`tpl.py` 新增跨平台 `render` 命令（Windows 自动退回 PowerPoint / WPS COM）。
+- **`dachuang-ppt`**：`SKILL.md` 瘦身 78%（历史专项细则拆入 `references/advanced-cases.md`）；新增独立跨平台渲染脚本 `scripts/render.py`（Windows 无 LibreOffice 自动退回 PowerPoint / WPS COM）；放宽配图降级策略，扩展模板自动搜索路径。
+- **`research-ppt-skill`**：新增 7 页最小合规起步样板 `assets/starter-minimal.json`（生成 / lint / `spec_audit` 零错零警全部通过）；`SKILL.md` 置顶 10 条硬铁律并放宽生图通道分级规则；`scripts/render.py` 补齐 Windows COM 导出 PDF 与动态长宽比。
+
 ## 2.2.1（2026-12-09）
 
 - **blue-report-ppt**：修复 Windows 下因反斜杠路径导致 `.rels` 被误删以及重复页 / 跨页拼装 / 复制图表写入非法路径的问题，`check` 新增反斜杠校验；`tpl.py` 新增 `render` 子命令，支持 LibreOffice + poppler（或 PyMuPDF），并在 Windows 无 LibreOffice 时自动回退到 PowerPoint / WPS COM 导出 PDF 与逐页预览图。

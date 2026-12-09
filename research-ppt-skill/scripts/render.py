@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def powerpoint(source, destination, indices, width):
+    import sys
     import win32com.client
     app = win32com.client.DispatchEx('PowerPoint.Application')
     deck = None
@@ -26,12 +27,24 @@ def powerpoint(source, destination, indices, width):
         deck = app.Presentations.Open(str(source), ReadOnly=True, Untitled=False, WithWindow=False)
         count = deck.Slides.Count
         indices = indices or list(range(1, count + 1))
+        sw, sh = deck.PageSetup.SlideWidth, deck.PageSetup.SlideHeight
+        height = round(width * sh / sw) if sw and sh else round(width * 9 / 16)
         for i in indices:
-            deck.Slides(i).Export(str(destination / f'slide-{i:02d}.png'), 'PNG', width, round(width * 9 / 16))
+            deck.Slides(i).Export(str(destination / f'slide-{i:02d}.png'), 'PNG', width, height)
+        try:
+            deck.SaveAs(str(destination / (source.stem + '.pdf')), 32)  # ppSaveAsPDF
+        except Exception as exc:
+            print(f'Note: PDF export failed via COM (PNGs generated): {exc}', file=sys.stderr)
     finally:
         if deck is not None:
-            deck.Close()
-        app.Quit()
+            try:
+                deck.Close()
+            except Exception:
+                pass
+        try:
+            app.Quit()
+        except Exception:
+            pass
     return indices
 
 
