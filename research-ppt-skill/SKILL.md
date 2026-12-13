@@ -3,7 +3,7 @@ name: research-ppt-skill
 description: 用《学术风ppt模板-蓝色》原生版式制作可编辑科研 PowerPoint。用于开题、中期、毕业答辩、组会、学术报告、论文精读及大创和项目答辩。按材料选取原模板页，保留字号、字色、图位、分组和信息密度。普通述职、工作复盘仍用 blue-report-ppt。
 license: MIT
 metadata:
-  version: 3.0.0
+  version: 3.0.1
 ---
 
 # 科研 PPT · 学术蓝原版
@@ -25,7 +25,7 @@ metadata:
 
 ## 生成
 
-先确认原件可用。脚本依次读取 `--template`、环境变量 `PPT_BLUE_TEMPLATE`、技能的 `assets/学术风ppt模板-蓝色.pptx` 和当前目录的同名文件。无匹配原件时保留大纲与选页清单，说明缺少哪个文件。原件指纹与对象 ID 绑定，不能拿其他蓝色模板替代。用户明确要试跑无模板示例时，按 [7 页经典信息图试用稿](README.md#无需原件的试用稿) 操作，说明使用的是旧版式。
+技能自带 73 页原模板 `assets/学术风ppt模板-蓝色.pptx`，默认直接使用。显式传入的 `--template` 或环境变量 `PPT_BLUE_TEMPLATE`、`BLUEWHITE_TEMPLATE` 优先于内置文件。若旧配置指向失效路径，用 `--template` 指向内置原件。若文件缺失或损坏，按 [安装说明](INSTALL.md) 恢复并核对指纹。用户明确要试跑经典版时，参阅 [7 页经典信息图试用稿](README.md#无需原件的试用稿)。
 
 ```bash
 python scripts/blueprint.py list

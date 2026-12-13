@@ -1,4 +1,4 @@
-"""按固定清单打包科研技能。--public 不读取原件，默认的本地包仅供模板持有者使用。"""
+"""打包独立科研技能。公开包只收录清单中的文件和仓库内校验通过的 73 页原模板。"""
 import argparse
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
@@ -24,10 +24,14 @@ FILES = [
 
 def pack(out, template=None, *, public=False):
     if public and template is not None:
-        raise ValueError('公开包不能指定原模板。')
+        raise ValueError('公开包固定使用仓库内的 73 页原模板。')
     if out.exists():
         raise ValueError('同名文件已存在，请指定新文件名。')
-    source = None if public else template_path(template)
+    # 公开包不从外部环境变量或当前工作目录取文件。
+    bundled = ROOT / 'assets' / FILENAME
+    if public and bundled.resolve() != bundled:
+        raise ValueError('公开包的原模板不能是符号链接。')
+    source = template_path(bundled if public else template)
     for name in FILES:
         path = ROOT / name
         if not path.is_file() or path.resolve() != path:
@@ -40,12 +44,11 @@ def pack(out, template=None, *, public=False):
                 archive.writestr(PREFIX + name, text.rstrip() + '\n')
             else:
                 archive.write(ROOT / name, PREFIX + name)
-        if source is not None:
-            archive.write(source, PREFIX + 'assets/' + FILENAME, compress_type=ZIP_STORED)
+        archive.write(source, PREFIX + 'assets/' + FILENAME, compress_type=ZIP_STORED)
     with ZipFile(out) as archive:
         if archive.testzip():
             raise ValueError('压缩包校验失败')
-    label = '公开包，无原模板' if public else '本地包，含原模板，请勿公开'
+    label = '公开包，含 73 页原模板' if public else '本地包，含 73 页原模板'
     print(f'{label} → {out}')
 
 
@@ -53,7 +56,7 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('-o', '--out', type=Path, required=True)
     mode = cli.add_mutually_exclusive_group()
-    mode.add_argument('--public', action='store_true', help='只打包公开代码、说明和样例，不读取原件')
+    mode.add_argument('--public', action='store_true', help='随包提供仓库内的 73 页原模板')
     mode.add_argument('--template', type=Path, help='将指定的原件加入本地包')
     args = cli.parse_args()
     pack(args.out, args.template, public=args.public)

@@ -1,4 +1,5 @@
-"""Public releases must work without, and never contain, the academic template."""
+"""Public releases must ship the verified 73-page template and work in isolation."""
+import hashlib
 import os
 from pathlib import Path
 import subprocess
@@ -12,21 +13,29 @@ from pptx import Presentation
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE / 'scripts'))
-from pack_skill import pack
+from blueprint import DIGEST, FILENAME
+from pack_skill import PREFIX, pack
 
 
 class PublicPackageTests(unittest.TestCase):
     def test_public_package_is_standalone(self):
         with tempfile.TemporaryDirectory() as tmp:
             archive = Path(tmp) / 'release.zip'
-            with patch('pack_skill.template_path', side_effect=AssertionError('template access')):
+            with patch.dict(os.environ, {'PPT_BLUE_TEMPLATE': str(Path(tmp) / 'elsewhere.pptx')}):
                 pack(archive, public=True)
             with ZipFile(archive) as z:
                 self.assertEqual(len(z.namelist()), len(set(z.namelist())))
+                template = PREFIX + 'assets/' + FILENAME
+                self.assertEqual([n for n in z.namelist() if n.lower().endswith('.pptx')], [template])
+                digest = hashlib.sha256()
+                with z.open(template) as data:
+                    for chunk in iter(lambda: data.read(1 << 20), b''):
+                        digest.update(chunk)
+                self.assertEqual(digest.hexdigest(), DIGEST)
                 for name in z.namelist():
                     self.assertTrue(name.startswith('research-ppt-skill/'))
                     self.assertNotIn('..', Path(name).parts)
-                    self.assertNotIn(Path(name).suffix.lower(), {'.pptx', '.pdf', '.docx', '.zip'})
+                    self.assertNotIn(Path(name).suffix.lower(), {'.pdf', '.docx', '.zip'})
                 self.assertIn(b'/*DATA*/null', z.read('research-ppt-skill/assets/blueprint-gallery.html'))
                 z.extractall(tmp)
             root = Path(tmp) / 'research-ppt-skill'
@@ -38,6 +47,9 @@ class PublicPackageTests(unittest.TestCase):
                                            'PPT_BLUE_TEMPLATE': '', 'BLUEWHITE_TEMPLATE': ''})
 
             self.assertEqual(len(run('scripts/blueprint.py', 'list').splitlines()), 73)
+            run('scripts/blueprint.py', 'build', 'assets/shading-defense.json', '-o', 'out/defense.pptx')
+            run('scripts/blueprint_check.py', 'assets/shading-defense.json', 'out/defense.pptx')
+            self.assertEqual(len(Presentation(root / 'out/defense.pptx').slides), 8)
             run('scripts/prep_figs.py', 'assets/starter-minimal.json', 'out/ready.json')
             run('scripts/dense_deck.py', '--content', 'out/ready.json', '--output', 'out/starter.pptx')
             self.assertEqual(len(Presentation(root / 'out/starter.pptx').slides), 7)
@@ -48,6 +60,18 @@ class PublicPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError):
                 pack(Path(tmp) / 'public.zip', Path('local.pptx'), public=True)
+
+    def test_public_package_rejects_missing_or_modified_template(self):
+        with tempfile.TemporaryDirectory() as tmp, patch('pack_skill.ROOT', Path(tmp).resolve()):
+            out = Path(tmp) / 'public.zip'
+            source = Path(tmp) / 'assets' / FILENAME
+            with self.assertRaisesRegex(ValueError, '未找到'):
+                pack(out, public=True)
+            source.parent.mkdir()
+            source.write_bytes(b'wrong template')
+            with self.assertRaisesRegex(ValueError, '指纹不匹配'):
+                pack(out, public=True)
+            self.assertFalse(out.exists())
 
 
 if __name__ == '__main__':

@@ -4,23 +4,13 @@
 
 [安装与依赖](INSTALL.md) · [技能入口](SKILL.md) · [73 页选页指南](references/blueprint-pages.md) · [JSON 字段](references/blueprint-input.md)
 
-## 无需原件的试用稿
-
-在本目录安装依赖后，运行下列命令体验可编辑的 7 页经典信息图样稿。附带两张示例图，另有四个图位留待替换，配图说明在 `out/images/`。
-
-```bash
-python scripts/prep_figs.py assets/starter-minimal.json out/ready.json
-python scripts/dense_deck.py --content out/ready.json --output out/starter.pptx
-python scripts/lint.py --input out/starter.pptx
-```
-
-这是沿用旧版排版的独立示例。要求复现学术蓝原版时，请先按 [安装说明](INSTALL.md) 配置模板。
+**已内置 [73 页学术蓝原件](assets/学术风ppt模板-蓝色.pptx)**，也可以 [单独下载 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/academic-blue-73.pptx)。首次运行可参考 [8 页外遮阳答辩样稿](INSTALL.md#第一次使用)。
 
 ## 使用学术蓝原版
 
 把论文、申报书或课题材料交给助手，可直接说“用科研 PPT 技能做一份开题汇报，按原版学术蓝模板选页，讲清问题、研究设计与验证方法，配逐页讲稿。”
 
-GitHub 源码和公开包都需要自备同版原件。生成时默认移除原母版校徽，可替换为本单位标识。新建输出文件时请使用不同的文件名。
+安装依赖后，下面的命令将使用内置模板生成森林水文开题稿、预览和讲稿。生成时默认移除原母版校徽，可替换为本单位标识。新建输出文件时请使用不同的文件名。
 
 ```bash
 python scripts/blueprint.py build assets/forest-study.json -o out/forest.pptx --report out/density.json
@@ -33,13 +23,23 @@ python scripts/notes_docx.py --input out/forest.pptx --output out/讲稿.docx
 
 ## 挑选版式
 
-配置好原件后，用该原件直接导出的 73 页 PDF 执行下列命令。在浏览器打开生成的 HTML，点选页面并导出待填写的 JSON。同一页可以重复选择，每次填写不同的内容。
+将内置模板导出为 73 页的 `原模板.pdf`，执行下列命令。在浏览器打开生成的 HTML，点选页面并导出待填写的 JSON。同一页可以重复选择，每次填写不同的内容。
 
 ```bash
 python scripts/blueprint_gallery.py 原模板.pdf -o out/版式选择器.html
 ```
 
 在命令行也可以用 `list` 看全稿、`inspect` 读指定页的原文和排版、`plan` 写内容清单、`build` 生成成品。原版抽页命令 `sample` 用于比对原貌，保留模板本身的示例内容。
+
+## 无需原件的试用稿
+
+需要沿用经典信息图版式时，可以生成下面的 7 页试用稿。附带两张示例图，另有四个图位留待替换，配图说明在 `out/images/`。
+
+```bash
+python scripts/prep_figs.py assets/starter-minimal.json out/ready.json
+python scripts/dense_deck.py --content out/ready.json --output out/starter.pptx
+python scripts/lint.py --input out/starter.pptx
+```
 
 ## 旧工程
 

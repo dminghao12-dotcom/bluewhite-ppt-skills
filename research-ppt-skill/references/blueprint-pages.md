@@ -18,10 +18,9 @@
 
 ### 直接生成选页清单
 
-在技能根目录运行。将模板原件的路径写入 `PPT_BLUE_TEMPLATE`。如果模板已经按原名放在 `assets/` 下，可省去第一行。Windows PowerShell 可用 `$env:PPT_BLUE_TEMPLATE = "模板完整路径"` 设置变量。按需要选择一条 `plan` 命令，输出文件请用新名字。
+在技能根目录运行。脚本会读取 `assets/` 中自带的 73 页原件。按需要选择一条 `plan` 命令，输出文件请用新名字。
 
 ```bash
-export PPT_BLUE_TEMPLATE="/模板所在目录/学术风ppt模板-蓝色.pptx"
 python scripts/blueprint.py list
 python scripts/blueprint.py inspect 19,28,44
 python scripts/blueprint.py plan 3,5,10,19,15,32,21,44,41,70,67,72 --scene research -o research.json

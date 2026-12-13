@@ -1,10 +1,15 @@
 # 更新记录
 
+## [3.0.1](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.0.1)（2026-12-13）
+
+- 源码仓库和 [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/research-ppt-skill-v3.0.1.zip) 现已包含 73 页 [学术蓝原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/academic-blue-73.pptx)，三个科研场景均可直接选页。工作汇报沿用原版。
+- 快速开始直接生成首页的 8 页答辩样稿。打包时核对原件指纹，并在独立目录验证解压后的技能与示例。
+
 ## [3.0.0](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.0.0)（2026-12-13）
 
 - 科研汇报、论文精读和项目答辩合并到 `research-ppt-skill`，三个场景均按用户提供的 73 页原稿选页。已有脚本及调用名称保留用于兼容。
 - 新增版式索引、离线选页、内容清单、原生对象填充、模板对照检查、逐页讲稿与本地打包。图表和工作簿按页独立，支持复用同一页和替换组内图片。
-- 公开发行包带有 7 页经典信息图试用稿的源文件，可独立试跑。复现学术蓝原版须自行提供匹配的 73 页模板。
+- 提供 7 页经典信息图试用稿的源文件。此版本的用户可从 3.0.1 补下载 73 页模板。
 - 工作汇报 `blue-report-ppt` 保持 2.3 时的文件、接口和示例。
 
 ## 2.3（2026-12-09）

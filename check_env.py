@@ -112,13 +112,13 @@ def check_template():
     options = [Path(override).expanduser()] if override else [ROOT / "research-ppt-skill" / "assets" / name, Path.cwd()/name]
     template = next((f for f in options if f.is_file()), None)
     if template is None:
-        return False, "请设置 PPT_BLUE_TEMPLATE 或将原件放到 research-ppt-skill/assets/"
+        return False, "请检查模板路径设置或从完整科研包恢复 research-ppt-skill/assets/学术风ppt模板-蓝色.pptx"
     digest = hashlib.sha256()
     with template.open("rb") as source:
         for chunk in iter(lambda: source.read(1024 * 1024), b""):
             digest.update(chunk)
     if digest.hexdigest() != "4261388ae1e11631e37dbc4d814b20ecfac7cfe39cbadcf58d79ce111c415837":
-        return False, "原件指纹不匹配，请使用指定的 73 页版本"
+        return False, "原件指纹不匹配，请检查模板路径设置或从完整科研包恢复 73 页原件"
     return True, "73 页模板原件匹配"
 
 

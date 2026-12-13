@@ -1,7 +1,7 @@
 """Offline template integration tests.
 
-Use the local assets/学术风ppt模板-蓝色.pptx or set PPT_BLUE_TEMPLATE to the
-original document. The private template is not distributed with the code.
+Use the bundled assets/学术风ppt模板-蓝色.pptx or set PPT_BLUE_TEMPLATE to
+another copy of the original document.
 """
 from io import BytesIO
 import os

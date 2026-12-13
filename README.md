@@ -4,9 +4,9 @@
   <strong>从论文与工作记录生成可编辑的蓝白 PPT</strong>
 </p>
 <p align="center">
-  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.0/research-ppt-skill-v3.0.0.zip"><strong>科研包 v3.0.0</strong></a> ·
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/research-ppt-skill-v3.0.1.zip"><strong>完整科研包</strong></a> ·
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/academic-blue-73.pptx">73 页原模板</a> ·
   <a href="#快速开始">快速开始</a> ·
-  <a href="#学术蓝原版">学术蓝原版</a> ·
   <a href="#工作汇报">工作汇报</a>
 </p>
 
@@ -18,8 +18,8 @@
   <a href="research-ppt-skill/references/blueprint-pages.md">浏览 73 页版式索引</a>
 </p>
 
-> [!IMPORTANT]
-> 复现上图需要自备 73 页原件 `学术风ppt模板-蓝色.pptx`。公开仓库和下载包均不含该原件。没有原件，也可以直接运行 [7 页科研样稿](#先试跑一份样稿)，或使用仓库自带的 [36 页工作汇报模板库](#工作汇报)。
+> [!TIP]
+> **v3.0.1 已内置 73 页《学术风ppt模板-蓝色》。** 下载 [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/research-ppt-skill-v3.0.1.zip) 即可 [生成上图的 8 页答辩样稿](#先试跑一份样稿)。只想在 PowerPoint 里改稿，可以 [单独下载原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/academic-blue-73.pptx)。
 
 ## 快速开始
 
@@ -30,7 +30,7 @@
 ```text
 请从 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 安装或更新
 research-ppt-skill 和 blue-report-ppt，安装依赖并在仓库根目录运行 check_env.py。
-保留我已有的模板和成稿。如果没有学术蓝原件，先生成 7 页科研试用稿。
+保留我已有的模板和成稿。用内置的 73 页学术蓝模板生成 8 页外遮阳答辩样稿。
 ```
 
 安装后附上材料，告诉助手听众、时长和最想讲清的问题。下面四个例子可以直接改写。
@@ -44,19 +44,18 @@ research-ppt-skill 和 blue-report-ppt，安装依赖并在仓库根目录运行
 
 ### 先试跑一份样稿
 
-准备 Python 3.9 或以上版本。已有科研包，解压后从第三行开始。
+使用 Python 3.9 或以上版本。下载科研包的用户解压后，从 `cd research-ppt-skill` 开始运行。脚本会自动读取 [内置模板](research-ppt-skill/assets/学术风ppt模板-蓝色.pptx)。
 
 ```bash
 git clone https://github.com/dminghao12-dotcom/bluewhite-ppt-skills.git
 cd bluewhite-ppt-skills
 cd research-ppt-skill
 python -m pip install -r requirements.txt
-python scripts/prep_figs.py assets/starter-minimal.json out/ready.json
-python scripts/dense_deck.py --content out/ready.json --output out/starter.pptx
-python scripts/lint.py --input out/starter.pptx
+python scripts/blueprint.py build assets/shading-defense.json -o out/defense.pptx --report out/density.json
+python scripts/blueprint_check.py assets/shading-defense.json out/defense.pptx
 ```
 
-打开 **`out/starter.pptx`**。这份 7 页样稿沿用经典蓝白信息图版式，带有两张示例图。第 4、5 页共预留四个图位，对应的配图说明在 `out/images/`。查阅 [安装说明](research-ppt-skill/INSTALL.md) 可了解字体、预览和模板配置。
+打开 **`out/defense.pptx`**，在第 5 页点选柱状图查看数据，在第 6 页核对原始读数。`out/density.json` 记录各页与原模板的字宽差异。另有 [7 页经典信息图示例](research-ppt-skill/README.md#无需原件的试用稿) 和 [36 页工作汇报模板库](#工作汇报)。
 
 ## 学术蓝原版
 
@@ -73,10 +72,9 @@ python scripts/lint.py --input out/starter.pptx
 
 ### 复现首页样稿
 
-把未经另存的原件放在 `research-ppt-skill/assets/`，或将环境变量 `PPT_BLUE_TEMPLATE` 指向该文件。以下命令在 `research-ppt-skill/` 内执行，生成 PPTX 和逐页讲稿。
+按 [快速开始](#先试跑一份样稿) 生成答辩稿后，在 `research-ppt-skill/` 内执行以下命令，将备注导出为逐页讲稿。
 
 ```bash
-python scripts/blueprint.py build assets/shading-defense.json -o out/defense.pptx --report out/density.json
 python scripts/notes_docx.py --input out/defense.pptx --output out/讲稿.docx
 ```
 
@@ -90,7 +88,7 @@ python scripts/blueprint_check.py assets/shading-defense.json out/defense.pptx -
 <details>
 <summary><strong>换成自己的课题，如何选页和填图？</strong></summary>
 
-运行 `list` 即可查看 73 页文字索引。准备好原件后，用 `inspect` 查看图位宽高比、原文长度和字号，用 `plan` 创建待填写清单。
+运行 `list` 查看 73 页文字索引，用 `inspect` 查看图位宽高比、原文长度和字号，用 `plan` 创建待填写清单。
 
 ```bash
 python scripts/blueprint.py list
@@ -149,6 +147,10 @@ python scripts/blueprint.py plan 3,5,31,15,48,69,70,72 --scene defense -o out/co
 </details>
 
 ## 常见问题
+
+**已经安装 v3.0.0，怎么补上模板？**
+
+下载 [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/research-ppt-skill-v3.0.1.zip) 更新技能，或 [只下载 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/academic-blue-73.pptx)，将文件改名为 `学术风ppt模板-蓝色.pptx`，放进 `research-ppt-skill/assets/`。如果此前设置过 `PPT_BLUE_TEMPLATE` 或 `BLUEWHITE_TEMPLATE`，请检查它是否仍指向旧文件。
 
 **为什么文件名相同，仍提示原件指纹不匹配？**
 
