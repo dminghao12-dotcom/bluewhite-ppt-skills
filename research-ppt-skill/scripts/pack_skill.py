@@ -8,7 +8,7 @@ from blueprint import FILENAME, template_path
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'research-ppt-skill/'
 FILES = [
-    'SKILL.md', 'README.md', 'INSTALL.md', 'LICENSE', 'requirements.txt', 'agents/openai.yaml',
+    'SKILL.md', 'README.md', 'INSTALL.md', 'LICENSE', '73页版式选择器.html', 'requirements.txt', 'agents/openai.yaml',
     'assets/blueprint-pages.json', 'assets/blueprint-gallery.html', 'assets/forest-study.json',
     'assets/reading-practice.json', 'assets/shading-defense.json', 'assets/fonts/fonts.conf',
     'references/blueprint-pages.md', 'references/blueprint-input.md',

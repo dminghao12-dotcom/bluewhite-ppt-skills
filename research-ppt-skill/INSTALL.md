@@ -1,12 +1,21 @@
 # 安装学术蓝科研技能
 
-[下载完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/research-ppt-skill-v3.0.1.zip) · [单独下载 73 页原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/academic-blue-73.pptx)
+[下载完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/research-ppt-skill-v3.1.0.zip) · [单独下载 73 页原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/academic-blue-73.pptx)
 
 **源码和完整科研包都已包含 `assets/学术风ppt模板-蓝色.pptx`。** 直接解压即可，保留文件夹结构。只想手工编辑时，单独下载 PPTX，用 PowerPoint 打开后另存一份。
 
 ## 第一次使用
 
-需要 AI 助手调用时，把含有 `SKILL.md` 的整个 `research-ppt-skill` 文件夹放进助手的技能目录。只使用命令行时，在该文件夹中运行以下命令。建议使用 Python 3.9 或更高版本。
+将解压出的 `research-ppt-skill` 文件夹交给助手即可。内置 73 页原模板和可直接打开的 `73页版式选择器.html`。按材料逐页选版，默认无需手动选页。
+
+```text
+请读 SKILL.md，自动配置依赖，用我的材料制作一份可编辑的科研 PPT。
+```
+
+<details>
+<summary>使用命令行</summary>
+
+在技能目录运行以下命令。建议使用 Python 3.9 或更高版本。
 
 ```bash
 python -m pip install -r requirements.txt
@@ -16,9 +25,13 @@ python scripts/blueprint_check.py assets/shading-defense.json out/defense.pptx
 
 完成后打开 `out/defense.pptx`。这份 8 页教学样稿使用内置模板中的三图对照、技术路线、原生图表和表格。再次生成时，给输出文件换一个名字。
 
+</details>
+
 ## 更新旧版或恢复模板
 
-从 v3.0.0 更新时，可以直接安装 [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/research-ppt-skill-v3.0.1.zip)。如只补原件，将 [单独下载的 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/academic-blue-73.pptx) 改名为 `学术风ppt模板-蓝色.pptx`，保存到 `research-ppt-skill/assets/`。请保留自己修改过的副本。
+已有学术蓝内容清单可以直接继续使用。原先的两套独立入口已并入本技能。若先前手动安装过旧入口，新稿直接使用 `research-ppt-skill`。
+
+从 v3.0.0 更新时，可以直接安装 [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/research-ppt-skill-v3.1.0.zip)。如只补原件，将 [单独下载的 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/academic-blue-73.pptx) 改名为 `学术风ppt模板-蓝色.pptx`，保存到 `research-ppt-skill/assets/`。请保留自己修改过的副本。
 
 默认读取内置文件。排查路径问题时，脚本按以下顺序选择原件。
 

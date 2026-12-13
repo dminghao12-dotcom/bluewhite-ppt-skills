@@ -13,7 +13,7 @@ from pptx import Presentation
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE/'scripts'))
-from blueprint import INDEX, ROUTES, build, parse_pages, read_slots, scaffold, template_path
+from blueprint import INDEX, build, candidates, parse_pages, read_slots, scaffold, template_path
 from blueprint_check import check
 from template_package import TemplatePackage, NS
 from template_slots import ASSETS, objects, picture_fill, set_image, EMBED
@@ -41,13 +41,38 @@ class BlueprintTests(unittest.TestCase):
         for n, meta in INDEX.items():
             root = deck.add_slide(n).root
             spec = read_slots(root,n)
+            self.assertEqual(meta['width'], spec['density'])
+            for keyword in meta['keywords']:
+                self.assertEqual(parse_pages(keyword), [n])
             text_count += len(spec['text'])
             self.assertEqual(set(meta['pictures'] + meta['decor']), set(spec['images']))
             self.assertEqual(set(meta['pictures']), set(scaffold(root,n).get('images', {})))
             self.assertFalse(set(meta['ignore']).intersection(spec['text']))
         self.assertEqual(text_count, 993)
         self.assertEqual(sum(len(v['pictures']) for v in INDEX.values()), 200)
-        self.assertEqual([len(parse_pages(seq)) for seq in ROUTES.values()], [12,10,13])
+
+    def test_choose_by_content_across_the_entire_template(self):
+        self.assertEqual(parse_pages('3，目录,三图对照,技术路线,柱状图,表格,四项难点,致谢'),
+                         [3,5,31,15,48,69,70,72])
+        self.assertEqual(parse_pages('单图精读,技术路线,56,三图对照,单图精读,71-72'),
+                         [28,15,56,31,28,71,72])
+        self.assertEqual(candidates('原生图表', images=2), [48])
+        self.assertEqual(candidates('表格', images=1), [])
+        self.assertEqual(candidates(images=3, width=INDEX[31]['width'])[0], 31)
+        with self.assertRaisesRegex(ValueError, '对应多页'):
+            parse_pages('双图')
+        with self.assertRaisesRegex(ValueError, '没有匹配'):
+            parse_pages('不存在的版式')
+
+    def test_old_labels_do_not_select_layouts(self):
+        sample = ASSETS / 'reading-practice.json'
+        job = json.loads(sample.read_text(encoding='utf-8'))
+        self.assertNotIn('scene', job)
+        job['scene'] = 'defense'
+        report = build(self.template, job, ASSETS, self.out)
+        self.assertEqual([r['page'] for r in report], [s['page'] for s in job['slides']])
+        with redirect_stdout(StringIO()):
+            check(sample, self.out, self.template)
 
     def test_complete_examples(self):
         for name in ('forest-study','shading-defense','reading-practice'):

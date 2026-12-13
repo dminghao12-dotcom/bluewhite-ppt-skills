@@ -1,20 +1,6 @@
-> 新建原版学术蓝答辩稿只需安装 [统一科研技能](../research-ppt-skill/INSTALL.md)。下文仅供维护旧工程和自有赛事模板使用。
+# 旧版项目工程依赖
 
-# 安装与依赖（任何 agent 通用）
-
-本技能是一个**标准 SKILL.md 技能目录**：`SKILL.md`（给 agent 的操作手册）+ `references/`（按需读取的细则）+ `scripts/`（Python 脚本）+ `assets/`（示例与模板）。不绑定某个 agent。
-
-## 1. 放到 agent 的技能目录
-
-| 环境 | 放哪里 |
-|---|---|
-| Claude Code | `~/.claude/skills/<技能名>/`（个人），或项目里的 `.claude/skills/<技能名>/` |
-| Claude 应用（claude.ai / 桌面端） | 把单个技能文件夹打成 zip，在设置的技能页上传 |
-| Hermes Agent | `~/.hermes/skills/productivity/<技能名>/` |
-| Codex 及其他支持 SKILL.md 的 agent | 放进它的技能目录（按所用版本的文档），或在会话里让它先读 `SKILL.md` |
-| 不用 agent | 自己写 `content.json` / 页函数，直接调 `scripts/` 里的脚本 |
-
-两个技能（`research-ppt-skill`、`dachuang-ppt`）是**两个独立目录**，各自放一份；互相只在“选哪套”时提到对方，缺了另一套也能用。
+新稿请使用 [科研 PPT](../../research-ppt-skill/INSTALL.md)。以下说明仅适用于维护旧源文件，详细用法见 [原流程](references/legacy-project.md)。
 
 ## 2. Python 依赖（3.10+）
 
@@ -25,7 +11,7 @@ python -m pip install jieba        # lint 断词检查更准
 ```
 
 - 脚本用 `import pymupdf`，请装 PyMuPDF 1.24 以上（更早的版本只有 `import fitz`）。
-- 想隔离环境：`python -m venv .venv && .venv/bin/pip install …`，之后把 `$PY` 设成这个解释器。SKILL.md 里的命令都写成 `$PY $S/scripts/…`：`$PY` = 这个 Python，`$S` = 技能目录。
+- 想隔离环境：`python -m venv .venv && .venv/bin/pip install …`，之后把 `$PY` 设成这个解释器。旧流程中的命令都写成 `$PY $S/scripts/…`：`$PY` = 这个 Python，`$S` = 技能目录。
 
 ## 3. 渲染与导出
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import fitz
 
-from blueprint import INDEX, ROUTES, parse_pages, scaffold, template_path, density
+from blueprint import INDEX, scaffold, template_path, density
 from template_package import TemplatePackage
 from template_slots import ASSETS
 
@@ -25,8 +25,7 @@ def generate(template, pdf, outfile):
             jpg = p.get_pixmap(matrix=m).tobytes('jpeg', jpg_quality=86)
             cards.append(dict(**row, plan=plan, count=density(slide.root,row['ignore']),
                               image=base64.b64encode(jpg).decode('ascii')))
-    routes = {name:parse_pages(raw) for name,raw in ROUTES.items()}
-    data = json.dumps(dict(cards=cards, routes=routes), ensure_ascii=False, separators=(',',':'))
+    data = json.dumps(dict(cards=cards), ensure_ascii=False, separators=(',',':'))
     html = (ASSETS/'blueprint-gallery.html').read_text(encoding='utf-8')
     outfile.parent.mkdir(exist_ok=True, parents=True)
     with outfile.open('x', encoding='utf-8') as out:

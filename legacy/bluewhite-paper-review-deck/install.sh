@@ -75,6 +75,6 @@ say ""; say "== 4/4 版式与体检自检 =="
 NODE_PATH="${NP:-${NODE_PATH:-}}" node examples/smoke_test.js || exit 1
 "$PY_BIN" bluedeck/audit.py examples/smoke_out.pptx || exit 1
 say ""
-say "安装完成。把 SKILL.md 交给你的 agent，让它按里面的流程做 PPT。"
+say "旧工程依赖已安装。已有源稿的用法见 references/legacy-js.md。"
 [ -n "${NP:-}" ] && say "记得：export NODE_PATH=$NP"
 exit 0

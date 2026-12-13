@@ -18,9 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 main{margin:0 4%;padding-bottom:140px}
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:21px 0 14px}
 .toolbar span{margin-left:auto;font-variant-numeric:tabular-nums;color:#536681}
-#groups{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-#groups button{background:none;border:0;color:#4c6381;padding:5px 11px}
-#groups [aria-pressed=true],.primary{background:var(--blue);color:white;font-weight:600;border-color:var(--blue)}
+.primary{background:var(--blue);color:white;font-weight:600;border-color:var(--blue)}
 .primary:hover{background:#0d3369}
 #tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(370px,100%),1fr));gap:20px}
 article{border:1px solid #d4dfec;border-radius:6px;background:white;overflow:hidden}
@@ -46,24 +44,29 @@ dialog .line{padding:12px 16px;border-top:1px solid #ebf0f7}
 dialog p{padding:0 16px 16px;color:#516681}
 dialog .line button+button{margin-left:2px}
 #blank{color:#455e7c;padding:20px 0}
-@media(max-width:720px){header{flex-wrap:wrap}header input{width:100%}footer{flex-wrap:wrap;gap:7px}#queue{min-width:65%}footer select{margin-right:auto}.toolbar{gap:7px}button,select{font-size:14px;padding:6px 9px}}
+@media(max-width:720px){header{flex-wrap:wrap}header input{width:100%}footer{flex-wrap:wrap;gap:7px}#queue{min-width:65%}.toolbar{gap:7px}button,select{font-size:14px;padding:6px 9px}}
 </style>
 <header><div><h1>科研 PPT · 学术蓝原版</h1><small>原稿 73 页　点击页面放大，按汇报顺序加入，可重复选页。</small></div>
-<input type="search" id="q" placeholder="查页码、图表、技术路线…" aria-label="搜索版式"></header>
+<input type="search" id="q" placeholder="搜页码、三图对照、技术路线、表格…" aria-label="搜索版式"></header>
 <main>
-<div class="toolbar"><strong>从示例开始</strong><button data-scene="research">科研汇报　12 页</button><button data-scene="paper">文献精读　10 页</button><button data-scene="defense">项目答辩　13 页</button><span id="count" aria-live="polite"></span></div>
-<div id="groups"></div><section id="tiles"></section><p id="blank" hidden>没有找到匹配的页面，请更换关键词或切回全部。</p>
+<div class="toolbar"><label for="images"><strong>每页配图</strong></label>
+<select id="images"><option value="">不限数量</option></select>
+<button id="reset">显示全部</button><span id="count" aria-live="polite"></span></div>
+<section id="tiles"></section><p id="blank" hidden>没有找到匹配的页面，请更换关键词或显示全部。</p>
 </main>
 <footer><strong id="total">已选 0 页</strong><div id="queue"></div>
-<select id="scene" aria-label="用途"><option value="research">科研汇报</option><option value="paper">文献精读</option><option value="defense">项目答辩</option></select>
 <button id="clear">清空</button><button id="save" class="primary">导出填写清单</button></footer>
 <dialog id="zoom"><img id="large" alt="原稿预览"><div class="line"><b id="label"></b><button id="add" class="primary">加入</button><button id="close">关闭</button></div><p id="detail"></p></dialog>
 <script>
 const data=/*DATA*/null;
+if(!data){
+ document.querySelector('main').textContent='这是选页器源文件。请打开科研包中的「73页版式选择器.html」，或按说明用原模板 PDF 生成。';
+ document.querySelector('footer').style.display='none';
+}else{
 const $=s=>document.getElementById(s), byId=n=>data.cards[n-1], page=n=>'P'+String(n).padStart(2,'0');
 const btn=(label,action)=>{const b=document.createElement('button');b.textContent=label;b.onclick=action;return b};
-let selection=[], filter='全部', zoomed=1;
-const stats=c=>[c.pictures.length+' 个内容图位','约 '+c.count+' 字宽',c.plan.charts?'原生图表':'',c.plan.tables?'原生表格':''].filter(Boolean).join('　');
+let selection=[], zoomed=1;
+const stats=c=>[c.pictures.length+' 个内容图位','约 '+c.count+' 字宽',c.native].filter(Boolean).join('　');
 function change(n){selection.push(n);refresh()}
 function preview(n){
  const c=byId(n);zoomed=n;
@@ -75,8 +78,8 @@ function preview(n){
 $('close').onclick=()=>$('zoom').close();
 $('add').onclick=()=>{change(zoomed);$('zoom').close()};
 $('zoom').onkeydown=e=>{if(e.key==='ArrowLeft'&&zoomed>1)preview(zoomed-1);if(e.key==='ArrowRight'&&zoomed<data.cards.length)preview(zoomed+1)};
-for(const name of ['全部',...new Set(data.cards.map(c=>c.group))]){
- const b=btn(name,()=>{filter=name;refresh()});$('groups').append(b);
+for(const n of [...new Set(data.cards.map(c=>c.pictures.length))].sort((a,b)=>a-b)){
+ $('images').add(new Option(n===0?'不配图':n+' 张图',String(n)));
 }
 for(const c of data.cards){
  const el=document.createElement('article');
@@ -92,11 +95,12 @@ for(const c of data.cards){
 function refresh(){
  let shown=0;
  const query=$('q').value.trim().toLowerCase();
- for(const b of $('groups').children)b.setAttribute('aria-pressed',String(b.textContent===filter));
+ const number=$('images').value;
  for(const c of data.cards){
    const el=$('tiles').children[c.page-1];
-   const match=/^p?\d+$/.test(query)?c.page===Number(query.replace('p','')):[c.group,c.name,c.use,stats(c)].join(' ').includes(query);
-   el.hidden=!(match&&(filter==='全部'||filter===c.group));if(!el.hidden)shown++;
+   const text=[c.name,c.use,...c.keywords,stats(c)].join(' ').toLowerCase();
+   const match=/^p?\d+$/.test(query)?c.page===Number(query.replace('p','')):query.split(/\s+/).every(t=>text.includes(t));
+   el.hidden=!(match&&(number===''||c.pictures.length===Number(number)));if(!el.hidden)shown++;
    el.classList.toggle('chosen',selection.includes(c.page))
  }
  $('count').textContent=shown+' / 73 页';$('blank').hidden=shown>0;
@@ -105,16 +109,15 @@ function refresh(){
  selection.forEach((n,i)=>{const b=btn(page(n)+' ×',()=>{selection.splice(i,1);refresh()});b.title='移除第 '+(i+1)+' 项';$('queue').append(b)});
  $('total').textContent='已选 '+selection.length+' 页';$('save').disabled=$('clear').disabled=!selection.length;
 }
-for(const b of document.querySelectorAll('[data-scene]'))b.onclick=()=>{
- if(selection.length&&!confirm('用选中的示例页序替换当前清单？'))return;
- $('scene').value=b.dataset.scene; selection=[...data.routes[b.dataset.scene]];refresh()
-};
+$('images').onchange=refresh;
+$('reset').onclick=()=>{$('q').value='';$('images').value='';refresh()};
 $('q').oninput=refresh;
 $('clear').onclick=()=>{selection=[];refresh()};
 $('save').onclick=()=>{
- const job={title:'',scene:$('scene').value,slides:selection.map(n=>byId(n).plan)};
+ const job={title:'',slides:selection.map(n=>byId(n).plan)};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(job,null,2)],{type:'application/json'}));
- a.download='学术蓝-'+job.scene+'-填写清单.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ a.download='科研PPT-填写清单.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
 refresh()
+}
 </script></html>

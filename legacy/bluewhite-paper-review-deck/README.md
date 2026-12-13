@@ -1,4 +1,4 @@
-> **新建文献汇报**请使用 [统一科研技能](../research-ppt-skill/SKILL.md) 的 `paper` 场景。下文保留旧 JS 工程用法。
+> 新稿统一使用 [科研 PPT](../../research-ppt-skill/SKILL.md)，详见 [迁移说明](MIGRATION.md)。下文保留旧 JS 工程用法。
 
 # 开源蓝白文献汇报 PPT
 
@@ -58,7 +58,7 @@ python bluedeck/paperfig.py crop  论文.pdf 13 .437 .278 .600 .436 figs/fig9d.p
 ## 目录
 
 ```
-SKILL.md                  ← 精简流程与规则（agent 读这个）
+references/legacy-js.md  ← 旧工程的流程与规则
 AGENTS.md                 ← 给 agent 工具的入口指引
 install.sh                ← 装依赖 + 自检
 package.json              ← node 依赖

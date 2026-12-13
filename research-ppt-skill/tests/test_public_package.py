@@ -1,5 +1,6 @@
 """Public releases must ship the verified 73-page template and work in isolation."""
 import hashlib
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -37,6 +38,13 @@ class PublicPackageTests(unittest.TestCase):
                     self.assertNotIn('..', Path(name).parts)
                     self.assertNotIn(Path(name).suffix.lower(), {'.pdf', '.docx', '.zip'})
                 self.assertIn(b'/*DATA*/null', z.read('research-ppt-skill/assets/blueprint-gallery.html'))
+                gallery = z.read(PREFIX + '73页版式选择器.html').decode()
+                self.assertNotIn('data-scene', gallery)
+                self.assertNotIn('/*DATA*/null', gallery)
+                library = json.JSONDecoder().raw_decode(gallery.split('const data=', 1)[1])[0]
+                self.assertEqual(list(library), ['cards'])
+                self.assertEqual([row['page'] for row in library['cards']], list(range(1, 74)))
+                self.assertTrue(all(row['plan']['page']==row['page'] for row in library['cards']))
                 z.extractall(tmp)
             root = Path(tmp) / 'research-ppt-skill'
 
@@ -47,6 +55,12 @@ class PublicPackageTests(unittest.TestCase):
                                            'PPT_BLUE_TEMPLATE': '', 'BLUEWHITE_TEMPLATE': ''})
 
             self.assertEqual(len(run('scripts/blueprint.py', 'list').splitlines()), 73)
+            self.assertNotIn('--scene', run('scripts/blueprint.py','plan','--help'))
+            planned = json.loads(run('scripts/blueprint.py', 'plan', '长题封面,单图精读,三图对照,表格,致谢'))
+            self.assertEqual([s['page'] for s in planned['slides']], [3,28,31,69,72])
+            self.assertEqual(set(planned), {'title', 'slides'})
+            legacy = json.loads(run('scripts/blueprint.py','plan','3,28,31,69,72','--scene','paper'))
+            self.assertEqual(planned, legacy)
             run('scripts/blueprint.py', 'build', 'assets/shading-defense.json', '-o', 'out/defense.pptx')
             run('scripts/blueprint_check.py', 'assets/shading-defense.json', 'out/defense.pptx')
             self.assertEqual(len(Presentation(root / 'out/defense.pptx').slides), 8)

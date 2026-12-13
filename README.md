@@ -1,104 +1,85 @@
 # ![BlueWhite PPT Skills · 蓝白 PPT 技能包](docs/images/bluewhite.svg)
 
 <p align="center">
-  <strong>从论文与工作记录生成可编辑的蓝白 PPT</strong>
+  <strong>用一份科研技能，把材料做成可编辑的蓝白 PPT</strong>
 </p>
 <p align="center">
-  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/research-ppt-skill-v3.0.1.zip"><strong>完整科研包</strong></a> ·
-  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/academic-blue-73.pptx">73 页原模板</a> ·
-  <a href="#快速开始">快速开始</a> ·
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/research-ppt-skill-v3.1.0.zip"><strong>下载科研技能</strong></a> ·
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/academic-blue-73.pptx">73 页原模板</a> ·
+  <a href="#快速开始">让 AI 帮我做</a> ·
   <a href="#工作汇报">工作汇报</a>
 </p>
 
-[![西向教室的外遮阳设计。依次展示三图对照、技术路线、九点照度图与原始读数表。](docs/images/blueprint-preview.jpg)](docs/images/blueprint-preview.jpg)
+[![三种状态的图文对照、测量方法、照度降幅与逐点核算。](docs/images/blueprint-preview.jpg)](docs/images/blueprint-preview.jpg)
 
 <p align="center">
-  <sub>西向教室的外遮阳设计 · AI 插图与教学假设数据</sub><br>
-  <a href="research-ppt-skill/assets/shading-defense.json">查看 8 页样稿源文件</a> ·
-  <a href="research-ppt-skill/references/blueprint-pages.md">浏览 73 页版式索引</a>
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/bluewhite-example.pptx"><strong>下载上图的 8 页可编辑样稿</strong></a><br>
+  <sub>西向教室的外遮阳设计 · AI 插图与教学假设数据</sub>
 </p>
-
-> [!TIP]
-> **v3.0.1 已内置 73 页《学术风ppt模板-蓝色》。** 下载 [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/research-ppt-skill-v3.0.1.zip) 即可 [生成上图的 8 页答辩样稿](#先试跑一份样稿)。只想在 PowerPoint 里改稿，可以 [单独下载原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/academic-blue-73.pptx)。
 
 ## 快速开始
 
-### 交给 AI 助手
-
-将下面这句话发给能读写本地文件、执行命令的助手。只做科研汇报时，安装 `research-ppt-skill` 即可。
+**让 AI 制作**　把材料发给能读写本地文件、运行命令的助手，再复制下面这句话。科研技能自带 73 页原模板，助手会逐页选择合适的版式。
 
 ```text
-请从 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 安装或更新
-research-ppt-skill 和 blue-report-ppt，安装依赖并在仓库根目录运行 check_env.py。
-保留我已有的模板和成稿。用内置的 73 页学术蓝模板生成 8 页外遮阳答辩样稿。
+请从 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
+安装或更新 research-ppt-skill，配好依赖，按附件内容选用内置版式，直接生成可编辑的 PPT。
 ```
 
-安装后附上材料，告诉助手听众、时长和最想讲清的问题。下面四个例子可以直接改写。
+装好后，只需发材料。想控制时长或重点，可以补一句“讲 10 分钟，重点解释图 2 和图 3，最后说明结论的适用范围”。
 
-| 场景 | 可以这样说 | 示例文件 |
+**自己改稿**　[下载原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/academic-blue-73.pptx) 或 [打开样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/bluewhite-example.pptx)，用 PowerPoint 另存后修改。无需安装技能。
+
+## 怎样选版式
+
+同一份汇报可以自由组合 73 个原页。先看这一页要表达什么，再对照图位、数据维度和原文字量。原来的字体、字号、字色、图框和分组关系都保留。
+
+首页的四张图用一组假设数据回答同一个问题。百叶展开后，哪个座位的照度降幅最大？
+
+| 这一页要讲什么 | 选用的原页 | 为什么适合 |
 | --- | --- | --- |
-| 科研进展<br>`research` | 给课题组做一份 12 分钟的开题汇报。把研究假设和验证它所需的观测放在同一页，附讲稿。 | [森林水文开题<br>11 页](research-ppt-skill/assets/forest-study.json) |
-| 文献精读<br>`paper` | 组会精读这篇论文。逐图说明比较对象、读数与局限，在备注中保留原文页码和图号。 | [课堂读图练习<br>4 页](research-ppt-skill/assets/reading-practice.json) |
-| 项目答辩<br>`defense` | 依据申报书做 8 分钟答辩。重点解释方案怎么验证，区分已完成的实验和预期指标。 | [教室外遮阳<br>8 页](research-ppt-skill/assets/shading-defense.json) |
-| 述职复盘<br>`blue-report-ppt` | 按季度数据重排这份工作汇报，保留演讲备注，把未达标的指标和下季度措施放在一起。 | [工作汇报配置](blue-report-ppt/examples) |
+| 教室西晒和百叶的不同状态 | 31 · 三图对照 | 三个图框各自换图，解释和图片一一对应。 |
+| 怎样在相同条件下比较座位 | 15 · 技术路线 | 每列放一个问题、对照思路和操作步骤，保留原有箭头。 |
+| 九个测点中谁的降幅最大 | 48 · 原生柱状图 | 九根柱子并排比较，A2 降幅为 56%。图表内的 Excel 数据可以继续修改。 |
+| 56% 是怎样算出来的 | 69 · 逐项核对表 | 九行数据与测点逐一对应，A2 从 1,250 lx 降至 550 lx。 |
+
+如果只有一张主图，就选适合解释这张图的页面。需要看局部细节时，可以把完整图和放大图排在一起。没有对应数据的页可以直接跳过。
+
+[浏览 73 页版式索引](research-ppt-skill/references/blueprint-pages.md) · [查看样稿源文件](research-ppt-skill/assets/shading-defense.json)
+
+<details>
+<summary>想自己指定版式或手动安装</summary>
+
+[下载完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/research-ppt-skill-v3.1.0.zip)，解压后双击 `73页版式选择器.html`。按图片数量或关键词筛选，点选页面后把清单交给助手。也可以直接告诉它“把方法页换成原模板第 15 页”。
+
+手动安装时，将解压出的 `research-ppt-skill` 整个目录放进助手的技能目录即可。更多说明见 [安装与排错](research-ppt-skill/INSTALL.md)。
+
+</details>
+
+<details>
+<summary>用命令行复现样稿</summary>
 
 ### 先试跑一份样稿
 
-使用 Python 3.9 或以上版本。下载科研包的用户解压后，从 `cd research-ppt-skill` 开始运行。脚本会自动读取 [内置模板](research-ppt-skill/assets/学术风ppt模板-蓝色.pptx)。
+使用 Python 3.9 或以上版本。解压科研包后在解压目录运行。
 
 ```bash
-git clone https://github.com/dminghao12-dotcom/bluewhite-ppt-skills.git
-cd bluewhite-ppt-skills
 cd research-ppt-skill
 python -m pip install -r requirements.txt
 python scripts/blueprint.py build assets/shading-defense.json -o out/defense.pptx --report out/density.json
 python scripts/blueprint_check.py assets/shading-defense.json out/defense.pptx
 ```
 
-打开 **`out/defense.pptx`**，在第 5 页点选柱状图查看数据，在第 6 页核对原始读数。`out/density.json` 记录各页与原模板的字宽差异。另有 [7 页经典信息图示例](research-ppt-skill/README.md#无需原件的试用稿) 和 [36 页工作汇报模板库](#工作汇报)。
+### 换成自己的材料
 
-## 学术蓝原版
-
-科研、文献和项目答辩共用 [一份科研技能](research-ppt-skill/SKILL.md)。从原稿选择合适的页面，再按对象编号替换内容。标题字级、局部强调色、段落间距、图框与箭头分组都沿用所选页面。正文过长时，先检查具体文字框的字宽，再精简文字或另选版式。
-
-**百叶展开后，哪个座位的照度降幅最大？** 样稿用四页把设计方案、对照方法、降幅和原始读数串起来。下表的页码对应原模板。
-
-| 原页 | 要讲清的问题 | 在 PowerPoint 里可以修改什么 |
-| --- | --- | --- |
-| 31 · 三图对照 | 西晒、展开百叶、调整叶片分别是什么状态？ | 原来共用同一图片的三个图框可分别换图，保留各自裁切范围。 |
-| 15 · 技术路线 | 怎样比较不同座位，又控制光照条件？ | 按列修改问题、思路与操作，保留组内箭头和标题层级。 |
-| 48 · 原生图表 | 九个座位中，哪个测点照度降幅最大？ | A2 降幅为 56%。修改数据时，图表和内嵌 Excel 工作簿同步更新。 |
-| 69 · 读数核对 | 56% 是怎样算出来的？ | 在原生表格里核对 A2 从 1,250 lx 降至 550 lx，再对照三幅示意图。 |
-
-### 复现首页样稿
-
-按 [快速开始](#先试跑一份样稿) 生成答辩稿后，在 `research-ppt-skill/` 内执行以下命令，将备注导出为逐页讲稿。
+可用原页号和内容关键词混合选页，任意调整顺序或重复使用。下面的命令先找有三个图位的对照页，再生成供填写的清单。
 
 ```bash
-python scripts/notes_docx.py --input out/defense.pptx --output out/讲稿.docx
+python scripts/blueprint.py list 对照 --images 3 --width 150
+python scripts/blueprint.py plan 3,三图对照,技术路线,柱状图,表格,72 -o out/content.json
 ```
 
-安装 LibreOffice 或在 Windows 配置 PowerPoint 与 `pywin32` 后，可以导出 PDF 和逐页预览图。检查脚本核对文字样式、形状位置、图片、图表数据、表格和备注。最后在演示设备检查换行与图注。
-
-```bash
-python scripts/render.py --input out/defense.pptx --directory out/view
-python scripts/blueprint_check.py assets/shading-defense.json out/defense.pptx --pdf out/view/defense.pdf
-```
-
-<details>
-<summary><strong>换成自己的课题，如何选页和填图？</strong></summary>
-
-运行 `list` 查看 73 页文字索引，用 `inspect` 查看图位宽高比、原文长度和字号，用 `plan` 创建待填写清单。
-
-```bash
-python scripts/blueprint.py list
-python scripts/blueprint.py inspect 3,5,31,15,48,69,70,72 -o out/slots.json
-python scripts/blueprint.py plan 3,5,31,15,48,69,70,72 --scene defense -o out/content.json
-```
-
-按 [字段说明](research-ppt-skill/references/blueprint-input.md) 填写 `out/content.json`，再将上面 `build` 和 `blueprint_check.py` 的输入换成这份文件，输出另取新名。涉及论文图时保留坐标、图例、来源和必要的证据限定。默认移除原母版校徽，可通过 `logo` 指定本单位标识。
-
-喜欢看图选页时，可将原件导出为完整的 73 页 PDF，按照 [离线选择器说明](research-ppt-skill/README.md#挑选版式) 生成本地页面。选中的版式可以换序和重复使用。
+按 [图文规则](research-ppt-skill/references/blueprint-input.md) 填写 `out/content.json`，将上方 `build` 和检查命令中的内容文件换为此清单，输出另取新名。原生图表和表格要核对维度。预览时再检查断行、图例和裁切。
 
 </details>
 
@@ -148,21 +129,21 @@ python scripts/blueprint.py plan 3,5,31,15,48,69,70,72 --scene defense -o out/co
 
 ## 常见问题
 
-**已经安装 v3.0.0，怎么补上模板？**
+<details>
+<summary>从旧版更新时，原来的稿件还能用吗？</summary>
 
-下载 [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/research-ppt-skill-v3.0.1.zip) 更新技能，或 [只下载 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/academic-blue-73.pptx)，将文件改名为 `学术风ppt模板-蓝色.pptx`，放进 `research-ppt-skill/assets/`。如果此前设置过 `PPT_BLUE_TEMPLATE` 或 `BLUEWHITE_TEMPLATE`，请检查它是否仍指向旧文件。
+已有学术蓝清单按原页号继续生成，不必改写。原有 JS 和 Python 源稿维护工具集中在 [历史工程](legacy/README.md)。新装只需科研技能。以前单独安装过旧技能时，直接点名使用 `research-ppt-skill` 即可。旧工作汇报不受影响。
 
-**为什么文件名相同，仍提示原件指纹不匹配？**
+</details>
 
-原稿的对象编号决定每段文字和每张图写到哪里。另存或修改可能改变文件内容。请核对 [原件指纹与加载顺序](research-ppt-skill/INSTALL.md)，保留最初的文件，用内容清单替换校徽和署名。
+<details>
+<summary>如何更换校徽或恢复模板？</summary>
 
-**有旧版工程，如何继续修改？**
+生成新稿时默认移除原母版校徽。把自己的标识发给助手，或通过 [内容清单](research-ppt-skill/references/blueprint-input.md) 的 `logo` 字段指定图片。请将手工编辑的版本另存。如遇指纹不匹配，参阅 [恢复说明](research-ppt-skill/INSTALL.md)。
 
-旧文件仍可使用 [科研信息图脚本](research-ppt-skill/references/legacy-info.md)、[文献 JS 工程](bluewhite-paper-review-deck/references/legacy-js.md) 或 [大创工程](dachuang-ppt/references/legacy-project.md)。新增的学术蓝清单按原页对象编号填写，两种清单格式分开使用。
+</details>
 
-**如何反馈排版问题？**
-
-请在 [Issues](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/issues) 说明操作系统、Python 版本、渲染工具、原页号和复现命令，附上脱敏后的最小示例或局部截图。请勿公开未发表的论文、原模板或个人信息。
+遇到排版问题，可在 [Issues](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/issues) 附上原页号和脱敏截图。请勿公开未发表的论文或个人信息。
 
 ---
 

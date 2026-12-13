@@ -1,5 +1,11 @@
 # 更新记录
 
+## [3.1.0](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.1.0)（2026-12-13）
+
+- 科研类合并为一个 `research-ppt-skill`。无须选择汇报类型或固定页序，按每页实际内容、图位和文字量选版。工作汇报保持原样。
+- [完整技能包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/research-ppt-skill-v3.1.0.zip) 内置 73 页原模板和可双击打开的离线版式选择器。支持按图数、关键词检索和跨页组合。
+- 取消旧版三个独立的预设页序。历史内容清单仍按页号读取。旧 JS 和项目生成脚本收在 [legacy](legacy/README.md)，不再注册为额外技能。
+
 ## [3.0.1](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.0.1)（2026-12-13）
 
 - 源码仓库和 [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/research-ppt-skill-v3.0.1.zip) 现已包含 73 页 [学术蓝原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.1/academic-blue-73.pptx)，三个科研场景均可直接选页。工作汇报沿用原版。

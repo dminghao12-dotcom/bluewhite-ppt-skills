@@ -1,4 +1,4 @@
 interface:
-  display_name: "科研 PPT · 学术蓝原版"
-  short_description: "严格复用蓝色学术模板的原生版式和图位，制作科研汇报、文献精读与项目答辩"
-  default_prompt: "请用 $research-ppt-skill 按照学术风蓝色模板，根据所给材料选页、填写图文并生成可编辑的科研 PPT。"
+  display_name: "科研 PPT"
+  short_description: "根据每页要表达的内容、图片和数据，自动选用 73 页学术蓝原模板中的合适版式"
+  default_prompt: "请用 $research-ppt-skill 阅读我提供的材料，逐页选择能讲清内容的内置版式，直接生成可编辑的科研 PPT。"

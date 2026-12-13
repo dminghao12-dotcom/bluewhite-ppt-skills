@@ -7,6 +7,7 @@
 检查 Python / Node 依赖、预览渲染引擎（LibreOffice / poppler / Windows PowerPoint·WPS COM）
 与常用中文字体，并检查科研模板和原版工作汇报的生成条件。
 """
+import argparse
 import importlib.util
 import hashlib
 import os
@@ -48,7 +49,7 @@ def check_node_packages():
 
     cands = [
         "",
-        str(ROOT / "bluewhite-paper-review-deck" / "node_modules"),
+        str(ROOT / "legacy" / "bluewhite-paper-review-deck" / "node_modules"),
         os.environ.get("NODE_PATH", ""),
     ]
     npm = shutil.which("npm")
@@ -123,6 +124,9 @@ def check_template():
 
 
 def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--legacy', action='store_true', help='额外检查旧版 JS 工程依赖')
+    args = cli.parse_args()
     print(f"=== 蓝白 PPT 技能包 · 环境体检（{platform.system()} {platform.machine()} / Python {sys.version.split()[0]}）===\n")
 
     py_pkgs = {
@@ -142,28 +146,20 @@ def main():
         opt = "（校验图表工作簿）" if name == "openpyxl" else ("（Windows COM 渲染兜底）" if name == "pywin32" else "")
         print(f"   {mark} {name:14s} {opt}")
 
-    node_ver, node_deps_ok, node_loc = check_node_packages()
-    print("\n2. Node.js 依赖（仅旧版文献 JS 工程需要）")
-    if node_ver:
-        print(f"   ✓ node           {node_ver}")
-        print(f"   {'✓' if node_deps_ok else '✗'} pptxgenjs+jszip {node_loc if node_deps_ok else '未找到'}")
-    else:
-        print("   ✗ node           未安装")
-
     soffice = find_soffice()
     pdftoppm = shutil.which("pdftoppm")
     win_com = check_win_com()
     can_render_lo = bool(soffice and (pdftoppm or py_pkgs["pymupdf"]))
     can_render_any = can_render_lo or win_com
 
-    print("\n3. 预览渲染引擎（逐页看图自检决定最终排版质量）")
+    print("\n2. 预览渲染引擎（逐页看图自检决定最终排版质量）")
     print(f"   {'✓' if soffice else '✗'} LibreOffice    {soffice or '未找到'}")
     print(f"   {'✓' if pdftoppm else '!'} poppler        {pdftoppm or '未找到（有 pymupdf 时多数脚本可自动兜底）'}")
     if sys.platform == "win32":
         print(f"   {'✓' if win_com else '!'} PowerPoint/WPS COM {'可用' if win_com else '未就绪（安装 pywin32 后可用）'}")
 
     has_yahei, has_cjk = check_fonts()
-    print("\n4. 中文字体")
+    print("\n3. 中文字体")
     if has_yahei:
         print("   ✓ Microsoft YaHei（微软雅黑）已安装")
     elif has_cjk:
@@ -171,19 +167,18 @@ def main():
     else:
         print("   ✗ 未检测到常用中文字体，LibreOffice 预览中文可能乱码或折行异常")
 
-    print("\n5. 科研与工作汇报就绪情况")
+    print("\n4. 科研与工作汇报就绪情况")
     template_ok, msg = check_template()
     print(f"   {'✓' if template_ok else '!'} {msg}")
     research = all(py_pkgs[k] for k in ("python-pptx", "Pillow", "lxml", "python-docx", "pymupdf", "openpyxl"))
     if not research:
         print("   ! 请运行 python -m pip install -r research-ppt-skill/requirements.txt")
-    print("   科研汇报、文献精读、项目答辩", "✓ 就绪" if research and template_ok else "请补齐上述条件")
-    trial = all(py_pkgs[k] for k in ("python-pptx", "Pillow", "lxml"))
-    print("   7 页经典科研试用稿", "✓ 可生成，无需原件" if trial else "请安装 python-pptx、Pillow 和 lxml")
+    print("   科研 PPT", "✓ 就绪" if research and template_ok else "请补齐上述条件")
     print("   原版工作汇报", "✓ 可生成" if py_pkgs["lxml"] else "请安装 lxml")
     print("   预览", "✓ 已找到渲染器" if can_render_any else "请安装 LibreOffice 或 Windows Office 和 pywin32")
-    if not node_deps_ok:
-        print("   旧版文献 JS 工程可选安装 cd bluewhite-paper-review-deck && npm install")
+    if args.legacy:
+        version, ok, _ = check_node_packages()
+        print("   旧版 JS 工程", f"✓ Node.js {version}" if ok else "请在 legacy/bluewhite-paper-review-deck 中运行 npm install")
 
 
 if __name__ == "__main__":

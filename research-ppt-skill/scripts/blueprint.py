@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import sys
 
@@ -13,12 +14,6 @@ from template_slots import (ASSETS, activate, file_bytes, frame, objects, paragr
 FILENAME = '学术风ppt模板-蓝色.pptx'
 DIGEST = '4261388ae1e11631e37dbc4d814b20ecfac7cfe39cbadcf58d79ce111c415837'
 INDEX = {r['page']: r for r in json.loads((ASSETS/'blueprint-pages.json').read_text(encoding='utf-8'))}
-ROUTES = {
-    'research': '3,5,10,19,15,32,21,44,41,70,67,72',
-    'paper': '3,5,19,33,28,27,41,70,50,72',
-    'defense': '4,5,16,49,52,53,54,55,56,65,67,66,73',
-}
-SCENES = tuple(ROUTES)
 KEEP = {'text':'keep_text', 'images':'keep_images', 'charts':'keep_charts', 'tables':'keep_tables'}
 CHART_LAYOUT = {(44, 5):(3, 12), (48, 8):(1, 9), (68, 75):(1, 2), (68, 77):(1, 2), (68, 79):(1, 2)}
 
@@ -167,12 +162,11 @@ def _fill(page, spec, base, messages):
 
 
 def build(template, job, base, out):
-    if job.get('scene','research') not in SCENES:
-        raise ValueError(f'场景可选 {SCENES}')
     if not job.get('slides'):
         raise ValueError('缺少 slides')
+    # Older manifests may carry a scene label. Only the page and its objects matter.
     if set(job) - {'scene','slides','logo','title'}:
-        raise ValueError('顶层字段仅支持 title、scene、slides、logo')
+        raise ValueError('顶层字段仅支持 title、slides、logo')
     deck = TemplatePackage(template)
     deck.title = job.get('title') or Path(out).stem
     if job.get('logo') == 'template':
@@ -202,14 +196,47 @@ def build(template, job, base, out):
     return report
 
 
+def candidates(query='', images=None, width=None):
+    """Find pages by the evidence on one slide. Never infer a whole deck from its topic."""
+    if (images is not None and images < 0) or (width is not None and width < 0):
+        raise ValueError('图数和字宽不能为负数')
+    terms = query.strip().casefold().split()
+    rows = []
+    for row in INDEX.values():
+        if images is not None and len(row['pictures']) != images:
+            continue
+        names = [row['name'], *row['keywords']]
+        text = ' '.join([*names, row['use'], row.get('native',''), row['group']]).casefold()
+        if all(token in text for token in terms):
+            exact = query.strip() in names
+            difference = 0 if width is None else abs(row['width']-width)
+            rows.append((not exact, difference, row['page']))
+    return [page for _, _, page in sorted(rows)]
+
+
 def parse_pages(raw):
+    """Combine original page IDs, ranges and unambiguous content labels, preserving order."""
     result = []
-    for part in raw.split(','):
-        x, sep, y = part.partition('-')
-        a, b = int(x), int(y) if sep else int(x)
-        if not 1 <= a <= b <= 73:
-            raise ValueError('页码应在 1–73，范围请按升序写')
-        result.extend(range(a, b+1))
+    for item in re.split('[,，]', raw):
+        part = item.strip()
+        if re.fullmatch(r'\d+(?:-\d+)?', part):
+            x, sep, y = part.partition('-')
+            a, b = int(x), int(y) if sep else int(x)
+            if not 1 <= a <= b <= len(INDEX):
+                raise ValueError('页码应在 1–73，范围请按升序写')
+            result.extend(range(a, b+1))
+            continue
+        if not part:
+            raise ValueError('请提供每页要表达的内容或原页号，例如 3,三图对照,技术路线,72')
+        matches = candidates(part)
+        exact = [n for n in matches if part in [INDEX[n]['name'], *INDEX[n]['keywords']]]
+        matches = exact or matches
+        if not matches:
+            raise ValueError(f'没有匹配“{part}”的原页，请用 list 查找版式')
+        if len(matches) != 1:
+            choices = '、'.join(f"{n} {INDEX[n]['name']}" for n in matches)
+            raise ValueError(f'“{part}”对应多页，请按图文内容指定页号：{choices}')
+        result.append(matches[0])
     return result
 
 
@@ -226,7 +253,10 @@ def _dump(data, out):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest='command', required=True)
-    commands.add_parser('list', help='列出 73 页索引，不打开母稿')
+    listing = commands.add_parser('list', help='按图文内容、图位和字宽查找原页')
+    listing.add_argument('query', nargs='?', default='', help='例如 技术路线、柱状图、表格')
+    listing.add_argument('--images', type=int, help='只显示内容图位数相符的版式，装饰不计')
+    listing.add_argument('--width', type=int, help='按与预估文字宽度的接近程度排序')
     for name in ('inspect','plan','build','sample'):
         p = commands.add_parser(name, help=dict(inspect='查看图位、文字与字号', plan='生成可填写 JSON',
                 build='按 JSON 生成新文件', sample='原样抽页比对，不用于正式汇报')[name])
@@ -236,13 +266,19 @@ def main():
             p.add_argument('content', type=Path)
             p.add_argument('--report', type=Path)
         else:
-            p.add_argument('pages', nargs='?' if name == 'plan' else None, help='例如 3,5,10-15,72，可重复')
+            p.add_argument('pages', help='按内容或页号选页，例如 3,技术路线,三图对照,72，可重复')
             if name == 'plan':
-                p.add_argument('--scene', choices=SCENES, default='research')
+                # Accept the old flag only as a no-op alongside an explicit page selection.
+                p.add_argument('--scene', help=argparse.SUPPRESS)
     args = cli.parse_args()
     if args.command == 'list':
-        for n, profile in INDEX.items():
-            print(f"{n:02d}  {profile['group']}  {profile['name']}  {profile['use']}")
+        matched = candidates(args.query, args.images, args.width)
+        if not matched:
+            raise ValueError('没有符合条件的版式，请调整关键词或拆分页内材料。')
+        for n in matched:
+            row = INDEX[n]
+            print(f"{n:02d}  {row['name']}  {len(row['pictures'])} 图  约 {row['width']} 字宽  "
+                  f"{row.get('native', '')}  {row['use']}")
         return
     template = template_path(args.template)
     if args.command in ('build','sample'):
@@ -261,7 +297,7 @@ def main():
             _dump(report, args.report)
         print(f'{len(report)} 页已生成 → {args.out}')
         return
-    seq = parse_pages(args.pages or ROUTES[args.scene])
+    seq = parse_pages(args.pages)
     deck = TemplatePackage(template)
     if args.command == 'sample':
         for n in seq:
@@ -272,7 +308,7 @@ def main():
     if args.command == 'inspect':
         _dump([read_slots(deck.add_slide(n).root,n) for n in seq], args.out)
     else:
-        _dump(dict(title='', scene=args.scene, slides=[scaffold(deck.add_slide(n).root,n) for n in seq]), args.out)
+        _dump(dict(title='', slides=[scaffold(deck.add_slide(n).root,n) for n in seq]), args.out)
 
 
 if __name__ == '__main__':
