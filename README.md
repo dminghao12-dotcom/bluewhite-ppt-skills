@@ -4,9 +4,9 @@
   <strong>用一份科研技能，把材料做成可编辑的蓝白 PPT</strong>
 </p>
 <p align="center">
-  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/research-ppt-skill-v3.1.0.zip"><strong>下载科研技能</strong></a> ·
-  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/academic-blue-73.pptx">73 页原模板</a> ·
-  <a href="#快速开始">让 AI 帮我做</a> ·
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/research-ppt-skill-v3.1.0.zip"><strong>科研包下载</strong></a> ·
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/academic-blue-73.pptx">73 页模板</a> ·
+  <a href="#快速开始">AI 制作</a> ·
   <a href="#工作汇报">工作汇报</a>
 </p>
 
