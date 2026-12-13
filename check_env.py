@@ -5,9 +5,10 @@
     python check_env.py
 
 检查 Python / Node 依赖、预览渲染引擎（LibreOffice / poppler / Windows PowerPoint·WPS COM）
-与常用中文字体，并给出 4 套技能的可用状态与缺失项安装命令。
+与常用中文字体，并检查科研模板和原版工作汇报的生成条件。
 """
 import importlib.util
+import hashlib
 import os
 import platform
 import shutil
@@ -105,6 +106,22 @@ def check_fonts():
     return has_yahei, has_cjk_fallback
 
 
+def check_template():
+    override = os.environ.get("PPT_BLUE_TEMPLATE") or os.environ.get("BLUEWHITE_TEMPLATE")
+    name = "学术风ppt模板-蓝色.pptx"
+    options = [Path(override).expanduser()] if override else [ROOT / "research-ppt-skill" / "assets" / name, Path.cwd()/name]
+    template = next((f for f in options if f.is_file()), None)
+    if template is None:
+        return False, "请设置 PPT_BLUE_TEMPLATE 或将原件放到 research-ppt-skill/assets/"
+    digest = hashlib.sha256()
+    with template.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest() != "4261388ae1e11631e37dbc4d814b20ecfac7cfe39cbadcf58d79ce111c415837":
+        return False, "原件指纹不匹配，请使用指定的 73 页版本"
+    return True, "73 页模板原件匹配"
+
+
 def main():
     print(f"=== 蓝白 PPT 技能包 · 环境体检（{platform.system()} {platform.machine()} / Python {sys.version.split()[0]}）===\n")
 
@@ -122,11 +139,11 @@ def main():
     print("1. Python 依赖")
     for name, ok in py_pkgs.items():
         mark = "✓" if ok else "✗"
-        opt = "（可选，同步图表数据）" if name == "openpyxl" else ("（Windows COM 渲染兜底）" if name == "pywin32" else "")
+        opt = "（校验图表工作簿）" if name == "openpyxl" else ("（Windows COM 渲染兜底）" if name == "pywin32" else "")
         print(f"   {mark} {name:14s} {opt}")
 
     node_ver, node_deps_ok, node_loc = check_node_packages()
-    print("\n2. Node.js 依赖（文献精读专用）")
+    print("\n2. Node.js 依赖（仅旧版文献 JS 工程需要）")
     if node_ver:
         print(f"   ✓ node           {node_ver}")
         print(f"   {'✓' if node_deps_ok else '✗'} pptxgenjs+jszip {node_loc if node_deps_ok else '未找到'}")
@@ -137,7 +154,6 @@ def main():
     pdftoppm = shutil.which("pdftoppm")
     win_com = check_win_com()
     can_render_lo = bool(soffice and (pdftoppm or py_pkgs["pymupdf"]))
-    can_render_paper = bool((soffice and pdftoppm) or win_com)
     can_render_any = can_render_lo or win_com
 
     print("\n3. 预览渲染引擎（逐页看图自检决定最终排版质量）")
@@ -149,43 +165,25 @@ def main():
     has_yahei, has_cjk = check_fonts()
     print("\n4. 中文字体")
     if has_yahei:
-        print("   ✓ Microsoft YaHei（微软雅黑）已安装，预览与 PowerPoint 断行一致")
+        print("   ✓ Microsoft YaHei（微软雅黑）已安装")
     elif has_cjk:
         print("   ! 未检测到微软雅黑，将由系统黑体替代渲染（预览断行可能略有差异，终稿请在 PowerPoint 复核）")
     else:
         print("   ✗ 未检测到常用中文字体，LibreOffice 预览中文可能乱码或折行异常")
 
-    print("\n5. 四套技能就绪总览")
-    matrix = [
-        ("blue-report-ppt（工作汇报）", py_pkgs["lxml"], can_render_any, "pip install lxml openpyxl"),
-        ("bluewhite-paper-review-deck（文献精读）", bool(node_ver and node_deps_ok and py_pkgs["python-pptx"] and py_pkgs["Pillow"]),
-         can_render_paper, "cd bluewhite-paper-review-deck && npm install && pip install -r requirements.txt"),
-        ("research-ppt-skill（综合学术汇报）", all(py_pkgs[k] for k in ("python-pptx", "Pillow", "lxml", "python-docx", "pymupdf")),
-         can_render_any, "pip install python-pptx python-docx lxml Pillow pymupdf"),
-        ("dachuang-ppt（大创 / 项目答辩）", all(py_pkgs[k] for k in ("python-pptx", "Pillow", "lxml", "python-docx", "pymupdf")),
-         can_render_any, "pip install python-pptx python-docx lxml Pillow pymupdf"),
-    ]
-    missing_hints = []
-    for label, gen_ok, ren_ok, hint in matrix:
-        g = "✓ 可生成" if gen_ok else "✗ 缺生成依赖"
-        r = "✓ 可渲染看图" if ren_ok else "! 缺渲染（建议补齐）"
-        print(f"   - {label:38s} | {g:10s} | {r}")
-        if not gen_ok:
-            missing_hints.append(hint)
-
-    if missing_hints or not can_render_any:
-        print("\n建议补装：")
-        for h in dict.fromkeys(missing_hints):
-            print(f"   {h}")
-        if not can_render_any:
-            if sys.platform == "win32":
-                print("   Windows 无 LibreOffice：python -m pip install pywin32（调用本机 PowerPoint / WPS）")
-            elif platform.system() == "Darwin":
-                print("   macOS：brew install --cask libreoffice && brew install poppler")
-            else:
-                print("   Linux：sudo apt install libreoffice poppler-utils")
-    else:
-        print("\n✓ 全部四套技能均已具备「生成 + 渲染看图」完整能力！")
+    print("\n5. 科研与工作汇报就绪情况")
+    template_ok, msg = check_template()
+    print(f"   {'✓' if template_ok else '!'} {msg}")
+    research = all(py_pkgs[k] for k in ("python-pptx", "Pillow", "lxml", "python-docx", "pymupdf", "openpyxl"))
+    if not research:
+        print("   ! 请运行 python -m pip install -r research-ppt-skill/requirements.txt")
+    print("   科研汇报、文献精读、项目答辩", "✓ 就绪" if research and template_ok else "请补齐上述条件")
+    trial = all(py_pkgs[k] for k in ("python-pptx", "Pillow", "lxml"))
+    print("   7 页经典科研试用稿", "✓ 可生成，无需原件" if trial else "请安装 python-pptx、Pillow 和 lxml")
+    print("   原版工作汇报", "✓ 可生成" if py_pkgs["lxml"] else "请安装 lxml")
+    print("   预览", "✓ 已找到渲染器" if can_render_any else "请安装 LibreOffice 或 Windows Office 和 pywin32")
+    if not node_deps_ok:
+        print("   旧版文献 JS 工程可选安装 cd bluewhite-paper-review-deck && npm install")
 
 
 if __name__ == "__main__":

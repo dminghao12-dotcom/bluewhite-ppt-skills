@@ -35,6 +35,12 @@ def fill(deck, slide_no, label, image, fit='contain'):
         fh = int(fw / ratio)
         picture = slide.shapes.add_picture(str(image), x + (w - fw) // 2, y + (h - fh) // 2, fw, fh)
     picture.name = label
+    # 保留原图层顺序，避免遮住图注 / 标注。等比留白时也不能露出底部的占位说明。
+    slot._element.addprevious(picture._element)
+    frame = next((sh for sh in slide.shapes if sh.name == '图位-' + label and
+                  (sh.left, sh.top, sh.width, sh.height) == (x, y, w, h)), None)
+    if frame is not None:
+        frame._element.getparent().remove(frame._element)
     slot._element.getparent().remove(slot._element)
     return picture
 

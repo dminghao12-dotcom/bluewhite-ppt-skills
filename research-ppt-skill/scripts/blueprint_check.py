@@ -1,0 +1,157 @@
+"""逐页核对原模板与输出文件的形状树、版式、原生文字样式、图片、数据和讲稿。
+
+    python scripts/blueprint_check.py content.json output.pptx [--pdf output.pdf]
+"""
+import argparse
+from io import BytesIO
+import json
+import posixpath
+from pathlib import Path
+import sys
+from zipfile import ZipFile
+
+from lxml import etree as ET
+from blueprint import INDEX, template_path, density
+from template_package import NS, R, TemplatePackage
+from template_slots import activate, file_bytes, objects, picture_fill, paragraph_text, paragraphs, EMBED
+
+
+def links(package, name):
+    folder, base = posixpath.split(name)
+    rels = ET.fromstring(package.read(posixpath.join(folder, '_rels', base+'.rels')))
+    return {rel.get('Id'): posixpath.normpath(posixpath.join(folder, rel.get('Target'))).lstrip('/')
+            for rel in rels if rel.get('TargetMode') != 'External'}
+
+
+def _styles(root, replaced):
+    """跳过业务文字和替换的图片内容，保留段落、run 属性、裁切蒙版以外的所有形状属性。"""
+    for creation in root.iter('{http://schemas.microsoft.com/office/powerpoint/2010/main}creationId'):
+        creation.set('val', '')  # 复制同一页时 PowerPoint 要求新的页面标识
+    for tag in root.xpath('.//p:custDataLst/p:tags', namespaces=NS):
+        parent = tag.getparent()
+        parent.remove(tag)
+        if not len(parent):
+            parent.getparent().remove(parent)
+    for sid, sh in objects(root)['images'].items():
+        if str(sid) in replaced:
+            fill = picture_fill(sh)
+            fill.getparent().remove(fill)
+            for key in ('title', 'descr'):
+                sh[0][0].attrib.pop(key, None)
+    for text in root.iterfind('.//a:t', NS):
+        text.text = ''
+    return ET.tostring(root, method='c14n')
+
+
+def _matches(body, data):
+    pp = paragraphs(body)
+    values = data if isinstance(data, list) else data.split('\n') if isinstance(data, str) else [data]
+    return [paragraph_text(p) for p in pp] == [v if isinstance(v, str) else ''.join(v['runs']) for v in values]
+
+
+def _check_chart(package, chart_path, data):
+    import openpyxl
+    chart = ET.fromstring(package.read(chart_path))
+    book = next(p for p in links(package, chart_path).values() if p.endswith('.xlsx'))
+    workbook = openpyxl.load_workbook(BytesIO(package.read(book)), data_only=True)
+    sheet = workbook.active
+    cols = chart.findall('.//c:ser', NS)
+    if len(cols) != len(data['series']):
+        return False
+    for j, series in enumerate(data['series']):
+        title = cols[j].findtext('c:tx/c:strRef/c:strCache/c:pt/c:v', '', NS)
+        if title != series['name'] or sheet.cell(1, j+2).value != title:
+            return False
+        keys = cols[j].findall('c:cat/c:strRef/c:strCache/c:pt', NS)
+        values = cols[j].findall('c:val/c:numRef/c:numCache/c:pt', NS)
+        for source, nodes, column in ((data['categories'], keys, 1), (series['values'], values, j+2)):
+            if len(source) != len(nodes):
+                return False
+            for pt in nodes:
+                idx = int(pt.get('idx'))
+                raw = pt.findtext('c:v', '', NS)
+                value = raw if column == 1 else float(raw)
+                if value != source[idx] or sheet.cell(idx+2, column).value != value:
+                    return False
+    return True
+
+
+def check(spec_path, out, template, pdf=None):
+    spec = json.loads(spec_path.read_text(encoding='utf-8-sig'))
+    original = TemplatePackage(template)
+    deck = TemplatePackage(out)
+    count = len(spec['slides'])
+    if count != len(deck._order):
+        raise ValueError(f'清单 {count} 页，成稿 {len(deck._order)} 页')
+    if pdf is not None:
+        import fitz
+        with fitz.open(pdf) as doc:
+            if len(doc) != count:
+                raise ValueError('PDF 页数与成稿不一致')
+    problems, total = [], dict(text=0, images=0, tables=0, charts=0)
+    with ZipFile(out) as package, ZipFile(template) as source:
+        if source.read('ppt/theme/theme1.xml') != package.read('ppt/theme/theme1.xml'):
+            problems.append('主题字体或颜色被改写')
+        for index, job in enumerate(spec['slides'], 1):
+            n = job['page']
+            label = f"第{index}页（模板 P{n}）"
+            before = original.add_slide(n).root
+            if 'active' in job:
+                activate(before, job['active'])
+            after = deck.add_slide(index).root
+            path = deck._order[index-1]
+            rels = links(package, path)
+            src = links(source, original._order[n-1])
+            expected = next(k for k in src.values() if k.startswith('ppt/slideLayouts/'))
+            if expected not in rels.values() or ET.tostring(ET.fromstring(package.read(expected)), method='c14n') != ET.tostring(ET.fromstring(source.read(expected)), method='c14n'):
+                problems.append(label+' 版式变化')
+            slots = objects(after)
+            for key in slots:
+                total[key] += len(slots[key])
+            for sid, data in job.get('text', {}).items():
+                sh = slots['text'].get(int(sid))
+                if sh is None or not _matches(sh.find('p:txBody', NS), data):
+                    problems.append(f'{label} 文字 #{sid} 不符')
+            for sid, data in job.get('images', {}).items():
+                sh = slots['images'][int(sid)]
+                rid = picture_fill(sh).find('a:blip', NS).get(EMBED)
+                blob, _, _ = file_bytes(data['file'] if isinstance(data,dict) else data, spec_path.parent)
+                if package.read(rels[rid]) != blob:
+                    problems.append(f'{label} 图片 #{sid} 不符')
+            for sid, data in job.get('charts', {}).items():
+                ref = slots['charts'][int(sid)].find('.//c:chart', NS)
+                if not _check_chart(package, rels[ref.get(f'{{{R}}}id')], data):
+                    problems.append(f'{label} 图表 #{sid} 与工作簿或输入值不一致')
+            for sid, rows in job.get('tables', {}).items():
+                tr = slots['tables'][int(sid)].findall('.//a:tbl/a:tr', NS)
+                for i, row in enumerate(rows):
+                    cells = tr[i].findall('a:tc/a:txBody', NS)
+                    if len(cells) != len(row) or any(not _matches(cells[j], value) for j,value in enumerate(row)):
+                        problems.append(f'{label} 表格 #{sid} 第{i+1}行不符')
+            if job.get('notes'):
+                part = next((v for v in rels.values() if v.startswith('ppt/notesSlides/')), None)
+                note = ET.fromstring(package.read(part)) if part else None
+                text = '\n'.join(paragraph_text(p) for p in note.findall('.//p:txBody/a:p', NS)) if part else ''
+                if text.strip() != job['notes'].strip():
+                    problems.append(label+' 讲稿不一致')
+            a, b = [density(x, INDEX[n]['ignore']) for x in (before, after)]
+            print(f'{label} 字宽 {b}/{a}，内容图位 {len(INDEX[n]["pictures"])}')
+            if _styles(before, job.get('images', {})) != _styles(after, job.get('images', {})):
+                problems.append(label+' 形状、位置、分组或文字样式与原稿不一致')
+    if problems:
+        raise ValueError('\n'.join(problems))
+    print(f"通过 {count} 页，{total['text']} 个文字框，{total['images']} 个图片位，"
+          f"{total['charts']} 个图表，{total['tables']} 个表格。请再检查实际渲染与换行。")
+
+
+if __name__ == '__main__':
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('content', type=Path)
+    cli.add_argument('pptx', type=Path)
+    cli.add_argument('--template', type=Path)
+    cli.add_argument('--pdf', type=Path)
+    args = cli.parse_args()
+    try:
+        check(args.content.resolve(), args.pptx, template_path(args.template), args.pdf)
+    except (OSError, ValueError, KeyError, StopIteration) as e:
+        sys.exit(f'检查未通过：{e}')

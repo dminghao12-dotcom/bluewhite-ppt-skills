@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>科研 PPT · 学术蓝原版</title>
+<style>
+:root{font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:#192e4b;background:#f0f4fa;--blue:#164690;--border:#cad8e9}
+*{box-sizing:border-box}
+body,h1,p{margin:0}
+header{background:#103d7e;color:white;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 4%}
+header h1{font-size:25px;letter-spacing:1px}
+header small{color:#c7daf6;font-size:14px}
+button,select,input{border-radius:5px;background:white;border:1px solid var(--border);font:inherit;color:var(--blue);padding:7px 14px;cursor:pointer}
+input{width:min(36vw,315px);color:#102849;cursor:text}
+button:hover,select:hover{border-color:#3769b0;background:#ecf4ff}
+button:disabled{opacity:.44;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5eabe6;outline-offset:2px}
+main{margin:0 4%;padding-bottom:140px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:21px 0 14px}
+.toolbar span{margin-left:auto;font-variant-numeric:tabular-nums;color:#536681}
+#groups{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+#groups button{background:none;border:0;color:#4c6381;padding:5px 11px}
+#groups [aria-pressed=true],.primary{background:var(--blue);color:white;font-weight:600;border-color:var(--blue)}
+.primary:hover{background:#0d3369}
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(370px,100%),1fr));gap:20px}
+article{border:1px solid #d4dfec;border-radius:6px;background:white;overflow:hidden}
+article.chosen{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.show{display:block;width:100%;border:0;padding:0;cursor:zoom-in}
+.show img{width:100%;display:block;aspect-ratio:16/9}
+.desc{padding:12px 14px 15px;border-top:1px solid #edf0f5}
+.line{display:flex;align-items:center;gap:8px}
+.line b{font-size:16px;letter-spacing:.3px}
+.line em{font:600 14px/1 ui-monospace,monospace;color:var(--blue)}
+.line button{margin-left:auto;padding:4px 11px;font-size:14px}
+.desc p{color:#475c77;font-size:14px;margin-top:6px;min-height:2.8em}
+.desc small{color:#5a7290;font-size:13px}
+footer{position:fixed;bottom:0;width:100%;background:white;border-top:1px solid var(--border);padding:13px 4%;box-shadow:0 -4px 18px #1435630c;display:flex;align-items:center;gap:12px}
+#queue{display:flex;gap:5px;flex:1;overflow:auto;min-width:0;align-items:center}
+#queue button{white-space:nowrap;padding:4px 9px;background:#f3f6fb}
+#queue span{color:#62758e;font-size:13px}
+#queue button:hover{color:#922b2e;background:#fff4f3}
+dialog{border:0;padding:0;border-radius:8px;width:min(965px,94vw);color:#192e4b}
+dialog::backdrop{background:#061933bd}
+dialog img{width:100%;display:block}
+dialog .line{padding:12px 16px;border-top:1px solid #ebf0f7}
+dialog p{padding:0 16px 16px;color:#516681}
+dialog .line button+button{margin-left:2px}
+#blank{color:#455e7c;padding:20px 0}
+@media(max-width:720px){header{flex-wrap:wrap}header input{width:100%}footer{flex-wrap:wrap;gap:7px}#queue{min-width:65%}footer select{margin-right:auto}.toolbar{gap:7px}button,select{font-size:14px;padding:6px 9px}}
+</style>
+<header><div><h1>科研 PPT · 学术蓝原版</h1><small>原稿 73 页　点击页面放大，按汇报顺序加入，可重复选页。</small></div>
+<input type="search" id="q" placeholder="查页码、图表、技术路线…" aria-label="搜索版式"></header>
+<main>
+<div class="toolbar"><strong>从示例开始</strong><button data-scene="research">科研汇报　12 页</button><button data-scene="paper">文献精读　10 页</button><button data-scene="defense">项目答辩　13 页</button><span id="count" aria-live="polite"></span></div>
+<div id="groups"></div><section id="tiles"></section><p id="blank" hidden>没有找到匹配的页面，请更换关键词或切回全部。</p>
+</main>
+<footer><strong id="total">已选 0 页</strong><div id="queue"></div>
+<select id="scene" aria-label="用途"><option value="research">科研汇报</option><option value="paper">文献精读</option><option value="defense">项目答辩</option></select>
+<button id="clear">清空</button><button id="save" class="primary">导出填写清单</button></footer>
+<dialog id="zoom"><img id="large" alt="原稿预览"><div class="line"><b id="label"></b><button id="add" class="primary">加入</button><button id="close">关闭</button></div><p id="detail"></p></dialog>
+<script>
+const data=/*DATA*/null;
+const $=s=>document.getElementById(s), byId=n=>data.cards[n-1], page=n=>'P'+String(n).padStart(2,'0');
+const btn=(label,action)=>{const b=document.createElement('button');b.textContent=label;b.onclick=action;return b};
+let selection=[], filter='全部', zoomed=1;
+const stats=c=>[c.pictures.length+' 个内容图位','约 '+c.count+' 字宽',c.plan.charts?'原生图表':'',c.plan.tables?'原生表格':''].filter(Boolean).join('　');
+function change(n){selection.push(n);refresh()}
+function preview(n){
+ const c=byId(n);zoomed=n;
+ $('large').src='data:image/jpeg;base64,'+c.image;
+ $('label').textContent=page(n)+'　'+c.name;
+ $('detail').textContent=c.use+'　'+stats(c);
+ if(!$('zoom').open)$('zoom').showModal();
+}
+$('close').onclick=()=>$('zoom').close();
+$('add').onclick=()=>{change(zoomed);$('zoom').close()};
+$('zoom').onkeydown=e=>{if(e.key==='ArrowLeft'&&zoomed>1)preview(zoomed-1);if(e.key==='ArrowRight'&&zoomed<data.cards.length)preview(zoomed+1)};
+for(const name of ['全部',...new Set(data.cards.map(c=>c.group))]){
+ const b=btn(name,()=>{filter=name;refresh()});$('groups').append(b);
+}
+for(const c of data.cards){
+ const el=document.createElement('article');
+ const image=btn('',()=>preview(c.page));image.className='show';
+ const img=document.createElement('img');img.src='data:image/jpeg;base64,'+c.image;img.alt=page(c.page)+' '+c.name;img.loading='lazy';image.append(img);
+ const desc=document.createElement('div');desc.className='desc';
+ const line=document.createElement('div');line.className='line';
+ const code=document.createElement('em');code.textContent=page(c.page);
+ const h=document.createElement('b');h.textContent=c.name;line.append(code,h,btn('＋ 加入',()=>change(c.page)));
+ const p=document.createElement('p');p.textContent=c.use;const m=document.createElement('small');m.textContent=stats(c);
+ desc.append(line,p,m);el.append(image,desc);$('tiles').append(el);
+}
+function refresh(){
+ let shown=0;
+ const query=$('q').value.trim().toLowerCase();
+ for(const b of $('groups').children)b.setAttribute('aria-pressed',String(b.textContent===filter));
+ for(const c of data.cards){
+   const el=$('tiles').children[c.page-1];
+   const match=/^p?\d+$/.test(query)?c.page===Number(query.replace('p','')):[c.group,c.name,c.use,stats(c)].join(' ').includes(query);
+   el.hidden=!(match&&(filter==='全部'||filter===c.group));if(!el.hidden)shown++;
+   el.classList.toggle('chosen',selection.includes(c.page))
+ }
+ $('count').textContent=shown+' / 73 页';$('blank').hidden=shown>0;
+ $('queue').replaceChildren();
+ if(!selection.length){const hint=document.createElement('span');hint.textContent='选择页面，导出供科研技能填写的 JSON。';$('queue').append(hint)}
+ selection.forEach((n,i)=>{const b=btn(page(n)+' ×',()=>{selection.splice(i,1);refresh()});b.title='移除第 '+(i+1)+' 项';$('queue').append(b)});
+ $('total').textContent='已选 '+selection.length+' 页';$('save').disabled=$('clear').disabled=!selection.length;
+}
+for(const b of document.querySelectorAll('[data-scene]'))b.onclick=()=>{
+ if(selection.length&&!confirm('用选中的示例页序替换当前清单？'))return;
+ $('scene').value=b.dataset.scene; selection=[...data.routes[b.dataset.scene]];refresh()
+};
+$('q').oninput=refresh;
+$('clear').onclick=()=>{selection=[];refresh()};
+$('save').onclick=()=>{
+ const job={title:'',scene:$('scene').value,slides:selection.map(n=>byId(n).plan)};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(job,null,2)],{type:'application/json'}));
+ a.download='学术蓝-'+job.scene+'-填写清单.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+refresh()
+</script></html>

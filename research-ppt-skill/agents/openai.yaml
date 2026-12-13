@@ -1,4 +1,4 @@
 interface:
-  display_name: "参考风格学术 PPT"
-  short_description: "参考答辩风格：蓝黑红文字、机构标识、模型表格与多图证据，控制学术汇报信息密度"
-  default_prompt: "使用 $research-ppt-skill 帮我做一份科研汇报PPT（先问我主题和材料）。"
+  display_name: "科研 PPT · 学术蓝原版"
+  short_description: "严格复用蓝色学术模板的原生版式和图位，制作科研汇报、文献精读与项目答辩"
+  default_prompt: "请用 $research-ppt-skill 按照学术风蓝色模板，根据所给材料选页、填写图文并生成可编辑的科研 PPT。"

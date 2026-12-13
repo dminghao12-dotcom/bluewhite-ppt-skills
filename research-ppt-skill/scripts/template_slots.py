@@ -1,0 +1,250 @@
+"""读写原模板的对象槽。形状、段落、原有文字片段均原位保留。"""
+from copy import deepcopy
+from io import BytesIO
+from pathlib import Path
+import re
+import unicodedata
+
+from lxml import etree as ET
+from PIL import Image
+
+from template_package import NS, A, P, R
+
+EMU = 914400
+ASSETS = Path(__file__).resolve().parent.parent / 'assets'
+EMBED = f'{{{R}}}embed'
+# 只用于检查和建议，不作为输出颜色。输出继承 slideMaster1 / theme1 的原生引用。
+PALETTE = {'tx1': '000000', 'dk1': '000000', 'bg1': 'FFFFFF', 'lt1': 'FFFFFF',
+           'black': '000000', 'white': 'FFFFFF', 'bg2': 'E7E6E6', 'tx2': '2D3847',
+           'accent1': '164690', 'accent2': '45ABF9', 'accent3': 'F4FAFF',
+           'accent4': '00AA65', 'accent5': 'D8F8E6', 'accent6': 'F4FAFF'}
+
+
+def paragraph_text(p):
+    return ''.join(t.text or '' for t in p.findall('a:r/a:t', NS))
+
+
+def paragraphs(body):
+    return [p for p in body.findall('a:p', NS) if paragraph_text(p).strip()]
+
+
+def weighted(text):
+    return round(sum(1 if unicodedata.east_asian_width(c) in 'FW' else 0.53
+                     for c in text if c not in '\r\n'), 2)
+
+
+def objects(root):
+    """同一文件可在多处被裁成不同部分。用每页唯一的形状 ID 寻址。"""
+    result = {k: {} for k in ('text', 'images', 'charts', 'tables')}
+    for shape in root.xpath('.//p:sp|.//p:pic|.//p:graphicFrame', namespaces=NS):
+        sid = int(shape[0].find('p:cNvPr', NS).get('id'))
+        body = shape.find('p:txBody', NS)
+        if body is not None and paragraphs(body):
+            result['text'][sid] = shape
+        if shape.find('p:blipFill/a:blip', NS) is not None or shape.find('p:spPr/a:blipFill/a:blip', NS) is not None:
+            result['images'][sid] = shape
+        if shape.find('.//c:chart', NS) is not None:
+            result['charts'][sid] = shape
+        if shape.find('.//a:tbl', NS) is not None:
+            result['tables'][sid] = shape
+    return result
+
+
+def _coords(xfrm, name, axes):
+    node = xfrm.find('a:'+name, NS)
+    return tuple(int(node.get(k)) for k in axes)
+
+
+def frame(shape):
+    """原图的实际外框尺寸，含多层分组缩放。裁切在旋转前的局部坐标中计算。"""
+    xf = shape.find('p:spPr/a:xfrm', NS)
+    if xf is None:
+        xf = shape.find('p:xfrm', NS)
+    if xf is None:
+        raise ValueError(f'形状 {shape[0][0].get("id")} 无独立坐标')
+    x, y = _coords(xf, 'off', ('x', 'y'))
+    w, h = _coords(xf, 'ext', ('cx', 'cy'))
+    for group in shape.iterancestors(f'{{{P}}}grpSp'):
+        g = group.find('p:grpSpPr/a:xfrm', NS)
+        if g is None:
+            continue
+        gx, gy = _coords(g, 'off', ('x', 'y'))
+        gw, gh = _coords(g, 'ext', ('cx', 'cy'))
+        ox, oy = _coords(g, 'chOff', ('x', 'y'))
+        ow, oh = _coords(g, 'chExt', ('cx', 'cy'))
+        sx, sy = (gw/ow if ow else 1), (gh/oh if oh else 1)
+        x, y, w, h = gx+(x-ox)*sx, gy+(y-oy)*sy, w*sx, h*sy
+    return tuple(n / EMU for n in (x, y, w, h))
+
+
+def run_details(p):
+    out = []
+    for r in p.findall('a:r', NS):
+        text = r.findtext('a:t', '', NS)
+        pr = r.find('a:rPr', NS)
+        if pr is None:
+            pr = ET.Element('rPr')
+        def prop(key, default=None):
+            v = pr.get(key)
+            if v is None:
+                default_run = p.find('a:pPr/a:defRPr', NS)
+                if default_run is not None:
+                    v = default_run.get(key)
+            return default if v is None else v
+        raw = pr.find('a:solidFill/*', NS)
+        token = raw.get('val') if raw is not None else None
+        fmt = {'text': text, 'pt': int(prop('sz'))/100 if prop('sz') else None,
+               'bold': prop('b'), 'color': PALETTE.get(token, token)}
+        for face in ('ea', 'latin'):
+            el = pr.find('a:'+face, NS)
+            fmt[face] = el.get('typeface') if el is not None else None
+        out.append(fmt)
+    return out
+
+
+def _distribute(parts, new):
+    """零散的编辑痕迹与多语言片段仍然保留。颜色边界有语义时应用显式 runs。"""
+    if ''.join(parts) == new:
+        return parts
+    if len(parts) == 1:
+        return [new]
+    # 例：蓝色“方法” + 蓝色冒号 + 黑色正文。按新冒号保留原分色。
+    for i, part in enumerate(parts[:-1]):
+        if part.endswith(('：', ':')):
+            sep = re.search('[：:]', new)
+            if sep:
+                prefix = new[:sep.end()]
+                if part in ('：', ':') and i:
+                    left = _distribute(parts[:i], prefix[:-1]) + [prefix[-1]]
+                else:
+                    left = _proportional(parts[:i+1], prefix)
+                return left + _distribute(parts[i+1:], new[sep.end():])
+    return _proportional(parts, new)
+
+
+def _proportional(parts, new):
+    total = sum(map(len, parts)) or 1
+    offsets, count = [0], 0
+    for part in parts[:-1]:
+        count += len(part)
+        offsets.append(round(len(new)*count/total))
+    offsets.append(len(new))
+    return [new[a:b] for a, b in zip(offsets, offsets[1:])]
+
+
+def set_text(body, value, where, warnings):
+    pp = paragraphs(body)
+    values = value if isinstance(value, list) else value.split('\n') if isinstance(value, str) else [value]
+    if len(pp) != len(values):
+        raise ValueError(f'{where} 需要 {len(pp)} 个非空段落，收到 {len(values)} 个')
+    for i, (p, v) in enumerate(zip(pp, values), 1):
+        nodes = p.findall('a:r/a:t', NS)
+        orig = [t.text or '' for t in nodes]
+        if isinstance(v, dict) and isinstance(v.get('runs'), list):
+            parts = v['runs']
+            if len(parts) != len(orig):
+                raise ValueError(f'{where} 第{i}段应提供 {len(orig)} 个 runs')
+        elif isinstance(v, str):
+            parts = _distribute(orig, v)
+        else:
+            raise ValueError(f'{where} 需要纯文本、分段数组或 runs')
+        if any(not isinstance(s, str) or '\n' in s or '\r' in s for s in parts):
+            raise ValueError(f'{where} 每一段请用单行字符串')
+        new, old = ''.join(parts), ''.join(orig)
+        if not new.strip() or re.search(r'X{3,}|待填|待补|此处输入|占位符', new, re.I):
+            raise ValueError(f'{where} 为空或尚有模板占位，请换页或填入正式内容')
+        if weighted(new) > max(weighted(old)*1.15, weighted(old)+2):
+            warnings.append(f'{where} 第{i}段约{weighted(new):g}字宽，原文{weighted(old):g}，检查断行')
+        for node, part in zip(nodes, parts):
+            node.text = part
+
+
+def set_table(shape, rows, where, warnings):
+    cells = [r.findall('a:tc', NS) for r in shape.findall('.//a:tbl/a:tr', NS)]
+    if not isinstance(rows, list) or len(rows) != len(cells):
+        raise ValueError(f'{where} 表格应有 {len(cells)} 行（含表头）')
+    for i, (row, vals) in enumerate(zip(cells, rows), 1):
+        if not isinstance(vals, list) or len(vals) != len(row):
+            raise ValueError(f'{where} 第{i}行应有 {len(row)} 列')
+        for j, (cell, value) in enumerate(zip(row, vals), 1):
+            set_text(cell.find('a:txBody', NS), value, f'{where} 单元格{i},{j}', warnings)
+
+
+def file_bytes(path, base):
+    if not isinstance(path, str) or not path:
+        raise ValueError('请提供 PNG 或 JPEG 文件路径')
+    p = (ASSETS / path[2:]) if path.startswith('@/') else base / path
+    blob = p.read_bytes()
+    with Image.open(BytesIO(blob)) as im:
+        if im.format not in ('PNG', 'JPEG'):
+            raise ValueError(f'{p.name} 请先转为 PNG 或 JPEG')
+        ext = 'jpg' if im.format == 'JPEG' else 'png'
+        ratio = im.width/im.height
+        im.verify()
+    return blob, ext, ratio
+
+
+def picture_fill(shape):
+    fill = shape.find('p:blipFill', NS)
+    return fill if fill is not None else shape.find('p:spPr/a:blipFill', NS)
+
+
+def set_image(page, shape, spec, base):
+    if isinstance(spec, str):
+        spec = {'file':spec}
+    fit = spec.get('fit', 'contain')
+    if fit not in ('cover', 'contain'):
+        raise ValueError('图片 fit 应为 contain（完整）或 cover（居中裁切）')
+    blob, ext, ratio = file_bytes(spec['file'], base)
+    fill = picture_fill(shape)
+    blip = fill.find('a:blip', NS)
+    rid = page.replace_image(blip.get(EMBED), blob, ext)
+    # a14:imgLayer、旧的色调/裁切及高分辨率源引用均属于上一张图。只重置图片填充。
+    for child in list(fill):
+        fill.remove(child)
+    ET.SubElement(fill, f'{{{A}}}blip', {EMBED: rid})
+    _, _, w, h = frame(shape)
+    scale = ratio / (w / h)
+    crop = ET.SubElement(fill, f'{{{A}}}srcRect')
+    # 负裁切扩展画布，保留原图和坐标轴。遮罩形状和组坐标均不改。
+    if fit == 'cover':
+        sides, amount = (('l','r'), 1-1/scale) if scale > 1 else (('t','b'), 1-scale)
+    else:
+        sides, amount = (('t','b'), 1-scale) if scale > 1 else (('l','r'), 1-1/scale)
+    stretch = ET.SubElement(fill, f'{{{A}}}stretch')
+    rect = ET.SubElement(stretch, f'{{{A}}}fillRect')
+    # 第 35、39 页使用 p:sp 的图片填充，LibreOffice 对它忽略 srcRect。
+    # 将源图裁切比例换算到目标框坐标，保留覆在原形状上的完整图像。
+    shape_fill = shape.tag == f'{{{P}}}sp'
+    attr = rect if shape_fill else crop
+    offset = -amount / (1-amount) if shape_fill else amount
+    for key in sides:
+        attr.set(key, str(round(offset*50000)))
+    nv = shape[0].find('p:cNvPr', NS)
+    nv.attrib.pop('descr', None)
+    nv.attrib.pop('title', None)
+    if spec.get('alt'):
+        nv.set('descr', spec['alt'])
+
+
+def activate(root, section):
+    """复用原稿目录的高亮样式。只交换样式，不交换文字、位置和形状 ID。"""
+    if type(section) is not int or not 1 <= section <= 5:
+        raise ValueError('原稿第 5 页目录 active 取 1–5')
+    if section == 1:
+        return
+    shape = {int(s[0][0].get('id')): s for s in root.xpath('.//p:sp|.//p:cxnSp', namespaces=NS)}
+    # 右侧分组依次为背景、分隔线、文字、编号。
+    def swap_nodes(a, b, path):
+        old, new = a.find(path, NS), b.find(path, NS)
+        if old is None or new is None:
+            raise ValueError('目录结构不匹配，请使用原版模板')
+        old.getparent().replace(old, deepcopy(new))
+        new.getparent().replace(new, old)
+    dest = (49, 55, 61, 67, 74)[section-1]
+    for offset in (3, 4):
+        swap_nodes(shape[49+offset], shape[dest+offset], 'p:txBody/a:p/a:r/a:rPr')
+    for offset in (0, 2):
+        left, right = shape[49+offset], shape[dest+offset]
+        swap_nodes(left, right, 'p:spPr')
+        swap_nodes(left, right, 'p:spPr/a:xfrm')

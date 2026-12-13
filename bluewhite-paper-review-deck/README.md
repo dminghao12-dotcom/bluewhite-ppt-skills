@@ -1,3 +1,5 @@
+> **新建文献汇报**请使用 [统一科研技能](../research-ppt-skill/SKILL.md) 的 `paper` 场景。下文保留旧 JS 工程用法。
+
 # 开源蓝白文献汇报 PPT
 
 把**开放获取论文**做成蓝白学术风的文献汇报（Journal Club）PPT —— 13.333 × 7.5 in（16:9）。
@@ -80,6 +82,6 @@ examples/
 
 ## 注意
 
-**只对开放获取论文直接裁图。** CC BY / CC BY-SA / CC BY-NC 允许转载改编，注明出处即可；订阅制期刊（© Elsevier / Springer / Wiley 等）不批量提取，改为留好图位比例和图注交由使用者自行插入。详见 `SKILL.md` 第 2 节。
+**只对开放获取论文直接裁图。** CC BY / CC BY-SA / CC BY-NC 允许转载改编，注明出处即可；订阅制期刊（© Elsevier / Springer / Wiley 等）不批量提取，改为留好图位比例和图注交由使用者自行插入。详见 [旧版文献流程](references/legacy-js.md) 第 2 节。
 
 MIT 许可，见 `LICENSE`。

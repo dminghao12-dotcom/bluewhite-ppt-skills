@@ -4,3 +4,10 @@ __pycache__/
 out/
 tpl2/
 *.prompt.md
+
+# 文献汇报的本地依赖
+node_modules/
+
+# 私人原模板仅供本地使用，不跟随源码发布。
+学术风ppt模板-蓝色.pptx
+/research-ppt-skill/*.zip

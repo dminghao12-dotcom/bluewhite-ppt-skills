@@ -28,6 +28,13 @@ def set_font(run, size, bold=False, color=None):
 def slide_title(slide):
     """页标题：info 风格按形状名取（页标题编号 + 页标题 / 封面题目 / 目录 / 结束页）；其他稿子取 y≈0.93 in 的粗体或最大字。"""
     named = {sh.name: sh.text_frame.text.strip().replace('\n', ' ') for sh in slide.shapes if sh.has_text_frame}
+    by_id = {int(el.get('id')): ''.join(t.text or '' for t in el.getparent().getparent().findall(
+        '{*}txBody/{*}p/{*}r/{*}t')) for el in slide._element.findall('.//{*}nvSpPr/{*}cNvPr')}
+    if by_id.get(81) == '汇报提纲' and by_id.get(82) == 'CONTENTS':
+        return '汇报提纲'
+    for num, header in ((90, 92), (33, 32)):
+        if re.fullmatch(r'\d+(?:\.\d+)+', by_id.get(num,'')) and by_id.get(header):
+            return by_id[num] + ' ' + by_id[header]
     if '页标题' in named:
         return (named.get('页标题编号', '') + ' ' + named['页标题']).strip()
     for key, fallback in (('封面题目', None), ('结束主句', None), ('目录项', '目录')):
@@ -69,20 +76,28 @@ def main():
         entries.append((number, slide_title(slide), notes))
     total = sum(spoken_length(n) for _, _, n in entries)
     head = doc.add_paragraph()
-    set_font(head.add_run(deck.core_properties.title or args.input.stem), 18, True, BLUE)
+    topic = deck.core_properties.title
+    if not topic or topic == 'PowerPoint Presentation':
+        topic = args.input.stem
+    set_font(head.add_run(topic), 18, True, BLUE)
     head.alignment = WD_ALIGN_PARAGRAPH.CENTER
     info = doc.add_paragraph()
     set_font(info.add_run(f'讲稿 · 共 {len(entries)} 页 · 约 {total} 字 · 预计 {total / args.rate:.1f} 分钟（按每分钟 {args.rate} 字）'), 10.5)
     info.alignment = WD_ALIGN_PARAGRAPH.CENTER
     for number, title, notes in entries:
         heading = doc.add_paragraph()
+        heading.paragraph_format.keep_with_next = True
         heading.paragraph_format.space_before = Pt(14)
         set_font(heading.add_run(f'第 {number} 页  {title}'), 13, True, BLUE)
         if not notes:
             set_font(doc.add_paragraph().add_run('（本页无讲稿）'), 11, color=RGBColor(0x7F, 0x7F, 0x7F))
             continue
-        for line in [l for l in notes.split('\n') if l.strip()]:
+        lines = [l for l in notes.split('\n') if l.strip()]
+        for i, line in enumerate(lines):
             paragraph = doc.add_paragraph()
+            # 让朗读时长跟随本页最后一段，长讲稿仍可在段落间自然分页。
+            paragraph.paragraph_format.keep_with_next = i == len(lines)-1
+            paragraph.paragraph_format.keep_together = len(line) < 300
             paragraph.paragraph_format.line_spacing = 1.5
             paragraph.paragraph_format.space_after = Pt(4)
             set_font(paragraph.add_run(line.strip()), 12)

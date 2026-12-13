@@ -1,3 +1,5 @@
+> 新建原版学术蓝答辩稿只需安装 [统一科研技能](../research-ppt-skill/INSTALL.md)。下文仅供维护旧工程和自有赛事模板使用。
+
 # 安装与依赖（任何 agent 通用）
 
 本技能是一个**标准 SKILL.md 技能目录**：`SKILL.md`（给 agent 的操作手册）+ `references/`（按需读取的细则）+ `scripts/`（Python 脚本）+ `assets/`（示例与模板）。不绑定某个 agent。

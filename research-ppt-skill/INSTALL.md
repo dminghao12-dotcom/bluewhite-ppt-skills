@@ -1,57 +1,38 @@
-# 安装与依赖（任何 agent 通用）
+# 安装科研 PPT 技能
 
-本技能是一个**标准 SKILL.md 技能目录**：`SKILL.md`（给 agent 的操作手册）+ `references/`（按需读取的细则）+ `scripts/`（Python 脚本）+ `assets/`（示例与模板）。不绑定某个 agent。
+解压 [科研技能公开包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.0/research-ppt-skill-v3.0.0.zip)，或从源码中取出 `research-ppt-skill`。把含有 `SKILL.md` 的整个文件夹放进助手的技能目录。只使用命令行时，直接在这个文件夹内操作即可。
 
-## 1. 放到 agent 的技能目录
+## 安装依赖
 
-| 环境 | 放哪里 |
-|---|---|
-| Claude Code | `~/.claude/skills/<技能名>/`（个人），或项目里的 `.claude/skills/<技能名>/` |
-| Claude 应用（claude.ai / 桌面端） | 把单个技能文件夹打成 zip，在设置的技能页上传 |
-| Hermes Agent | `~/.hermes/skills/productivity/<技能名>/` |
-| Codex 及其他支持 SKILL.md 的 agent | 放进它的技能目录（按所用版本的文档），或在会话里让它先读 `SKILL.md` |
-| 不用 agent | 自己写 `content.json` / 页函数，直接调 `scripts/` 里的脚本 |
-
-两个技能（`research-ppt-skill`、`dachuang-ppt`）是**两个独立目录**，各自放一份；互相只在“选哪套”时提到对方，缺了另一套也能用。
-
-## 2. Python 依赖（3.10+）
+使用 Python 3.9 或更高版本。下列命令安装依赖并列出 73 页版式，不需要模板文件。
 
 ```bash
-python -m pip install python-pptx python-docx lxml Pillow pymupdf numpy matplotlib
-# 可选
-python -m pip install jieba        # lint 断词检查更准
+python -m pip install -r requirements.txt
+python scripts/blueprint.py list
 ```
 
-- 脚本用 `import pymupdf`，请装 PyMuPDF 1.24 以上（更早的版本只有 `import fitz`）。
-- 想隔离环境：`python -m venv .venv && .venv/bin/pip install …`，之后把 `$PY` 设成这个解释器。SKILL.md 里的命令都写成 `$PY $S/scripts/…`：`$PY` = 这个 Python，`$S` = 技能目录。
+想先生成一个能打开的例子，参阅 [7 页试用稿](README.md#无需原件的试用稿)。下载包包含这份试用稿的源文件、3 个学术蓝案例的内容清单和选页索引。**学术蓝原件和完整预览由使用者自行提供。**
 
-## 3. 渲染与导出
+## 配置学术蓝原件
 
-- **LibreOffice**（`soffice` 在 PATH 里）：导出 PDF、渲染预览图。macOS 也会在 `/Applications/LibreOffice.app` 里自动找。
-- **poppler**（`pdftoppm`）：`render.py` 把 PDF 转 PNG 时用；也可以改用 pymupdf 自己转。
-- **Windows**：`render.py` 优先调 PowerPoint（需要 `pywin32`）；PowerPoint COM 报 `0x80004005` 时手动另存 PDF。
-- **字体**：版式按「微软雅黑」排。Linux / macOS 没有时 LibreOffice 会回退到思源黑体 / 苹方等，断行略有差别；终稿以 PowerPoint 打开为准。
+`inspect`、`plan`、`build` 和 `sample` 按原件中的对象编号操作。脚本按以下顺序查找文件。指定路径后，请确保该路径可读。
 
-## 4. 字号
+1. 临时使用时，在子命令后传入 `--template "原件的完整路径"`。
+2. 长期使用时，将 `PPT_BLUE_TEMPLATE` 设置为原件的文件路径。兼容旧环境变量 `BLUEWHITE_TEMPLATE`。
+3. 也可以将文件保持原名 `学术风ppt模板-蓝色.pptx`，放在技能的 `assets/` 内，或执行命令时的当前目录。
 
-两套技能默认**正文 18 pt**（已写进代码，不需要额外设置）：
-
-- `research-ppt-skill`：`scripts/info_style.py` 的 `FONT_TIERS`。换档 `PPT_FONT_TIER=20`（或 21 / 22 / legacy），单项覆盖 `PPT_FONT_SIZES='{"para":18.5}'`。
-- `dachuang-ppt`：`scripts/lib.py` 的 `FS` 字号阶梯（图注 12 / 标签 14 / 正文 18 / 分点小标题 19 / 首结论 20 / 尾结论 21 / 页眉 26 / 封面 72）。
-
-## 5. 网页端 ChatGPT（可选）
-
-大纲与概念插画默认交网页端 ChatGPT 做。agent 能操作浏览器（或装了 `chatgpt-web-planning` 之类的配套技能）就自动走；不能就把提示词写成 `images/*.prompt.md` 交给你，先用占位框排版，拿到图再替换。
-
-## 6. 自检是否装好
+用下面的命令检查原件。成功后，`out/slots.json` 会列出三页的图位尺寸、段落、字号和颜色。
 
 ```bash
-# research-ppt-skill：在 assets/ 目录下生成 28 页示例
-cd <技能目录>/research-ppt-skill/assets
-python ../scripts/dense_deck.py --content info-demo.json --output /tmp/demo.pptx
-python ../scripts/lint.py --input /tmp/demo.pptx        # 期望：0 个错误、0 个警告
-
-# dachuang-ppt：7 页骨架
-cd <技能目录>/dachuang-ppt/deck-starter
-python -m deck.build2                                    # 期望：saved out/样张.pptx  slides=7
+python scripts/blueprint.py inspect 3,5,15 -o out/slots.json
 ```
+
+73 页原件的 SHA-256 为 `4261388ae1e11631e37dbc4d814b20ecfac7cfe39cbadcf58d79ce111c415837`。另存或修改可能改变指纹。请保留未经另存的文件，校徽和署名通过 [内容清单](references/blueprint-input.md) 更换。
+
+## 字体与预览
+
+- 生成学术蓝 PPTX 只需 lxml 和 Pillow。完整依赖还支持检查工作簿、读取 PDF、生成经典样稿与 Word 讲稿。
+- 导出预览需安装 LibreOffice，确保 `soffice` 可用。Windows 也可使用已安装的 PowerPoint，另运行 `python -m pip install pywin32`。
+- 模板引用的微软雅黑、思源宋体等字体未内嵌。字体替换可能改变换行，演示前请在目标设备逐页确认标题、图注和表格。
+
+请将原模板及由它生成的完整选页预览保存在本地。对外分享前核对模板、图片和机构标识的授权范围。

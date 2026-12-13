@@ -1,120 +1,122 @@
-<div align="center">
+# ![BlueWhite PPT Skills · 蓝白 PPT 技能包](docs/images/bluewhite.svg)
 
-# 蓝白 PPT 技能包
+<p align="center">
+  <strong>从论文与工作记录生成可编辑的蓝白 PPT</strong>
+</p>
+<p align="center">
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.0.0/research-ppt-skill-v3.0.0.zip"><strong>科研包 v3.0.0</strong></a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#学术蓝原版">学术蓝原版</a> ·
+  <a href="#工作汇报">工作汇报</a>
+</p>
 
-**四套技能，生成可编辑的 PowerPoint。**
+[![西向教室的外遮阳设计。依次展示三图对照、技术路线、九点照度图与原始读数表。](docs/images/blueprint-preview.jpg)](docs/images/blueprint-preview.jpg)
 
-三套用于科研汇报，覆盖文献精读、学术汇报和项目答辩。一套用于工作汇报，覆盖述职、复盘和工作计划。
+<p align="center">
+  <sub>西向教室的外遮阳设计 · AI 插图与教学假设数据</sub><br>
+  <a href="research-ppt-skill/assets/shading-defense.json">查看 8 页样稿源文件</a> ·
+  <a href="research-ppt-skill/references/blueprint-pages.md">浏览 73 页版式索引</a>
+</p>
 
-</div>
+> [!IMPORTANT]
+> 复现上图需要自备 73 页原件 `学术风ppt模板-蓝色.pptx`。公开仓库和下载包均不含该原件。没有原件，也可以直接运行 [7 页科研样稿](#先试跑一份样稿)，或使用仓库自带的 [36 页工作汇报模板库](#工作汇报)。
 
-> **一句话安装 / 更新（WorkBuddy、Codex、Claude Code 等通用）**
->
-> 直接把下面这句话发给你的 AI 助手，首次安装和后续拉取最新版都用同一句：
->
-> ```text
-> 帮我安装（或更新到最新版）这个仓库里的全部 PPT 技能，并把对应依赖装好：https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
-> ```
->
-> 如果只想装其中一套，把「全部」替换成对应技能名即可。
+## 快速开始
 
-## 安装后怎么用
+### 交给 AI 助手
 
-把素材发给 AI 助手，在同一条消息里说明汇报场景、页数或时长。有指定模板时，可以一起发。
+将下面这句话发给能读写本地文件、执行命令的助手。只做科研汇报时，安装 `research-ppt-skill` 即可。
 
-### 科研场景
+```text
+请从 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 安装或更新
+research-ppt-skill 和 blue-report-ppt，安装依赖并在仓库根目录运行 check_env.py。
+保留我已有的模板和成稿。如果没有学术蓝原件，先生成 7 页科研试用稿。
+```
 
-- **组会文献精读**（`bluewhite-paper-review-deck`）
-  > 用蓝白文献精读 Skill，把附件论文做成 12 页组会 PPT，重点讲清研究问题、核心图表和局限。
-- **开题、中期、毕业答辩或进展汇报**（`research-ppt-skill`）
-  > 用综合学术汇报 Skill，根据附件里的开题报告和学校模板，做一份 15 分钟的答辩 PPT，配逐页讲稿。
-- **大创、竞赛或项目答辩**（`dachuang-ppt`）
-  > 用项目答辩 Skill，依据附件里的申报书和赛事模板，做一份 10 分钟的大创中期答辩 PPT。
+安装后附上材料，告诉助手听众、时长和最想讲清的问题。下面四个例子可以直接改写。
 
-### 工作场景
+| 场景 | 可以这样说 | 示例文件 |
+| --- | --- | --- |
+| 科研进展<br>`research` | 给课题组做一份 12 分钟的开题汇报。把研究假设和验证它所需的观测放在同一页，附讲稿。 | [森林水文开题<br>11 页](research-ppt-skill/assets/forest-study.json) |
+| 文献精读<br>`paper` | 组会精读这篇论文。逐图说明比较对象、读数与局限，在备注中保留原文页码和图号。 | [课堂读图练习<br>4 页](research-ppt-skill/assets/reading-practice.json) |
+| 项目答辩<br>`defense` | 依据申报书做 8 分钟答辩。重点解释方案怎么验证，区分已完成的实验和预期指标。 | [教室外遮阳<br>8 页](research-ppt-skill/assets/shading-defense.json) |
+| 述职复盘<br>`blue-report-ppt` | 按季度数据重排这份工作汇报，保留演讲备注，把未达标的指标和下季度措施放在一起。 | [工作汇报配置](blue-report-ppt/examples) |
 
-- **根据工作材料新建 PPT**
-  > 用蓝色工作汇报 Skill，把附件里的季度数据和工作记录做成约 15 页的 PPT，包含主要成果、问题复盘和下季度计划。
-- **重排已有 PPT**
-  > 用蓝色工作汇报 Skill，把附件里的述职 PPT 改成蓝色数据看板风格，保留原数据和演讲备注。
+### 先试跑一份样稿
 
-### 做出示例效果的 3 个关键
+准备 Python 3.9 或以上版本。已有科研包，解压后从第三行开始。
 
-很多时候“效果不如示例”，通常不是技能坏了，而是缺了这三步：
+```bash
+git clone https://github.com/dminghao12-dotcom/bluewhite-ppt-skills.git
+cd bluewhite-ppt-skills
+cd research-ppt-skill
+python -m pip install -r requirements.txt
+python scripts/prep_figs.py assets/starter-minimal.json out/ready.json
+python scripts/dense_deck.py --content out/ready.json --output out/starter.pptx
+python scripts/lint.py --input out/starter.pptx
+```
 
-1. **先做一次环境体检**：在仓库根目录运行 `python check_env.py`，确认 Python / Node 依赖与预览渲染（LibreOffice 或 Windows 下的 PowerPoint / WPS COM）都已就绪。
-2. **一定要走完「体检 → 渲染看图 → 修溢出」闭环**：不看渲染图直接一次交付，最容易出现孤字换行、大块留白或文字压图；让 Agent 跑完渲染并逐页自查，观感会直接上一档。
-3. **按需补齐真实原图 / 示意图，并按场景选对套**：
-   - 想要**最省心、对模型宽容度最高**：工作汇报优先用模板驱动的 `blue-report-ppt`，文献汇报优先用支持原图直裁的 `bluewhite-paper-review-deck`。
-   - 三套科研技能对示意图 / 架构图 / 技术路线图**默认在合适位置按推荐比例留出带尺寸标注的「预留图位」并附生图提示词**，留给用户用自己顺手的工具生图后一键回填，避免弱模型硬拼丑图；首页样稿均为补齐配图后的成稿效果。
+打开 **`out/starter.pptx`**。这份 7 页样稿沿用经典蓝白信息图版式，带有两张示例图。第 4、5 页共预留四个图位，对应的配图说明在 `out/images/`。查阅 [安装说明](research-ppt-skill/INSTALL.md) 可了解字体、预览和模板配置。
 
-## 科研汇报（3 套）
+## 学术蓝原版
 
-| 技能 | 适用场景 | 核心特点 |
-|---|---|---|
-| **`bluewhite-paper-review-deck`** | 组会文献汇报（Journal Club）、单篇深读、多篇各自独立精读 | 内置 12 套默认多版式、开放获取原文图直裁、`➢` 箭头分点、局部斜体、全图配「读图提示」 |
-| **`research-ppt-skill`** | 开题、中期、毕业答辩、组会进展、综合学术报告 | 17 种页型与 22 种版式自动搭配、一页一结论、配套 Word 讲稿 |
-| **`dachuang-ppt`** | 大创、挑战杯、互联网+、学科竞赛、校级 / 省级项目答辩 | 直接套用你给的学校/赛事模板、以申报书为唯一事实来源、短时评审友好 |
+科研、文献和项目答辩共用 [一份科研技能](research-ppt-skill/SKILL.md)。从原稿选择合适的页面，再按对象编号替换内容。标题字级、局部强调色、段落间距、图框与箭头分组都沿用所选页面。正文过长时，先检查具体文字框的字宽，再精简文字或另选版式。
 
----
+**百叶展开后，哪个座位的照度降幅最大？** 样稿用四页把设计方案、对照方法、降幅和原始读数串起来。下表的页码对应原模板。
 
-### 1. 开放获取文献精读：`bluewhite-paper-review-deck`
+| 原页 | 要讲清的问题 | 在 PowerPoint 里可以修改什么 |
+| --- | --- | --- |
+| 31 · 三图对照 | 西晒、展开百叶、调整叶片分别是什么状态？ | 原来共用同一图片的三个图框可分别换图，保留各自裁切范围。 |
+| 15 · 技术路线 | 怎样比较不同座位，又控制光照条件？ | 按列修改问题、思路与操作，保留组内箭头和标题层级。 |
+| 48 · 原生图表 | 九个座位中，哪个测点照度降幅最大？ | A2 降幅为 56%。修改数据时，图表和内嵌 Excel 工作簿同步更新。 |
+| 69 · 读数核对 | 56% 是怎样算出来的？ | 在原生表格里核对 A2 从 1,250 lx 降至 550 lx，再对照三幅示意图。 |
 
-专为**组会文献汇报（Journal Club）**打造，把开放获取论文做成结构清晰、图文并茂的蓝白学术 PPT。
+### 复现首页样稿
 
-![bluewhite-paper-review-deck 生成效果](docs/images/paper-review-overview.jpg)
+把未经另存的原件放在 `research-ppt-skill/assets/`，或将环境变量 `PPT_BLUE_TEMPLATE` 指向该文件。以下命令在 `research-ppt-skill/` 内执行，生成 PPTX 和逐页讲稿。
 
-- **单篇深读优先，也支持多篇独立**：8–16 页默认围绕一篇论文从背景、机制、实验因果到评述完整讲透；提供多篇论文时自动按「分隔页 → 文献速览 → 精读页」独立成章，互不混杂。
-- **内置 12 套默认学术版式，相邻页面不重样**：除封面、目录、速览、英中对照精读外，内置**背景对比、步骤拆解、双图对照、因果闭环、全链路模型、批判评述** 6 套内容版式，按论证逻辑自动轮换。
-- **原文图表精准裁入 + 读图提示**：先核查 CC BY 等开放获取许可再裁原图，每张数据图 / 机理图统一配一句「读图提示」，帮听众 3 秒抓住坐标轴与核心对比。
-- **学术排版细节到位**：分点统一 `➢` 箭头，支持红字关键词、深蓝术语与局部斜体（基因名、英文术语、统计量）；配套配图任务清单与无损回填脚本。
+```bash
+python scripts/blueprint.py build assets/shading-defense.json -o out/defense.pptx --report out/density.json
+python scripts/notes_docx.py --input out/defense.pptx --output out/讲稿.docx
+```
 
----
+安装 LibreOffice 或在 Windows 配置 PowerPoint 与 `pywin32` 后，可以导出 PDF 和逐页预览图。检查脚本核对文字样式、形状位置、图片、图表数据、表格和备注。最后在演示设备检查换行与图注。
 
-### 2. 综合学术汇报：`research-ppt-skill`
+```bash
+python scripts/render.py --input out/defense.pptx --directory out/view
+python scripts/blueprint_check.py assets/shading-defense.json out/defense.pptx --pdf out/view/defense.pdf
+```
 
-适用于**开题、中期、毕业答辩、组会进展汇报与学术报告**。
+<details>
+<summary><strong>换成自己的课题，如何选页和填图？</strong></summary>
 
-![research-ppt-skill 生成效果](docs/images/research-scenes-overview.jpg)
+运行 `list` 即可查看 73 页文字索引。准备好原件后，用 `inspect` 查看图位宽高比、原文长度和字号，用 `plan` 创建待填写清单。
 
-- **一页只讲一件事**：页顶一句判断，中间是图、表和分点，页底一句结论，评委扫一眼就知道这页想说什么。
-- **页型丰富不重样**：进展总表、问题拆解、论文框架、结果大图解读、对比表、时间轴计划等 17 种推荐页型、22 种版式，按内容自动搭配。
-- **图文比例拿捏好**：论文原图尽量完整放大，结果图配「怎么读 / 看到什么 / 说明什么」三段解读。
-- **学术语体**：标题和结论用名词化表述，拒绝口号、排比和“AI 味”套话，同步生成逐页讲稿。
+```bash
+python scripts/blueprint.py list
+python scripts/blueprint.py inspect 3,5,31,15,48,69,70,72 -o out/slots.json
+python scripts/blueprint.py plan 3,5,31,15,48,69,70,72 --scene defense -o out/content.json
+```
 
----
+按 [字段说明](research-ppt-skill/references/blueprint-input.md) 填写 `out/content.json`，再将上面 `build` 和 `blueprint_check.py` 的输入换成这份文件，输出另取新名。涉及论文图时保留坐标、图例、来源和必要的证据限定。默认移除原母版校徽，可通过 `logo` 指定本单位标识。
 
-### 3. 比赛与项目答辩：`dachuang-ppt`
+喜欢看图选页时，可将原件导出为完整的 73 页 PDF，按照 [离线选择器说明](research-ppt-skill/README.md#挑选版式) 生成本地页面。选中的版式可以换序和重复使用。
 
-适用于**大创、挑战杯、互联网+、学科竞赛、校级 / 省级项目申报与结题答辩**。
+</details>
 
-![dachuang-ppt 生成效果](docs/images/dachuang-overview.jpg)
+## 工作汇报
 
-- **直接套你的模板**：在你给的学校或赛事模板上增量修改，封面、目录、结束页原样保留风格；没有模板就用自带的蓝白模板。
-- **短时评审友好**：通常 20 页以内、10 分钟左右，页数按答辩时长定，申报书是唯一事实来源，不编数据。
-- **版面规整**：蓝色判断句开头、深蓝结论条收尾，分点带 `➢` 箭头和悬挂缩进，表格、卡片、指标一目了然。
+[`blue-report-ppt`](blue-report-ppt/README.md) 保留原版 36 页蓝色看板。你可以直接抽取整页，也可以把不同页面的指标、图表和计划区块拼到一页。已有的文字、图表和备注配置继续可用。
 
----
+<p align="center">
+  <a href="docs/images/blue-report/04.jpg"><img src="docs/images/blue-report/04.jpg" width="49%" alt="交付范围与数据看板"></a>
+  <a href="docs/images/blue-report/11.jpg"><img src="docs/images/blue-report/11.jpg" width="49%" alt="模板验收要点"></a>
+</p>
 
-### 科研汇报的默认规范
+[浏览 36 页目录](blue-report-ppt/references/catalog.md) · [查看模板库](blue-report-ppt/assets/library.pptx) · [文字配置](blue-report-ppt/examples/fill.json) · [图表配置](blue-report-ppt/examples/chart.json)
 
-- **每一页都是 PowerPoint 原生元素**（文本框、表格、形状、原生图表/原图），不是整页截图，打开就能直接改。
-- **投影友好字号**：正文保持 18 pt 左右，后排也看得清；内容过密时精简条目或拆页，不靠缩小字号硬塞。
-- **克制的蓝白红配色**：红字只点核心关键词，不用廉价红框色块，也不用“左侧竖条 + 大号数字”的 AI 味卡片。
-- **示意图不乱画**：流程图、机理图缺少合适素材时留出按比例定好的空图位，并输出生图提示词清单，生图后一键回填。
-- **自检后再交付**：每份稿件都会导出 PDF 并逐页渲染检查断行、重叠与裁图边界，交齐 PPTX、PDF（及配套讲稿 / 配图清单）。
-
----
-
-## 工作汇报（1 套）
-
-### 1. 蓝色数据看板工作汇报：`blue-report-ppt`
-
-适用于**述职、试用期总结、年中和年终总结、季度复盘、晋升汇报与年度规划**。可以从汇报素材起稿，也可以把已有 PPT 调整为蓝色数据看板风格。
-
-#### 15 页工作汇报样稿
-
-点击缩略图可查看大图。
+<details>
+<summary><strong>展开全部 15 页工作汇报样稿</strong></summary>
 
 <table>
   <tr>
@@ -144,15 +146,22 @@
   </tr>
 </table>
 
-- **36 页模板库**覆盖封面、目录、章节页、指标看板、成果展示、问题复盘和工作计划。
-- **支持整页复用和跨页拼接**，保留模板中的形状、图标和原生图表。可以替换文字、图表数据与演讲备注。
-- **图表可以继续编辑**。安装 `openpyxl` 后，图表数据和内嵌工作簿一起更新。包内附页库索引、带网格的预览图和 JSON 示例。
+</details>
 
-[工作汇报 Skill 使用说明](blue-report-ppt/README.md) · [36 页版式目录](blue-report-ppt/references/catalog.md)
+## 常见问题
+
+**为什么文件名相同，仍提示原件指纹不匹配？**
+
+原稿的对象编号决定每段文字和每张图写到哪里。另存或修改可能改变文件内容。请核对 [原件指纹与加载顺序](research-ppt-skill/INSTALL.md)，保留最初的文件，用内容清单替换校徽和署名。
+
+**有旧版工程，如何继续修改？**
+
+旧文件仍可使用 [科研信息图脚本](research-ppt-skill/references/legacy-info.md)、[文献 JS 工程](bluewhite-paper-review-deck/references/legacy-js.md) 或 [大创工程](dachuang-ppt/references/legacy-project.md)。新增的学术蓝清单按原页对象编号填写，两种清单格式分开使用。
+
+**如何反馈排版问题？**
+
+请在 [Issues](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/issues) 说明操作系统、Python 版本、渲染工具、原页号和复现命令，附上脱敏后的最小示例或局部截图。请勿公开未发表的论文、原模板或个人信息。
 
 ---
-skill更新时间：每个月1号
-<div align="center">
-<sub>示例页面均为技能包实际生成，内容与数据为演示用；示例中的校徽请换成你自己单位的。安装细节见各技能目录内文档，更新记录见 <a href="CHANGELOG.md">CHANGELOG.md</a>。MIT 许可。</sub>
-</div>
 
+项目代码采用 [MIT 许可](LICENSE)。机构标识、第三方模板和论文配图按各自的授权条件使用。计划每月 1 日更新，具体变更见 [更新日志](CHANGELOG.md) 和 [发布记录](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases)。

@@ -27,5 +27,6 @@ def walk(node):
             walk(v)
 
 walk(d)
+os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
 json.dump(d, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('图位：已就绪 %d 个，缺图降级为占位框 %d 个' % (have, miss))
