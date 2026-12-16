@@ -1,0 +1,113 @@
+"""Build an academic deck, check the saved objects, render it and review both sets of pages."""
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+from html import escape
+from pathlib import Path
+from zipfile import BadZipFile
+
+from blueprint import build, template_path
+from blueprint_check import check
+from render import render
+from review_deck import review, show
+from template_slots import ASSETS
+
+
+def compare(folder, report):
+    """Keep the review separate from audience files. Reuse reference previews embedded offline."""
+    gallery = (ASSETS.parent / "73页版式选择器.html").read_text(encoding="utf-8")
+    cards = json.JSONDecoder().raw_decode(gallery.split("const data=", 1)[1])[0]["cards"]
+    out = folder / "compare.html"
+    with out.open("x", encoding="utf-8") as f:
+        f.write("""<!doctype html><html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>原页与成稿</title>
+<style>body{margin:3%;font:16px/1.55 -apple-system,"Microsoft YaHei",sans-serif;background:#eef3f9;color:#153764}
+h1{font-size:24px}h2{font-size:17px;margin:2rem 0 .5rem}figure{display:grid;grid-template-columns:1fr 1fr;margin:0;gap:12px}
+img{width:100%;background:white;display:block}p{margin:.3em 0}li{color:#7d4016}
+@media(max-width:800px){figure{grid-template-columns:1fr}}</style>
+<h1>左侧为原页，右侧为成稿</h1><p>窄屏依次上下排列。点击成稿放大检查图例、坐标轴、换行和剪裁。</p>""")
+        for row in report["pages"]:
+            i, n = row["slide"], row["page"]
+            card = cards[n - 1]
+            f.write(f"<h2>原页 {n}　{escape(card['name'])}　／　成稿 {i}</h2>")
+            f.write(f"""<figure><img loading="lazy" alt="原页 {n}" src="data:image/jpeg;base64,{card["image"]}">
+<a href="slide-{i:02d}.png"><img loading="lazy" src="slide-{i:02d}.png" alt="成稿 {i}"></a></figure>""")
+            f.write(f"<p>正文折算字宽　原文 {row['original']}　成稿 {row['actual']}</p>")
+            warnings = row["messages"] + [a["message"] for a in report["findings"] if i in a["pages"]]
+            if warnings:
+                f.write("<ul>" + "".join("<li>" + escape(m) + "</li>" for m in warnings) + "</ul>")
+        f.write("</html>")
+
+
+def finish(source, path, template, engine="auto", notes=False, no_render=False):
+    job = json.loads(source.read_text(encoding="utf-8-sig"))
+    if path.suffix.lower() != ".pptx":
+        raise ValueError("请指定 .pptx 输出文件名")
+    folder = path.parent / (path.stem + "-review")
+    pdf = path.with_suffix(".pdf")
+    doc = path.with_suffix(".docx")
+    if any(p.exists() for p in [folder, path, pdf, doc]):
+        raise ValueError("同名输出或检查目录已存在，请另取新名字")
+    rows = build(template, job, source.resolve().parent, path)
+    folder.mkdir(parents=True, exist_ok=False)
+    check(source, path, template)
+    if notes:
+        subprocess.run(
+            [
+                sys.executable,
+                str(Path(__file__).with_name("notes_docx.py")),
+                "--input",
+                str(path),
+                "--output",
+                str(doc),
+            ],
+            check=True,
+        )
+    preview = None
+    renderer = None
+    if not no_render:
+        renderer = render(path, folder, engine=engine)
+        preview = folder / pdf.name
+        if not preview.is_file():
+            raise ValueError("未导出预览 PDF，请用本地办公软件另存并检查")
+    report = review(path, template, preview)
+    report["renderer"] = renderer
+    for row, actual in zip(rows, report["pages"]):
+        if row["page"] != actual["template_page"]:
+            raise ValueError(f"第 {row['slide']} 页无法与指定原页匹配")
+        actual.update(row)
+    (folder / "report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    if preview:
+        compare(folder, report)
+    show(report)
+    if any(f["level"] == "error" for f in report["findings"]):
+        raise ValueError(f"预览存在错误，请查看 {folder}，保留 PPTX 供修订")
+    if preview:
+        shutil.move(str(preview), str(pdf))
+        print(f"已输出 {path} 和 {pdf}。请逐页查看 {folder / 'compare.html'}。")
+    else:
+        print(f"已输出 {path}，尚未渲染，需要检查换行和图表。")
+    return report
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("content", type=Path)
+    cli.add_argument("-o", "--out", type=Path, required=True)
+    cli.add_argument("--notes", action="store_true", help="另附 Word 讲稿")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--no-render", action="store_true", help="只作结构与数据检查，保留未渲染状态")
+    mode.add_argument("--engine", choices=["auto", "libreoffice", "powerpoint"], default="auto")
+    cli.add_argument("--template", type=Path)
+    args = cli.parse_args()
+    try:
+        finish(
+            args.content, args.out, template_path(args.template), args.engine, args.notes, args.no_render
+        )
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError, BadZipFile) as exc:
+        sys.exit(f"未完成交付检查：{exc}")

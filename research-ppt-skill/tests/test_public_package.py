@@ -45,6 +45,12 @@ class PublicPackageTests(unittest.TestCase):
                 self.assertEqual(list(library), ['cards'])
                 self.assertEqual([row['page'] for row in library['cards']], list(range(1, 74)))
                 self.assertTrue(all(row['plan']['page']==row['page'] for row in library['cards']))
+                from native_plots import SLOTS
+                from blueprint import INDEX
+                self.assertEqual(sum(len(r['plotSlots']) for r in library['cards']),11)
+                for row in library['cards']:
+                    self.assertEqual(row['plotSlots'],list(SLOTS.get(row['page'],())))
+                    self.assertEqual(row['keywords'],INDEX[row['page']]['keywords'])
                 z.extractall(tmp)
             root = Path(tmp) / 'research-ppt-skill'
 
@@ -55,6 +61,11 @@ class PublicPackageTests(unittest.TestCase):
                                            'PPT_BLUE_TEMPLATE': '', 'BLUEWHITE_TEMPLATE': ''})
 
             self.assertEqual(len(run('scripts/blueprint.py', 'list').splitlines()), 73)
+            run('scripts/finish.py','assets/room-curve.json','-o','out/curves.pptx','--no-render')
+            result=json.loads((root/'out/curves-review/report.json').read_text(encoding='utf-8'))
+            self.assertEqual([s['template_page'] for s in result['pages']],[21,41])
+            self.assertEqual([s['points'] for s in result['pages'][0]['charts']],[865,73])
+            self.assertFalse(result['pdf_checked'])
             self.assertNotIn('--scene', run('scripts/blueprint.py','plan','--help'))
             planned = json.loads(run('scripts/blueprint.py', 'plan', '长题封面,单图精读,三图对照,表格,致谢'))
             self.assertEqual([s['page'] for s in planned['slides']], [3,28,31,69,72])

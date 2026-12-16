@@ -82,7 +82,12 @@ class _Slide:
         self.root = _xml(package._parts[source])
         self._rels = _rels(package._parts, source)
         self._charts = {}
+        self.plot_parts = {}
         self._notes = ''
+
+    def reserve_plot(self):
+        # The writer assigns an unused part name after resolving the original masters.
+        return _link(self._rels, 'chart', '../charts/pending.xml')
 
     def replace_image(self, rid, image_bytes, extension):
         """Return a private rId. The caller assigns it to the intended a:blip.
@@ -241,6 +246,18 @@ class _Writer:
         self._store_rels(name, rels)
         return name
 
+    def _new_plot(self, parts):
+        self.chart_index += 1
+        chart = f'ppt/charts/chart{self.chart_index}.xml'
+        book = f'ppt/embeddings/plot{self.chart_index}.xlsx'
+        self.output[chart], self.output[book] = parts
+        self.overrides[chart] = 'application/vnd.openxmlformats-officedocument.drawingml.chart+xml'
+        self.overrides[book] = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        rels = _rels({}, chart)
+        _link(rels, 'package', posix.relpath(book, posix.dirname(chart)))
+        self._store_rels(chart, rels)
+        return chart
+
     def _slide(self, page, number):
         name = f'ppt/slides/slide{number}.xml'
         root = deepcopy(page.root)
@@ -268,7 +285,10 @@ class _Writer:
                 continue
             target = _target(page._source, rel)
             if kind == 'chart':
-                target = self._chart(target, page._charts.get(rid))
+                if rid in page.plot_parts:
+                    target = self._new_plot(page.plot_parts[rid])
+                else:
+                    target = self._chart(target, page._charts.get(rid))
                 rel.set('Target', posix.relpath(target, posix.dirname(name)))
             else:
                 self._common(target)

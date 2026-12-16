@@ -5,6 +5,7 @@
 import argparse
 from io import BytesIO
 import json
+import math
 import posixpath
 from pathlib import Path
 import sys
@@ -12,6 +13,9 @@ from zipfile import ZipFile
 
 from lxml import etree as ET
 from blueprint import INDEX, template_path, density
+from native_plots import replace_frame, chart_xml
+from plot_data import resolve_plots
+from template_slots import frame
 from template_package import NS, R, TemplatePackage
 from template_slots import activate, file_bytes, objects, picture_fill, paragraph_text, paragraphs, EMBED
 
@@ -76,6 +80,41 @@ def _check_chart(package, chart_path, data):
     return True
 
 
+def _verify_plot(package, name, plot, box, seen):
+    """Check the expected XML, references, editable data and per-chart workbook ownership."""
+    import openpyxl
+    if name in seen or package.read(name) != chart_xml(plot, *box[2:]):
+        return False
+    target = links(package, name).get('rId1')
+    if not target or target in seen or not target.endswith('.xlsx'):
+        return False
+    seen.update((name, target))
+    wb = openpyxl.load_workbook(BytesIO(package.read(target)), read_only=True, data_only=False)
+    try:
+        if wb.sheetnames != ['Data', 'Source']:
+            return False
+        sheet = wb['Data']
+        if sheet.max_column != len(plot.names) or sheet.max_row != len(plot.x)+1:
+            return False
+        rows = iter(sheet.rows)
+        if [c.value for c in next(rows)] != plot.names:
+            return False
+        if [r[0] for r in wb['Source'].values] != [plot.source, plot.x_title, plot.y_title]:
+            return False
+        for cells, expected in zip(rows, zip(*plot.columns)):
+            for cell, value in zip(cells,expected):
+                if cell.data_type=='f':
+                    return False
+                if type(value) in (int, float):
+                    if type(cell.value) not in (int,float) or not math.isclose(cell.value,value,rel_tol=1e-13):
+                        return False
+                elif cell.value != value:
+                    return False
+        return True
+    finally:
+        wb.close()
+
+
 def check(spec_path, out, template, pdf=None):
     spec = json.loads(spec_path.read_text(encoding='utf-8-sig'))
     original = TemplatePackage(template)
@@ -89,6 +128,7 @@ def check(spec_path, out, template, pdf=None):
             if len(doc) != count:
                 raise ValueError('PDF 页数与成稿不一致')
     problems, total = [], dict(text=0, images=0, tables=0, charts=0)
+    seen_parts = set()
     with ZipFile(out) as package, ZipFile(template) as source:
         if source.read('ppt/theme/theme1.xml') != package.read('ppt/theme/theme1.xml'):
             problems.append('主题字体或颜色被改写')
@@ -106,6 +146,19 @@ def check(spec_path, out, template, pdf=None):
             if expected not in rels.values() or ET.tostring(ET.fromstring(package.read(expected)), method='c14n') != ET.tostring(ET.fromstring(source.read(expected)), method='c14n'):
                 problems.append(label+' 版式变化')
             slots = objects(after)
+            source_slots = objects(before)
+            for sid, plot in resolve_plots(job.get('plots', {}),spec_path.parent).items():
+                key = int(sid)
+                figure = slots['charts'].get(key)
+                if figure is None:
+                    raise ValueError(f'{label} 缺少可编辑科研图 #{sid}')
+                rid = figure.find('.//c:chart', NS).get(f'{{{R}}}id')
+                sh = source_slots['images'].get(key)
+                if sh is None:
+                    sh = source_slots['charts'][key]
+                expected = replace_frame(sh,n,key,rid)
+                if not _verify_plot(package,rels[rid],plot,frame(expected),seen_parts):
+                    problems.append(f'{label} 科研图 #{sid} 的坐标轴、显示数据或独立工作簿与来源不符')
             for key in slots:
                 total[key] += len(slots[key])
             for sid, data in job.get('text', {}).items():
@@ -140,6 +193,12 @@ def check(spec_path, out, template, pdf=None):
                 problems.append(label+' 形状、位置、分组或文字样式与原稿不一致')
     if problems:
         raise ValueError('\n'.join(problems))
+    if pdf is not None:
+        from review_deck import review, show
+        report = review(out,template,pdf)
+        show(report)
+        if any(item['level']=='error' for item in report['findings']):
+            raise ValueError('该 PDF 存在文字、坐标或内容问题，请对照渲染图检查。')
     print(f"通过 {count} 页，{total['text']} 个文字框，{total['images']} 个图片位，"
           f"{total['charts']} 个图表，{total['tables']} 个表格。请再检查实际渲染与换行。")
 

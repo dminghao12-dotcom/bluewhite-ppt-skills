@@ -1,5 +1,12 @@
 # 更新记录
 
+## [3.2.0](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.2.0)（2026-12-16）
+
+- 在 7 种原版式的 11 个图位支持可编辑数值曲线、散点和分类柱图。读取 CSV、XLSX、已有 PPTX 中的图表缓存或内联数据。局部图直接引用同页主图，保留采样点和缺测。
+- 增加 [室温教学示例](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-charts.pptx) 和 [科研数据图表说明](research-ppt-skill/references/research-plots.md)。离线选择器支持按可用数据图位筛选。
+- `finish.py` 统一生成、渲染和原页对照。可用 `review_deck.py` 检查没有生成清单的旧稿，提示重复底栏、图位偏移、工作簿缺失及当前 PDF 中的刻度和文字遮挡。
+- 工作汇报、原模板及既有学术蓝清单格式保持兼容。
+
 ## [3.1.0](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.1.0)（2026-12-13）
 
 - 科研类合并为一个 `research-ppt-skill`。无须选择汇报类型或固定页序，按每页实际内容、图位和文字量选版。工作汇报保持原样。

@@ -1,6 +1,6 @@
 # 安装学术蓝科研技能
 
-[下载完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/research-ppt-skill-v3.1.0.zip) · [单独下载 73 页原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/academic-blue-73.pptx)
+[下载完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-ppt-skill-v3.2.0.zip) · [单独下载 73 页原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/academic-blue-73.pptx)
 
 **源码和完整科研包都已包含 `assets/学术风ppt模板-蓝色.pptx`。** 直接解压即可，保留文件夹结构。只想手工编辑时，单独下载 PPTX，用 PowerPoint 打开后另存一份。
 
@@ -19,11 +19,10 @@
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/blueprint.py build assets/shading-defense.json -o out/defense.pptx
-python scripts/blueprint_check.py assets/shading-defense.json out/defense.pptx
+python scripts/finish.py assets/room-curve.json -o out/curves.pptx --notes
 ```
 
-完成后打开 `out/defense.pptx`。这份 8 页教学样稿使用内置模板中的三图对照、技术路线、原生图表和表格。再次生成时，给输出文件换一个名字。
+完成后打开 `out/curves.pptx` 和 `out/curves.pdf`。用 `out/curves-review/compare.html` 逐页对照原稿。缺少渲染器时增加 `--no-render` 仅检查结构，后续仍要用演示软件核对页面。再次生成时，请给输出文件换一个名字。
 
 </details>
 
@@ -31,7 +30,7 @@ python scripts/blueprint_check.py assets/shading-defense.json out/defense.pptx
 
 已有学术蓝内容清单可以直接继续使用。原先的两套独立入口已并入本技能。若先前手动安装过旧入口，新稿直接使用 `research-ppt-skill`。
 
-从 v3.0.0 更新时，可以直接安装 [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/research-ppt-skill-v3.1.0.zip)。如只补原件，将 [单独下载的 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/academic-blue-73.pptx) 改名为 `学术风ppt模板-蓝色.pptx`，保存到 `research-ppt-skill/assets/`。请保留自己修改过的副本。
+从 v3.0.0 更新时，可以直接安装 [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-ppt-skill-v3.2.0.zip)。如只补原件，将 [单独下载的 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/academic-blue-73.pptx) 改名为 `学术风ppt模板-蓝色.pptx`，保存到 `research-ppt-skill/assets/`。请保留自己修改过的副本。
 
 默认读取内置文件。排查路径问题时，脚本按以下顺序选择原件。
 
@@ -49,7 +48,7 @@ python scripts/blueprint.py inspect 3,5,15 --template "assets/学术风ppt模板
 
 ## 字体与预览
 
-- 生成学术蓝 PPTX 只需 lxml 和 Pillow。完整依赖还支持检查工作簿、读取 PDF、生成经典样稿与 Word 讲稿。
+- 请安装 `requirements.txt` 中的依赖。数据图表使用 openpyxl 写入独立工作簿，PDF 检查需要 PyMuPDF。
 - 导出预览需安装 LibreOffice，确保 `soffice` 可用。Windows 也可使用已安装的 PowerPoint，另运行 `python -m pip install pywin32`。
 - 模板引用的微软雅黑、思源宋体等字体未内嵌。字体替换可能改变换行，演示前请在目标设备逐页确认标题、图注和表格。
 

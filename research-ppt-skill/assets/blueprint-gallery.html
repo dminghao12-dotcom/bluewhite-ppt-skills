@@ -47,10 +47,11 @@ dialog .line button+button{margin-left:2px}
 @media(max-width:720px){header{flex-wrap:wrap}header input{width:100%}footer{flex-wrap:wrap;gap:7px}#queue{min-width:65%}.toolbar{gap:7px}button,select{font-size:14px;padding:6px 9px}}
 </style>
 <header><div><h1>科研 PPT · 学术蓝原版</h1><small>原稿 73 页　点击页面放大，按汇报顺序加入，可重复选页。</small></div>
-<input type="search" id="q" placeholder="搜页码、三图对照、技术路线、表格…" aria-label="搜索版式"></header>
+<input type="search" id="q" placeholder="搜页码、全程与局部、技术路线…" aria-label="搜索版式"></header>
 <main>
 <div class="toolbar"><label for="images"><strong>每页配图</strong></label>
 <select id="images"><option value="">不限数量</option></select>
+<select id="plots" aria-label="科研数据图位数"><option value="0">全部版式</option><option value="1">可绘制数据图</option><option value="2">至少 2 张数据图</option><option value="3">至少 3 张数据图</option></select>
 <button id="reset">显示全部</button><span id="count" aria-live="polite"></span></div>
 <section id="tiles"></section><p id="blank" hidden>没有找到匹配的页面，请更换关键词或显示全部。</p>
 </main>
@@ -66,7 +67,7 @@ if(!data){
 const $=s=>document.getElementById(s), byId=n=>data.cards[n-1], page=n=>'P'+String(n).padStart(2,'0');
 const btn=(label,action)=>{const b=document.createElement('button');b.textContent=label;b.onclick=action;return b};
 let selection=[], zoomed=1;
-const stats=c=>[c.pictures.length+' 个内容图位','约 '+c.count+' 字宽',c.native].filter(Boolean).join('　');
+const stats=c=>[c.pictures.length+' 个内容图位','约 '+c.count+' 字宽',c.plotSlots.length?'可绘制 '+c.plotSlots.length+' 张数据图':c.native].filter(Boolean).join('　');
 function change(n){selection.push(n);refresh()}
 function preview(n){
  const c=byId(n);zoomed=n;
@@ -100,17 +101,18 @@ function refresh(){
    const el=$('tiles').children[c.page-1];
    const text=[c.name,c.use,...c.keywords,stats(c)].join(' ').toLowerCase();
    const match=/^p?\d+$/.test(query)?c.page===Number(query.replace('p','')):query.split(/\s+/).every(t=>text.includes(t));
-   el.hidden=!(match&&(number===''||c.pictures.length===Number(number)));if(!el.hidden)shown++;
+   el.hidden=!(match&&(number===''||c.pictures.length===Number(number))&&c.plotSlots.length>=Number($('plots').value));if(!el.hidden)shown++;
    el.classList.toggle('chosen',selection.includes(c.page))
  }
  $('count').textContent=shown+' / 73 页';$('blank').hidden=shown>0;
  $('queue').replaceChildren();
- if(!selection.length){const hint=document.createElement('span');hint.textContent='选择页面，导出供科研技能填写的 JSON。';$('queue').append(hint)}
+ if(!selection.length){const hint=document.createElement('span');hint.textContent='按顺序选页，把清单和材料交给助手即可。';$('queue').append(hint)}
  selection.forEach((n,i)=>{const b=btn(page(n)+' ×',()=>{selection.splice(i,1);refresh()});b.title='移除第 '+(i+1)+' 项';$('queue').append(b)});
  $('total').textContent='已选 '+selection.length+' 页';$('save').disabled=$('clear').disabled=!selection.length;
 }
 $('images').onchange=refresh;
-$('reset').onclick=()=>{$('q').value='';$('images').value='';refresh()};
+$('plots').onchange=refresh;
+$('reset').onclick=()=>{$('q').value='';$('images').value='';$('plots').value='0';refresh()};
 $('q').oninput=refresh;
 $('clear').onclick=()=>{selection=[];refresh()};
 $('save').onclick=()=>{

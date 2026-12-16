@@ -22,6 +22,8 @@ def powerpoint(source, destination, indices, width):
     import sys
     import win32com.client
     app = win32com.client.DispatchEx('PowerPoint.Application')
+    # PowerPoint can reuse a visible session even with DispatchEx.
+    own_session = not app.Visible and app.Presentations.Count == 0
     deck = None
     try:
         deck = app.Presentations.Open(str(source), ReadOnly=True, Untitled=False, WithWindow=False)
@@ -41,10 +43,12 @@ def powerpoint(source, destination, indices, width):
                 deck.Close()
             except Exception:
                 pass
-        try:
-            app.Quit()
-        except Exception:
-            pass
+        if own_session:
+            try:
+                if app.Presentations.Count == 0 and not app.Visible:
+                    app.Quit()
+            except Exception:
+                pass
     return indices
 
 
@@ -62,7 +66,7 @@ def libreoffice(source, destination, indices, width):
         env['FONTCONFIG_FILE'] = str(ROOT / 'assets' / 'fonts' / 'fonts.conf')
     with tempfile.TemporaryDirectory() as work:
         work = Path(work)
-        subprocess.run([office, '--headless', f'-env:UserInstallation=file://{work / "profile"}',
+        subprocess.run([office, '--headless', f'-env:UserInstallation={(work / "profile").resolve().as_uri()}',
                         '--convert-to', 'pdf', '--outdir', str(work), str(source)],
                        check=True, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
         pdf = work / (source.stem + '.pdf')
@@ -72,12 +76,12 @@ def libreoffice(source, destination, indices, width):
             pages = sorted(work.glob('p-*.png'), key=lambda p: int(p.stem.split('-')[-1]))
         else:
             import fitz  # PyMuPDF fallback
-            doc = fitz.open(pdf)
             pages = []
-            for n, page in enumerate(doc, 1):
-                out = work / f'p-{n}.png'
-                page.get_pixmap(dpi=dpi).save(out)
-                pages.append(out)
+            with fitz.open(pdf) as doc:
+                for n, page in enumerate(doc, 1):
+                    out = work / f'p-{n}.png'
+                    page.get_pixmap(dpi=dpi).save(out)
+                    pages.append(out)
         indices = indices or list(range(1, len(pages) + 1))
         for i in indices:
             shutil.copy(pages[i - 1], destination / f'slide-{i:02d}.png')
@@ -103,7 +107,8 @@ def contact_sheet(destination, indices):
 def render(source, destination, indices=None, engine='auto', width=1600):
     source, destination = Path(source).resolve(), Path(destination).resolve()
     destination.mkdir(parents=True, exist_ok=True)
-    if engine == 'auto':
+    auto = engine == 'auto'
+    if auto:
         engine = 'libreoffice'
         if platform.system() == 'Windows':
             try:
@@ -111,7 +116,18 @@ def render(source, destination, indices=None, engine='auto', width=1600):
                 engine = 'powerpoint'
             except ImportError:
                 pass
-    indices = (powerpoint if engine == 'powerpoint' else libreoffice)(source, destination, indices, width)
+    if engine == 'powerpoint':
+        try:
+            indices = powerpoint(source, destination, indices, width)
+            if auto and not (destination / (source.stem + '.pdf')).is_file():
+                raise RuntimeError("未导出 PDF")
+        except Exception as exc:
+            if not auto:
+                raise
+            print(f'PowerPoint 无法完成预览，尝试使用 LibreOffice ({type(exc).__name__})')
+            engine = 'libreoffice'
+    if engine == 'libreoffice':
+        indices = libreoffice(source, destination, indices, width)
     contact_sheet(destination, indices)
     print(f'Rendered {len(indices)} slides with {engine} -> {destination}')
     if engine == 'libreoffice':

@@ -8,6 +8,7 @@ import fitz
 
 from blueprint import INDEX, scaffold, template_path, density
 from template_package import TemplatePackage
+from native_plots import SLOTS
 from template_slots import ASSETS
 
 
@@ -23,8 +24,12 @@ def generate(template, pdf, outfile):
             p = doc[n-1]
             m = fitz.Matrix(960 / p.rect.width, 960 / p.rect.width)
             jpg = p.get_pixmap(matrix=m).tobytes('jpeg', jpg_quality=86)
-            cards.append(dict(**row, plan=plan, count=density(slide.root,row['ignore']),
+            cards.append(dict(**row, plan=plan, plotSlots=SLOTS.get(n,()), count=density(slide.root,row['ignore']),
                               image=base64.b64encode(jpg).decode('ascii')))
+    write_gallery(cards, outfile)
+
+
+def write_gallery(cards, outfile):
     data = json.dumps(dict(cards=cards), ensure_ascii=False, separators=(',',':'))
     html = (ASSETS/'blueprint-gallery.html').read_text(encoding='utf-8')
     outfile.parent.mkdir(exist_ok=True, parents=True)

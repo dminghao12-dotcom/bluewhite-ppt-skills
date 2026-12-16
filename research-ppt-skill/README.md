@@ -2,7 +2,7 @@
 
 **给材料就能开始。** 一份技能共用 73 页学术蓝原模板。助手逐页判断要讲什么、有哪些图和数据，再选合适的原页。无需选择类型或页序。
 
-[下载完整技能](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/research-ppt-skill-v3.1.0.zip) · [打开 8 页可编辑样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/bluewhite-example.pptx) · [下载原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/academic-blue-73.pptx)
+[下载完整技能](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-ppt-skill-v3.2.0.zip) · [打开 8 页可编辑样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-example.pptx) · [下载原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/academic-blue-73.pptx)
 
 ## 直接使用
 
@@ -13,6 +13,12 @@
 ```
 
 助手按 [技能说明](SKILL.md) 操作。文字、表格、图表和备注在 PowerPoint 里都可以继续编辑。图表数据与内嵌 Excel 工作簿同步更新。新稿默认移除原母版校徽。
+
+## 看清实验曲线中的局部变化
+
+把 CSV、Excel 或带有原生图表的 PPTX 交给助手。告诉它要核对的时段或异常。7 种原版式中的 11 个位置支持可编辑折线图、散点图和柱图。全程图和放大图在生成时共用数据源，成稿中各有独立工作簿。后续改数据时应从源文件重新生成，确保两图同步。
+
+[下载两页可编辑示例](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-charts.pptx) · [查看填表示例](assets/room-curve.json) · [图表和原始数据](references/research-plots.md)
 
 ## 挑选版式
 
@@ -28,11 +34,11 @@
 在本目录安装依赖后即可运行。下面的示例先按素材筛选原页，再从已有内容生成成稿。输出文件请使用新名字。
 
 ```bash
-python scripts/blueprint.py list 对照 --images 3 --width 150
-python scripts/blueprint.py build assets/shading-defense.json -o out/defense.pptx --report out/density.json
-python scripts/blueprint_check.py assets/shading-defense.json out/defense.pptx
-python scripts/notes_docx.py --input out/defense.pptx --output out/讲稿.docx
+python scripts/blueprint.py list --plots 2
+python scripts/finish.py assets/room-curve.json -o out/curves.pptx --notes
 ```
+
+查看 `out/curves-review/compare.html`，逐页核对原模板、渲染结果和脚本提示。缺少渲染器时可追加 `--no-render` 只检查结构。检查其他已做好的稿件用 `python scripts/review_deck.py 旧稿.pptx --pdf 预览.pdf`。
 
 [森林水文示例](assets/forest-study.json) 展示如何说明假设、观测与限制。[读图练习](assets/reading-practice.json) 演示如何核对原始读数和图上的降幅。所有示例共用同一套规则。
 

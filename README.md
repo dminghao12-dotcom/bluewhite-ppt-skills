@@ -4,8 +4,8 @@
   <strong>用一份科研技能，把材料做成可编辑的蓝白 PPT</strong>
 </p>
 <p align="center">
-  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/research-ppt-skill-v3.1.0.zip"><strong>科研包下载</strong></a> ·
-  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/academic-blue-73.pptx">73 页模板</a> ·
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-ppt-skill-v3.2.0.zip"><strong>科研包下载</strong></a> ·
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/academic-blue-73.pptx">73 页模板</a> ·
   <a href="#快速开始">AI 制作</a> ·
   <a href="#工作汇报">工作汇报</a>
 </p>
@@ -13,7 +13,7 @@
 [![三种状态的图文对照、测量方法、照度降幅与逐点核算。](docs/images/blueprint-preview.jpg)](docs/images/blueprint-preview.jpg)
 
 <p align="center">
-  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/bluewhite-example.pptx"><strong>下载上图的 8 页可编辑样稿</strong></a><br>
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-example.pptx"><strong>下载上图的 8 页可编辑样稿</strong></a><br>
   <sub>西向教室的外遮阳设计 · AI 插图与教学假设数据</sub>
 </p>
 
@@ -28,13 +28,21 @@
 
 装好后，只需发材料。想控制时长或重点，可以补一句“讲 10 分钟，重点解释图 2 和图 3，最后说明结论的适用范围”。
 
-**自己改稿**　[下载原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/academic-blue-73.pptx) 或 [打开样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/bluewhite-example.pptx)，用 PowerPoint 另存后修改。无需安装技能。
+**自己改稿**　[下载原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/academic-blue-73.pptx) 或 [打开样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-example.pptx)，用 PowerPoint 另存后修改。无需安装技能。
+
+## 长曲线里的局部变化
+
+[![同一组室温数据的 72 小时全程与前 6 小时放大图](docs/images/room-curve.png)](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-charts.pptx)
+
+左图保留全部 865 个采样点，右图直接取自同一组数据。放大后可以看清，初始偏差为 2.40 ℃，到第 6 小时只剩 0.06 ℃。两张图都能在 PowerPoint 中编辑。
+
+[下载两页科研图表示例](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-charts.pptx) · [教学模拟数据](research-ppt-skill/assets/room-trace.csv) · [图表用法](research-ppt-skill/references/research-plots.md)
 
 ## 怎样选版式
 
 同一份汇报可以自由组合 73 个原页。先看这一页要表达什么，再对照图位、数据维度和原文字量。原来的字体、字号、字色、图框和分组关系都保留。
 
-首页的四张图用一组假设数据回答同一个问题。百叶展开后，哪个座位的照度降幅最大？
+以首页的教室外遮阳样稿为例，百叶展开后，哪个座位的照度降幅最大？
 
 | 这一页要讲什么 | 选用的原页 | 为什么适合 |
 | --- | --- | --- |
@@ -50,7 +58,7 @@
 <details>
 <summary>想自己指定版式或手动安装</summary>
 
-[下载完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.1.0/research-ppt-skill-v3.1.0.zip)，解压后双击 `73页版式选择器.html`。按图片数量或关键词筛选，点选页面后把清单交给助手。也可以直接告诉它“把方法页换成原模板第 15 页”。
+[下载完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-ppt-skill-v3.2.0.zip)，解压后双击 `73页版式选择器.html`。按图片数量、数据图位或关键词筛选，点选页面后把清单交给助手。也可以直接告诉它“把方法页换成原模板第 15 页”。
 
 手动安装时，将解压出的 `research-ppt-skill` 整个目录放进助手的技能目录即可。更多说明见 [安装与排错](research-ppt-skill/INSTALL.md)。
 
@@ -66,9 +74,10 @@
 ```bash
 cd research-ppt-skill
 python -m pip install -r requirements.txt
-python scripts/blueprint.py build assets/shading-defense.json -o out/defense.pptx --report out/density.json
-python scripts/blueprint_check.py assets/shading-defense.json out/defense.pptx
+python scripts/finish.py assets/shading-defense.json -o out/defense.pptx --notes
 ```
+
+输出包括可编辑 PPTX、预览 PDF 和逐页讲稿。检查目录内的 `compare.html` 可对照原页与成稿。导出预览需 LibreOffice 或 Windows PowerPoint。仅作结构检查时追加 `--no-render`。
 
 ### 换成自己的材料
 
@@ -79,7 +88,7 @@ python scripts/blueprint.py list 对照 --images 3 --width 150
 python scripts/blueprint.py plan 3,三图对照,技术路线,柱状图,表格,72 -o out/content.json
 ```
 
-按 [图文规则](research-ppt-skill/references/blueprint-input.md) 填写 `out/content.json`，将上方 `build` 和检查命令中的内容文件换为此清单，输出另取新名。原生图表和表格要核对维度。预览时再检查断行、图例和裁切。
+按 [图文规则](research-ppt-skill/references/blueprint-input.md) 填写 `out/content.json`，将上方 `finish.py` 命令中的内容文件换为此清单，输出另取新名。原生图表和表格要核对维度。预览时再检查断行、图例和裁切。
 
 </details>
 

@@ -8,6 +8,8 @@ from pathlib import Path
 import sys
 
 from template_package import TemplatePackage, NS
+from native_plots import SLOTS, attach
+from plot_data import resolve_plots
 from template_slots import (ASSETS, activate, file_bytes, frame, objects, paragraphs,
                             paragraph_text, run_details, set_image, set_table, set_text, weighted)
 
@@ -53,6 +55,8 @@ def read_slots(root, n):
         for sid, sh in shapes.items():
             box = frame(sh)
             record = {'box_in': [round(x, 3) for x in box]}
+            if sid in SLOTS.get(n, ()):
+                record['plot'] = True
             if key == 'text':
                 if sid in profile['ignore']:
                     continue
@@ -113,9 +117,13 @@ def _fill(page, spec, base, messages):
     n = spec['page']
     meta = INDEX[n]
     slots = objects(page.root)
-    unknown = set(spec) - {'page','notes','active',*KEEP,*KEEP.values()}
+    unknown = set(spec) - {'page','notes','active','plots',*KEEP,*KEEP.values()}
     if unknown:
         raise ValueError(f'未知字段 {sorted(unknown)}')
+    plots = spec.get('plots', {})
+    if not isinstance(plots, dict):
+        raise ValueError('plots 应按原图框 ID 填写')
+    plot_ids = _ids(plots, SLOTS.get(n, ()), 'plots')
     if 'active' in spec:
         if n != 5:
             raise ValueError('active 只用于原稿第 5 页')
@@ -132,7 +140,10 @@ def _fill(page, spec, base, messages):
         ids = _ids(items, lookup, kind)
         retain = _ids(kept, lookup, KEEP[kind])
         skip = set(meta['ignore'] if kind=='text' else meta['decor'] if kind=='images' else [])
-        missing = set(lookup) - ids - retain - skip
+        converted = plot_ids & set(lookup) if kind in ('images', 'charts') else set()
+        if converted & (ids | retain):
+            raise ValueError(f'图框 {sorted(converted & (ids | retain))} 已在 plots 使用，不能重复填入 {kind} 或保留')
+        missing = set(lookup) - ids - retain - skip - converted
         if ids & retain:
             raise ValueError(f'{kind} 同一对象不能既替换又保留：{sorted(ids & retain)}')
         if missing:
@@ -157,6 +168,12 @@ def _fill(page, spec, base, messages):
                         raise ValueError(f'饼图 #{sid} 与百分比文字 #{field} 不一致')
             else:
                 set_table(sh, value, label, messages)
+    for raw, data in resolve_plots(plots,base).items():
+        sid = int(raw)
+        sh = slots['images'].get(sid)
+        if sh is None:
+            sh = slots['charts'][sid]
+        attach(page, n, sid, sh, data)
     if spec.get('notes'):
         page.set_notes(spec['notes'])
 
@@ -257,6 +274,7 @@ def main():
     listing.add_argument('query', nargs='?', default='', help='例如 技术路线、柱状图、表格')
     listing.add_argument('--images', type=int, help='只显示内容图位数相符的版式，装饰不计')
     listing.add_argument('--width', type=int, help='按与预估文字宽度的接近程度排序')
+    listing.add_argument('--plots', type=int, help='指定要在原页容纳的可编辑科研图表数')
     for name in ('inspect','plan','build','sample'):
         p = commands.add_parser(name, help=dict(inspect='查看图位、文字与字号', plan='生成可填写 JSON',
                 build='按 JSON 生成新文件', sample='原样抽页比对，不用于正式汇报')[name])
@@ -273,11 +291,17 @@ def main():
     args = cli.parse_args()
     if args.command == 'list':
         matched = candidates(args.query, args.images, args.width)
+        if args.plots is not None:
+            if args.plots < 1:
+                raise ValueError('--plots 应为正整数')
+            matched = [n for n in matched if len(SLOTS.get(n,())) >= args.plots]
         if not matched:
             raise ValueError('没有符合条件的版式，请调整关键词或拆分页内材料。')
         for n in matched:
             row = INDEX[n]
-            print(f"{n:02d}  {row['name']}  {len(row['pictures'])} 图  约 {row['width']} 字宽  "
+            slots = ','.join(map(str,SLOTS.get(n,())))
+            extra = f'  可绘图 #{slots}' if slots else ''
+            print(f"{n:02d}  {row['name']}  {len(row['pictures'])} 图  约 {row['width']} 字宽{extra}  "
                   f"{row.get('native', '')}  {row['use']}")
         return
     template = template_path(args.template)
