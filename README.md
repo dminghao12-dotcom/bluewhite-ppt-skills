@@ -91,4 +91,6 @@ https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
 
 [安装帮助](research-ppt-skill/INSTALL.md)　·　[更多用法](research-ppt-skill/README.md)　·　[反馈问题](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/issues)　·　[更新记录](CHANGELOG.md)　·　[历史版本](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases)
 
+**共同作者**　[@YifanWang-AI](https://github.com/YifanWang-AI)
+
 代码采用 [MIT 许可](LICENSE)。模板、标识和图片按各自的授权条件使用。公开反馈问题时，请隐去个人信息和未发表的数据。
