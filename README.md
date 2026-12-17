@@ -1,61 +1,67 @@
-# ![BlueWhite PPT Skills · 蓝白 PPT 模板](docs/images/bluewhite.svg)
+![BlueWhite PPT Skills · 蓝白 PPT 模板](docs/images/bluewhite.svg)
 
 <p align="center">
-  <strong>把论文或工作总结做成可编辑的蓝白 PPT</strong>
-</p>
-
-<p align="center">
-  <strong>让 AI 做</strong>　<a href="#科研汇报">科研汇报</a> · <a href="#工作汇报">工作汇报</a> · <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-ppt-skill-v3.2.0.zip">科研包 ZIP</a><br>
-  <strong>自己改</strong>　<a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/academic-blue-73.pptx">73 页科研模板</a> · <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/raw/refs/heads/main/blue-report-ppt/assets/library.pptx">36 页工作模板</a>
+  把论文或工作记录做成可编辑的 PPT<br>
+  <a href="#科研汇报">科研汇报</a>　·　<a href="#工作汇报">工作汇报</a>　·　<a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-ppt-skill-v3.2.0.zip">科研包 ZIP</a>
 </p>
 
 <a name="先试跑一份样稿"></a>
-
-[![教室外遮阳设计的四页示例，展示现场示意、测点布置、照度对比和数据表](docs/images/blueprint-preview.jpg)](docs/images/blueprint-preview.jpg)
+<h3 align="center">《城市热浪下的住宅降温策略》</h3>
 
 <p align="center">
-  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-example.pptx"><strong>下载 8 页样稿</strong></a> · 西向教室的外遮阳设计<br>
-  <sub>点击图片放大。示例使用 AI 插图和模拟数据。</sub>
+  <a href="docs/images/bluewhite-heat-all.jpg"><strong>预览 15 页样稿</strong></a> &nbsp;·&nbsp; <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-heatwave.pptx"><strong>下载 PPTX</strong></a> &nbsp;·&nbsp; <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-heatwave.pdf">下载 PDF</a>
 </p>
 
-<a name="快速开始"></a>
+[![住宅降温教学算例的四页选览，展示昼夜蓄热、外遮阳对照、模型参数和三组降温幅度](docs/images/bluewhite-heat-preview.jpg)](docs/images/bluewhite-heat-all.jpg)
 
-## 科研汇报
+<p align="center">
+  <sub>15 种版式，7 张可编辑图表，附逐页讲稿。<br>16 幅插图由 AI 生成，数据来自教学模拟。</sub>
+</p>
 
-组会、开题、答辩和论文精读都用同一个技能。把材料发给能操作本地文件、运行命令的 AI 助手（如 Codex），再复制下面这段话。
+## 快速开始
+
+把材料和提示词发给能读写文件、运行命令的 AI 助手（如 Codex）。
+
+### 科研汇报
+
+适合组会、开题、答辩和论文精读。可附论文、实验图和原始数据。
 
 ```text
-请安装这个项目里的 research-ppt-skill
+请安装这个仓库里的 research-ppt-skill
 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
 
 用附件做一份 10 分钟的组会 PPT。
-重点讲实验结果和局限，每页附上讲稿。
+讲清研究问题、关键证据和局限，附逐页讲稿。
 ```
 
-装好后只需发材料，说明汇报时长和重点。
+[73 页科研模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/academic-blue-73.pptx) · [安装帮助](research-ppt-skill/INSTALL.md) · [使用说明](research-ppt-skill/README.md)
 
 <details>
-<summary>已经下载了科研技能包，怎么用？</summary>
+<summary>更多科研样稿与安装说明</summary>
 
-解压后，把 `research-ppt-skill` 文件夹和材料一起交给助手。包里已含 73 页模板。
+- 西向教室的外遮阳设计　[看精选页](docs/images/blueprint-preview.jpg) · [下载 8 页 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-example.pptx)
+- 室温曲线与局部放大　[看图表](docs/images/room-curve.png) · [下载 2 页 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-charts.pptx)
+
+科研技能包已含 73 页模板。解压后，把 `research-ppt-skill` 文件夹和材料一起交给助手即可。
 
 </details>
 
-## 工作汇报
+### 工作汇报
 
-[36 页工作汇报模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/raw/refs/heads/main/blue-report-ppt/assets/library.pptx) 适合述职、项目复盘和季度总结。把工作记录和数据表发给助手，再复制下面这段话。
+适合述职、项目复盘和季度总结。可附工作记录、进度表或已有 PPT。
 
 ```text
-请安装这个项目里的 blue-report-ppt
+请安装这个仓库里的 blue-report-ppt
 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
 
 用附件做一份季度汇报 PPT。
-对比目标和实际进度，说明哪些项目延期了，
-最后列出下季度计划。
+对比目标和实际进度，说明延期原因和下季度安排。
 ```
 
+[36 页工作模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/raw/refs/heads/main/blue-report-ppt/assets/library.pptx) · [使用说明](blue-report-ppt/README.md)
+
 <details>
-<summary><strong>展开 15 页工作汇报示例，点击缩略图可放大</strong></summary>
+<summary>展开 15 页工作汇报样稿，点击图片放大</summary>
 
 <table>
   <tr>
@@ -89,7 +95,7 @@ https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
 
 ---
 
-[安装帮助](research-ppt-skill/INSTALL.md)　·　[更多用法](research-ppt-skill/README.md)　·　[反馈问题](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/issues)　·　[更新记录](CHANGELOG.md)　·　[历史版本](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases)
+[更新记录](CHANGELOG.md) · [历史版本](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases) · [反馈问题](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/issues)
 
 **共同作者**　[@d2dmh](https://github.com/d2dmh) · [@YifanWang-AI](https://github.com/YifanWang-AI) · [@hust-changge](https://github.com/hust-changge)
 
