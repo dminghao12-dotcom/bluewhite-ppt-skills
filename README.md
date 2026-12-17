@@ -60,8 +60,7 @@ https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
 
 [36 页工作模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/raw/refs/heads/main/blue-report-ppt/assets/library.pptx) · [使用说明](blue-report-ppt/README.md)
 
-<details>
-<summary>展开 15 页工作汇报样稿，点击图片放大</summary>
+#### 15 页工作汇报样稿
 
 <table>
   <tr>
@@ -90,8 +89,6 @@ https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
     <td align="center"><a href="docs/images/blue-report/15.jpg"><img src="docs/images/blue-report/15.jpg" width="320" alt="15 · 结束页"></a><br>15 · 结束页</td>
   </tr>
 </table>
-
-</details>
 
 ---
 
