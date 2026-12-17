@@ -12,7 +12,7 @@
   <a href="docs/images/bluewhite-heat-all.jpg"><strong>预览 15 页样稿</strong></a> &nbsp;·&nbsp; <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-heatwave.pptx"><strong>下载 PPTX</strong></a> &nbsp;·&nbsp; <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-heatwave.pdf">下载 PDF</a>
 </p>
 
-[![住宅降温教学算例的四页选览，展示昼夜蓄热、外遮阳对照、模型参数和三组降温幅度](docs/images/bluewhite-heat-preview.jpg)](docs/images/bluewhite-heat-all.jpg)
+[![《城市热浪下的住宅降温策略》完整 15 页科研样稿，按从左到右、从上到下的顺序排列，点击放大](docs/images/bluewhite-heat-all.jpg)](docs/images/bluewhite-heat-all.jpg)
 
 <p align="center">
   <sub>15 种版式，7 张可编辑图表，附逐页讲稿。<br>16 幅插图由 AI 生成，数据来自教学模拟。</sub>
