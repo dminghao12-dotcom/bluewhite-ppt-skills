@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>科研 PPT 版式库</title>
+<style>
+:root {
+  --ink:#172940; --muted:#526479; --edge:#d5dce5; --accent:#034a90;
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:#f3f5f8; font-variant-numeric:tabular-nums;
+  scroll-padding:84px 0 120px;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,ol {margin:0}
+button,input,select {font:inherit; color:inherit; background:white; border:1px solid var(--edge); border-radius:6px; min-height:36px; padding:6px 12px}
+button,select {cursor:pointer}
+button:disabled {cursor:default; color:#7c8793; background:#f3f5f8; border-color:var(--edge)}
+button:enabled:hover,select:hover {color:var(--accent); border-color:var(--accent)}
+:focus-visible {outline:3px solid #3888e6; outline-offset:2px}
+.primary:enabled {background:var(--accent); border-color:var(--accent); color:white; font-weight:600}
+.primary:enabled:hover {filter:brightness(1.17)}
+.flat {color:var(--muted); background:transparent; border-color:transparent; padding-inline:7px}
+.narrow {display:none}
+.wrap {width:min(94%,1536px); margin-inline:auto}
+.row {display:flex; align-items:center; gap:12px}
+.spread {justify-content:space-between}
+.muted {font-size:14px; color:var(--muted)}
+header {padding:22px 0 17px}
+h1 {font-size:24px; letter-spacing:.03em}
+h2 {font-size:19px}
+h3 {font-size:16px; line-height:1.4}
+#styles {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px}
+.theme {text-align:left; padding:0; border-radius:8px; color:var(--tone); overflow:hidden}
+.theme span {display:flex; align-items:center; gap:9px; padding:10px 13px; font-weight:650; font-size:17px}
+.theme span::before {content:""; height:13px; width:13px; background:var(--tone); border-radius:2px}
+.theme small {color:var(--muted); font-size:13px; margin-left:auto; font-weight:400}
+.theme[aria-pressed=true] {border-color:var(--tone); box-shadow:0 0 0 2px var(--tone)}
+.theme[aria-pressed=true] span {color:white; background:var(--tone)}
+.theme[aria-pressed=true] small {color:white}
+.theme[aria-pressed=true] span::before {background:white}
+.theme:enabled:hover {border-color:var(--tone); color:var(--tone); box-shadow:0 0 0 2px var(--tone)}
+img {display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:white}
+.theme img {border-bottom:1px solid #e6eaf0}
+#profile {padding:20px 0 12px; flex-wrap:wrap; gap:6px 16px}
+#profile b {color:var(--accent)}
+#type {font-size:14px; color:var(--muted)}
+#filters {position:sticky; top:0; background:#f3f5f8; padding:6px 0 16px; z-index:1; gap:9px; flex-wrap:wrap; font-size:14px}
+#q {min-width:180px; flex:1}
+#count {color:var(--muted); white-space:nowrap}
+#tiles {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px 18px}
+main {padding-bottom:128px}
+article {background:white; border:1px solid var(--edge); border-radius:8px; overflow:hidden}
+article.chosen {border-color:var(--accent); box-shadow:0 0 0 1px var(--accent)}
+.preview {display:block; width:100%; padding:0; border:0; border-radius:0; cursor:zoom-in; border-bottom:1px solid #e6eaf0}
+.preview:focus-visible {outline-offset:-4px}
+.info {padding:12px 15px 15px}
+.info .row {gap:9px}
+.page {font:600 14px/1.4 ui-monospace,Menlo,monospace; color:var(--accent); flex-shrink:0}
+.add {margin-left:auto; white-space:nowrap; color:var(--accent); font-size:14px; font-weight:550; padding:4px 10px}
+.info p {margin:6px 0; font-size:14px}
+.stats {font-size:13px; color:var(--muted)}
+#empty {text-align:center; padding:40px 0; color:var(--muted)}
+footer {position:fixed; inset:auto 0 0; background:white; border-top:1px solid var(--edge); box-shadow:0 -4px 16px #1c334909; padding:14px 0 calc(14px + env(safe-area-inset-bottom)); z-index:2}
+#total {font-size:16px; color:var(--accent)}
+#queue {flex:1; overflow:auto; white-space:nowrap; min-width:0; gap:6px}
+#queue button {font-size:13px; padding:4px 9px; min-height:32px}
+#queue button:hover {color:#9b2626; border-color:#9b2626}
+dialog {color:var(--ink); border:0; border-radius:10px; padding:0; width:min(94vw,1120px); max-height:94vh}
+dialog::backdrop {background:#0e1d32c7}
+body:has(dialog[open]) {overflow:hidden}
+.head,.actions {padding:12px 17px; flex-wrap:wrap; gap:8px; background:white}
+.head {border-bottom:1px solid var(--edge)}
+.actions {border-top:1px solid var(--edge)}
+#large {max-height:64vh}
+#detail {padding:2px 17px 12px}
+#order {width:min(94vw,690px)}
+#studies {width:min(95vw,1480px)}
+@media(min-width:781px){#studies:not(:has(.single)) {width:min(95vw,1480px,max(800px,calc(167vh - 290px)))}}
+#studies .head {position:sticky; top:0; z-index:1}
+#studies section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:15px;gap:20px 15px;background:#f3f5f8}
+#studies figure {margin:0}
+#studies figcaption {margin:0 0 8px;font-weight:600}
+#studies img {border:1px solid var(--edge);cursor:zoom-in}
+#studies section.single {grid-template-columns:1fr}
+#studies section.single img {cursor:zoom-out}
+#studies small {font-size:13px;color:var(--muted)}
+@media(max-width:780px){#studies section {grid-template-columns:1fr}header .row {flex-wrap:wrap;gap:6px}}
+#list {list-style:none; padding:4px 16px; max-height:54vh; overflow:auto; counter-reset:item}
+#list li {padding:8px 0; gap:6px; counter-increment:item}
+#list li+li {border-top:1px solid #e8edf2}
+#list li::before {content:counter(item); color:var(--muted); width:2ch; font-size:13px}
+#list button {min-width:36px; font-size:14px; padding:4px 8px}
+#list .item {flex:1; font-size:14px; padding:0 6px}
+#notify {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+@media(max-width:1100px){
+  #filters {position:static}
+  #tiles {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #styles {gap:12px}
+  .theme span {padding:8px; font-size:16px; gap:6px}
+  .theme small {font-size:12px}
+  .theme span::before {display:none}
+  #type {width:100%}
+}
+@media(max-width:780px){
+  .wrap {width:92%}
+  header.row {flex-wrap:wrap; padding:14px 0 12px; gap:2px}
+  header .muted {font-size:12px}
+  h1 {font-size:21px}
+  #profile {padding:15px 0 6px; font-size:14px}
+  #type {font-size:13px}
+  #styles {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .theme span {font-size:15px; flex-wrap:wrap; gap:2px}
+  #filters {display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  #q {grid-column:1/-1}
+  select {min-width:0; padding-inline:7px}
+  #count {text-align:right}
+  #reset {text-align:left; padding-left:0}
+  #tiles {grid-template-columns:1fr; gap:14px}
+  footer {padding:9px 0 calc(9px + env(safe-area-inset-bottom))}
+  footer .row {gap:6px; flex-wrap:wrap}
+  footer button,#total {font-size:14px; padding-inline:7px}
+  #total {padding:0; margin-right:auto}
+  #queue {display:none}
+  #list {padding:2px 8px}
+  #list li {gap:3px}
+  #list button {min-width:32px; padding-inline:5px}
+  .head,.actions {padding:10px; font-size:14px}
+  .actions button {padding-inline:8px}
+  #detail {padding:2px 10px 10px}
+  #large {max-height:52vh}
+  .head h2 {flex:1; font-size:16px; text-wrap:balance}
+  #meta {order:1; width:100%}
+  #zoom .actions .row {gap:6px}
+  .theme small[data-picked] {font-size:0}
+  .theme small[data-picked]::after {content:attr(data-picked); font-size:12px}
+}
+@media(max-width:390px){
+  .narrow {display:inline}
+  .wide {display:none}
+  footer .row {gap:4px}
+  footer button {padding-inline:5px}
+  #total {font-size:13px}
+  #zoom .actions button {font-size:13px; padding-inline:5px}
+}
+#reader {width:min(95vw,1312px);background:#f3f5f8}
+#reader .head {position:sticky;top:0;z-index:2}
+#reader .actions {position:sticky;bottom:0;z-index:2}
+#reader .head h2 {font-size:18px}
+#reader .actions small {color:var(--muted)}
+#readerGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:18px}
+#readerGrid button {padding:0;overflow:hidden;text-align:left}
+#readerGrid span {display:block;font-size:13px;padding:8px 10px;color:var(--accent)}
+#readerBig {max-height:68vh;aspect-ratio:16/9}
+#reader [hidden],#openReader[hidden] {display:none}
+#openReader {font-weight:550;color:var(--accent);border-color:var(--accent);font-size:14px;text-align:left}
+#openReader:hover {background:var(--accent);color:white}
+#readerCounter {min-width:64px;text-align:center}
+#readerRow {gap:8px;flex-wrap:wrap;margin-bottom:8px}
+#readerRow:has([hidden]) {display:none}
+#readerRow .muted {font-size:13px}
+@media(max-width:920px){#readerGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#readerGrid{grid-template-columns:1fr;padding:10px}#reader .actions button{font-size:13px;padding-inline:6px}#reader .row{gap:6px}#reader .head h2{width:100%;flex:auto;font-size:16px}#reader #readerControls{flex-wrap:wrap}#reader .actions small{display:none}#readerBig{max-height:62vh}}
+</style>
+<body>
+<header class="wrap row spread">
+  <div class="row"><h1>科研 PPT 版式库</h1><span id="summary" class="muted"></span></div>
+  <div class="row"><p class="muted">点击风格查看完整样稿和原版式。</p>
+  <button id="compare" class="flat" hidden>对比同题单页</button></div>
+</header>
+<main class="wrap">
+  <nav id="styles" aria-label="选择风格"></nav>
+  <div class="row spread" id="profile"><p><b id="styleName"></b>　<span id="description"></span></p><p id="type"></p></div>
+  <div class="row" id="readerRow"><button id="openReader" hidden>预览完整样稿</button><span class="muted">可沿用整套页序，也可逐页挑选</span></div>
+  <div class="row" id="filters" role="search" aria-label="筛选当前风格的版式">
+    <input type="search" id="q" placeholder="搜原页码、名称或关键词" aria-label="搜索版式">
+    <select id="group" aria-label="用途"></select>
+    <select id="images" aria-label="内容图位"></select>
+    <select id="plots" aria-label="可绘制数据图位"></select>
+    <select id="density" aria-label="原稿字宽" title="按原稿文字估算，汉字约占 1 字宽，英文字母约占半个字宽">
+      <option value="">不限字宽</option><option value="0">少于 100 字宽</option><option value="1">100 至 199 字宽</option>
+      <option value="2">200 至 299 字宽</option><option value="3">300 字宽及以上</option>
+    </select>
+    <button class="flat" id="reset">重置筛选</button>
+    <span id="count" aria-live="polite"></span>
+  </div>
+  <section id="tiles" aria-label="原稿版式"></section>
+  <p id="empty" hidden>没有符合条件的版式，请更换关键词或重置筛选。</p>
+</main>
+<footer>
+  <div class="wrap row">
+    <strong id="total"></strong>
+    <div id="queue" class="row" aria-label="已选原页，点击移除"></div>
+    <button class="flat" id="top" aria-label="回顶部"><span class="narrow">↑</span><span class="wide">回顶部</span></button>
+    <button id="edit">编辑<span class="wide">清单</span></button>
+    <button id="save" class="primary">导出<span class="wide">清单</span></button>
+  </div>
+</footer>
+<dialog id="reader" aria-labelledby="readerHeading">
+  <div class="row head spread"><h2 id="readerHeading"></h2><div class="row"><button id="gridView">缩略图</button><button id="exitReader">关闭</button></div></div>
+  <div id="readerGrid"></div><img id="readerBig" alt="样稿预览" hidden>
+  <div class="row actions spread">
+    <div class="row" id="readerControls"><button id="turnBack">上一页</button><span id="readerCounter"></span><button id="turnNext">下一页</button></div>
+    <small id="readerInfo">选页仅沿用版式，文字与数据请按新材料填写</small>
+    <div class="row"><button id="usePage">加入此页</button><button id="useSequence" class="primary">沿用整套页序</button></div>
+  </div>
+</dialog>
+<dialog id="studies" aria-labelledby="study-title">
+ <div class="row head spread"><h2 id="study-title">室温估计的启动偏差</h2><small>同一组教学模拟数据，点击样页放大</small><button id="exit">关闭</button></div>
+ <section id="cases"></section>
+</dialog>
+<dialog id="zoom" aria-labelledby="label">
+  <div class="row spread head"><h2 id="label"></h2><button id="close">关闭</button></div>
+  <img id="large" alt="原稿放大预览">
+  <div class="row spread actions">
+    <div class="row"><button id="prev">← 上一页</button><button id="next">下一页 →</button></div>
+    <span class="stats" id="meta"></span><button id="add" class="primary">加入清单</button>
+  </div>
+  <p id="detail" class="muted"></p>
+</dialog>
+<dialog id="order" aria-labelledby="orderTitle">
+  <div class="row head spread"><h2 id="orderTitle"></h2><button id="done">完成</button></div>
+  <ol id="list"></ol>
+  <div class="row actions spread"><span class="muted">每种风格单独选页，切换时保留本次选择。</span><button id="clear">清空本组</button></div>
+</dialog>
+<span id="notify" role="status"></span>
+<script>
+const data=/*DATA*/null;
+if (!data) {
+  document.querySelector('main').textContent='这是版式库源文件。请打开已嵌入原稿预览的离线版式选择器。';
+  document.querySelector('footer').hidden=true;
+} else {
+  const $ = id => document.getElementById(id);
+  const page = c => 'P'+String(c.page).padStart(2,'0');
+  const stats = c => [
+    c.group, c.pictures.length+' 个内容图位', '约 '+c.count+' 字宽',
+    c.plotSlots.length ? '可绘制 '+c.plotSlots.length+' 张数据图' : c.native
+  ].filter(Boolean).join('　');
+  function element(tag,cls,text='') {
+    const el=document.createElement(tag);
+    el.className=cls;
+    el.textContent=text;
+    return el;
+  }
+  function button(text,action,cls='',label='') {
+    const el=element('button',cls,text);
+    if (label) {
+      el.setAttribute('aria-label',label);
+      el.title=label;
+    }
+    el.onclick=action;
+    return el;
+  }
+  function thumbnail(card) {
+    const img=element('img','');
+    img.src='data:image/jpeg;base64,'+card.image;
+    img.alt=page(card)+' '+card.name;
+    img.loading='lazy';
+    return img;
+  }
+
+  const styles=data.styles;
+  if (styles.every(s=>s.example)) {
+    $('compare').hidden=false;
+    $('compare').onclick=()=>{
+      $('cases').classList.remove('single');
+      $('studies').showModal();
+      $('studies').scrollTop=0;
+    };
+    $('exit').onclick=()=>$('studies').close();
+    for(const s of styles) {
+      const example=s.example, frame=element('figure','');
+      const caption=element('figcaption','',s.name+'　'+page(example)+'　'+example.name);
+      caption.style.color='#'+s.color;
+      const zoom=button('',()=>{
+        $('cases').classList.toggle('single');
+        frame.scrollIntoView({block:'center'});
+      }, 'preview','切换样页大小 '+s.name);
+      zoom.append(thumbnail(example));
+      frame.append(caption,zoom);
+      $('cases').append(frame);
+    }
+  }
+  let currentPage=-1;
+  const sourceCard=sample=>style.cards.find(c=>c.page===sample.page);
+  function readExample(n) {
+    const ex=style.showcase;
+    if(!ex || n < -1 || n>=ex.slides.length) return;
+    currentPage=n;
+    const grid=n<0;
+    $('readerGrid').hidden=!grid;
+    $('readerBig').hidden=$('readerControls').hidden=$('usePage').hidden=grid;
+    $('gridView').disabled=grid;
+    $('readerHeading').textContent=style.name+'　'+ex.title;
+    $('useSequence').textContent=selection.length?'追加整套页序':'沿用整套页序';
+    $('reader').scrollTop=0;
+    if (grid) {
+      $('readerInfo').textContent='共 '+ex.slides.length+' 页，导出时只取版式和页序';
+      return;
+    }
+    const entry=ex.slides[n], c=sourceCard(entry);
+    if (!$('reader').contains(document.activeElement)) $('gridView').focus({preventScroll:true});
+    $('readerBig').src='data:image/jpeg;base64,'+entry.image;
+    $('readerBig').alt=ex.title+' 第 '+(n+1)+' 页';
+    $('readerInfo').textContent='原版 '+page(c)+'　'+c.name;
+    $('readerCounter').textContent=(n+1)+' / '+ex.slides.length;
+    $('turnBack').disabled=n===0;
+    $('turnNext').disabled=n===ex.slides.length-1;
+  }
+  $('openReader').onclick=()=>{
+    $('readerGrid').replaceChildren();
+    style.showcase.slides.forEach((entry,i)=>{
+      const c=sourceCard(entry);
+      const tile=button('',()=>readExample(i),'','查看第 '+(i+1)+' 页 '+c.name);
+      tile.append(thumbnail({...entry,name:c.name}),element('span','',String(i+1).padStart(2,'0')+'　'+c.name+'　'+page(c)));
+      $('readerGrid').append(tile);
+    });
+    $('reader').showModal();readExample(-1);
+  };
+  $('turnBack').onclick=()=>readExample(currentPage-1);
+  $('turnNext').onclick=()=>readExample(currentPage+1);
+  document.addEventListener('keydown',e=>{
+    if (!$('reader').open || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    if (e.key==='ArrowLeft' && currentPage>0) readExample(currentPage-1);
+    if (e.key==='ArrowRight') readExample(currentPage+1);
+  });
+  $('exitReader').onclick=()=>$('reader').close();
+  $('gridView').onclick=()=>readExample(-1);
+  $('usePage').onclick=()=>{
+    insert(sourceCard(style.showcase.slides[currentPage]));
+    $('useSequence').textContent='追加整套页序';
+    $('readerInfo').textContent='已加入第 '+(currentPage+1)+' 页，当前共选 '+selection.length+' 页';
+  };
+  $('useSequence').onclick=()=>{
+    selection.push(...style.showcase.slides.map(sourceCard));
+    updateQueue();$('reader').close();
+  };
+  const queues=new Map(styles.map(s=>[s.id,[]]));
+  const featured={project:12,scholar:10,journal:50,academic:31};
+  const highlights={project:10,scholar:13,journal:16,academic:8};
+  let style, selection, visible, previewIndex;
+  $('summary').textContent=styles.length+' 套风格　'+styles.reduce((n,s)=>n+s.cards.length,0)+' 页';
+  for (const s of styles) {
+    const tab=button('',()=>switchStyle(s),'theme',s.name);
+    tab.style.setProperty('--tone','#'+s.color);
+    const card=s.cards.find(c=>c.page===featured[s.id]) || s.cards[0];
+    const label=element('span','',s.name);
+    label.append(element('small','',s.cards.length+' 页'));
+    const demo=s.showcase?.slides.find(entry=>entry.page===highlights[s.id]);
+    const cover=thumbnail(demo ? {...demo,name:s.showcase.title} : card);
+    tab.append(cover,label);
+    $('styles').append(tab);
+  }
+  function switchStyle(s) {
+    if (s===style) return;
+    style=s;
+    selection=queues.get(s.id);
+    $('openReader').hidden=!s.showcase;
+    if(s.showcase) $('openReader').textContent='看 '+s.showcase.slides.length+' 页样稿　'+s.showcase.title;
+    document.documentElement.style.setProperty('--accent','#'+s.color);
+    styles.forEach((item,i)=>$('styles').children[i].setAttribute('aria-pressed',String(item===s)));
+    $('styleName').textContent=s.name;
+    $('description').textContent=s.description;
+    $('type').textContent=s.typography+'　#'+s.color;
+    $('group').replaceChildren(new Option('全部用途',''));
+    for (const group of new Set(s.cards.map(c=>c.group))) $('group').add(new Option(group,group));
+    $('images').replaceChildren(new Option('不限图位',''));
+    for (const n of [...new Set(s.cards.map(c=>c.pictures.length))].sort((a,b)=>a-b)) {
+      $('images').add(new Option(n+' 个内容图位',n));
+    }
+    $('plots').replaceChildren(new Option('不限数据图','0'));
+    const max=Math.max(...s.cards.map(c=>c.plotSlots.length));
+    for (let i=1;i<=max;i++) $('plots').add(new Option('至少 '+i+' 个数据图位',i));
+    $('plots').disabled=!max;
+    $('tiles').replaceChildren();
+    for (const c of s.cards) {
+      const tile=element('article','');
+      const pic=button('',()=>preview(visible.indexOf(c)),'preview','放大 '+page(c)+' '+c.name);
+      pic.append(thumbnail(c));
+      const desc=element('div','info');
+      const line=element('div','row');
+      line.append(element('span','page',page(c)),element('h3','',c.name),button('＋ 加入',()=>insert(c),'add'));
+      desc.append(line,element('p','',c.use),element('div','stats',stats(c)));
+      tile.append(pic,desc);
+      $('tiles').append(tile);
+    }
+    reset();
+    updateQueue();
+  }
+  function filter() {
+    const terms=$('q').value.trim().toLowerCase().split(/\s+/);
+    const {group,images,plots,density}=Object.fromEntries(
+      ['group','images','plots','density'].map(id=>[id,$(id).value])
+    );
+    const exact=c=>terms.length===1 && [c.name,...c.keywords].includes(terms[0]);
+    visible=style.cards.filter((c,i)=>{
+      const haystack=[c.name,c.use,...c.keywords,stats(c),c.native].join(' ').toLowerCase();
+      const matches=terms.every(t=>/^p?\d+$/.test(t) ? c.page===Number(t.replace('p','')) : haystack.includes(t));
+      const show=matches && (!group || group===c.group) && (images==='' || c.pictures.length===Number(images))
+        && c.plotSlots.length>=Number(plots) && (density==='' || Math.min(3,Math.floor(c.count/100))===Number(density));
+      $('tiles').children[i].hidden=!show;
+      $('tiles').children[i].style.order=exact(c)?'-1':'0';
+      return show;
+    });
+    visible.sort((a,b)=>Number(exact(b))-Number(exact(a)));
+    $('count').textContent=visible.length+' / '+style.cards.length+' 页';
+    $('empty').hidden=visible.length>0;
+  }
+  function reset() {
+    $('q').value='';
+    for (const id of ['group','images','plots','density']) $(id).selectedIndex=0;
+    filter();
+  }
+  $('reset').onclick=reset;
+  $('q').oninput=filter;
+  for (const id of ['group','images','plots','density']) $(id).onchange=filter;
+
+  function preview(index) {
+    const c=visible[index];
+    if (!c) return;
+    previewIndex=index;
+    $('label').textContent=style.name+'　'+page(c)+'　'+c.name;
+    $('large').src='data:image/jpeg;base64,'+c.image;
+    $('meta').textContent=stats(c);
+    $('detail').textContent=c.use;
+    $('prev').disabled=index===0;
+    $('next').disabled=index===visible.length-1;
+    if (!$('zoom').open) $('zoom').showModal();
+  }
+  $('prev').onclick=()=>preview(previewIndex-1);
+  $('next').onclick=()=>preview(previewIndex+1);
+  $('zoom').onkeydown=e=>{
+    if (e.key==='ArrowLeft') preview(previewIndex-1);
+    if (e.key==='ArrowRight') preview(previewIndex+1);
+  };
+  $('close').onclick=()=>$('zoom').close();
+  $('add').onclick=()=>{
+    insert(visible[previewIndex]);
+    $('zoom').close();
+  };
+
+  function updateQueue() {
+    const n=selection.length;
+    $('total').textContent=style.name+'　已选 '+n+' 页';
+    $('save').disabled=$('edit').disabled=!n;
+    const tabCount=$('styles').children[styles.indexOf(style)].querySelector('small');
+    tabCount.textContent=style.cards.length+' 页'+(n?'　已选 '+n:'');
+    if (n) tabCount.dataset.picked='已选 '+n;
+    else delete tabCount.dataset.picked;
+    $('queue').replaceChildren();
+    if (!n) $('queue').append(element('span','muted','点击原图放大。按汇报顺序加入，可重复选页。'));
+    const counts=new Map();
+    selection.forEach((c,i)=>{
+      counts.set(c,(counts.get(c)||0)+1);
+      $('queue').append(button(page(c)+' ×',()=>revise(i,'remove'),'','移除第 '+(i+1)+' 页 '+c.name));
+    });
+    $('queue').scrollLeft=$('queue').scrollWidth;
+    style.cards.forEach((c,i)=>{
+      const tile=$('tiles').children[i], count=counts.get(c);
+      tile.classList.toggle('chosen',!!count);
+      const add=tile.querySelector('.add');
+      add.textContent=count?'已选 '+count+'　＋':'＋ 加入';
+      add.setAttribute('aria-label',(count?'再次加入 ':'加入 ')+page(c)+' '+c.name);
+    });
+  }
+  function insert(card) {
+    selection.push(card);
+    updateQueue();
+    $('notify').textContent='已加入 '+card.name+'，共 '+selection.length+' 页';
+  }
+  function revise(i,action) {
+    let target=i;
+    if (action==='remove') selection.splice(i,1);
+    if (action==='copy') selection.splice(i,0,selection[i]);
+    if (action==='up' || action==='down') {
+      target=i+(action==='up'?-1:1);
+      selection.splice(target,0,selection.splice(i,1)[0]);
+    }
+    updateQueue();
+    if ($('order').open) {
+      if (!selection.length) return $('order').close();
+      edit();
+      const row=$('list').children[Math.min(target,selection.length-1)];
+      const focus=row.querySelector('.'+action+':enabled') || row.querySelector('button:enabled');
+      focus.focus();
+    }
+  }
+  function edit() {
+    $('orderTitle').textContent=style.name+'清单　'+selection.length+' 页';
+    $('list').replaceChildren();
+    selection.forEach((c,i)=>{
+      const li=element('li','row');
+      li.append(element('span','page',page(c)),element('span','item',c.name));
+      for (const [action,text,label] of [['up','↑','上移'],['down','↓','下移'],['copy','复制','复制'],['remove','移除','移除']]) {
+        const b=button(text,()=>revise(i,action),action,label+'第 '+(i+1)+' 页');
+        b.disabled=(action==='up' && i===0) || (action==='down' && i===selection.length-1);
+        li.append(b);
+      }
+      $('list').append(li);
+    });
+    if (!$('order').open) $('order').showModal();
+  }
+  $('edit').onclick=edit;
+  $('done').onclick=()=>$('order').close();
+  $('clear').onclick=()=>{
+    if (confirm('清空'+style.name+'的 '+selection.length+' 页选择？')) {
+      selection.length=0;
+      updateQueue();
+      $('order').close();
+    }
+  };
+  $('top').onclick=()=>window.scrollTo(0,0);
+  $('save').onclick=()=>{
+    const job={style:style.id,title:'',slides:selection.map(c=>c.plan)};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(job,null,2)],{type:'application/json'}));
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=style.name+'-填写清单.json';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+  };
+  switchStyle(styles[0]);
+}
+</script>
+</body>
+</html>

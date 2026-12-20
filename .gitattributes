@@ -1,2 +1,4 @@
-# 选择器由原件预览和选页脚本生成，避免将 73 页内嵌图片展开为文本差异。
+# 选择器由原件预览和选页脚本生成，避免将 内嵌图片展开为文本差异。
 research-ppt-skill/73页版式选择器.html -diff linguist-generated
+research-ppt-skill/四种风格版式选择器.html -text -diff linguist-generated
+research-ppt-skill/assets/showcase/**/data/*.csv -text whitespace=cr-at-eol

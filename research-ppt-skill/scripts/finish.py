@@ -9,17 +9,28 @@ from html import escape
 from pathlib import Path
 from zipfile import BadZipFile
 
-from blueprint import build, template_path
+from blueprint import build
+from style_library import DEFAULT, STYLES, GALLERY, job_style, template_path, load_job
 from blueprint_check import check
 from render import render
 from review_deck import review, show
 from template_slots import ASSETS
 
 
-def compare(folder, report):
+def compare(folder, report, template=None):
     """Keep the review separate from audience files. Reuse reference previews embedded offline."""
-    gallery = (ASSETS.parent / "73页版式选择器.html").read_text(encoding="utf-8")
-    cards = json.JSONDecoder().raw_decode(gallery.split("const data=", 1)[1])[0]["cards"]
+    style = report.get('style', DEFAULT)
+    if style == DEFAULT:
+        gallery = (ASSETS.parent / "73页版式选择器.html").read_text(encoding="utf-8")
+        cards = json.JSONDecoder().raw_decode(gallery.split("const data=", 1)[1])[0]["cards"]
+    elif (ASSETS.parent / GALLERY).exists():
+        gallery = (ASSETS.parent / GALLERY).read_text(encoding="utf-8")
+        library = json.JSONDecoder().raw_decode(gallery.split("const data=", 1)[1])[0]["styles"]
+        cards = next(s["cards"] for s in library if s["id"] == style)
+    else:
+        from blueprint_gallery import render_cards
+        cards = render_cards(style, template, {r["page"] for r in report["pages"]})
+    by_page = {c['page']:c for c in cards}
     out = folder / "compare.html"
     with out.open("x", encoding="utf-8") as f:
         f.write("""<!doctype html><html lang="zh-CN"><meta charset="UTF-8">
@@ -31,8 +42,8 @@ img{width:100%;background:white;display:block}p{margin:.3em 0}li{color:#7d4016}
 <h1>左侧为原页，右侧为成稿</h1><p>窄屏依次上下排列。点击成稿放大检查图例、坐标轴、换行和剪裁。</p>""")
         for row in report["pages"]:
             i, n = row["slide"], row["page"]
-            card = cards[n - 1]
-            f.write(f"<h2>原页 {n}　{escape(card['name'])}　／　成稿 {i}</h2>")
+            card = by_page[n]
+            f.write(f"<h2>{STYLES[style]['name']} 原页 {n}　{escape(card['name'])}　／　成稿 {i}</h2>")
             f.write(f"""<figure><img loading="lazy" alt="原页 {n}" src="data:image/jpeg;base64,{card["image"]}">
 <a href="slide-{i:02d}.png"><img loading="lazy" src="slide-{i:02d}.png" alt="成稿 {i}"></a></figure>""")
             f.write(f"<p>正文折算字宽　原文 {row['original']}　成稿 {row['actual']}</p>")
@@ -43,7 +54,7 @@ img{width:100%;background:white;display:block}p{margin:.3em 0}li{color:#7d4016}
 
 
 def finish(source, path, template, engine="auto", notes=False, no_render=False):
-    job = json.loads(source.read_text(encoding="utf-8-sig"))
+    job = load_job(source)
     if path.suffix.lower() != ".pptx":
         raise ValueError("请指定 .pptx 输出文件名")
     folder = path.parent / (path.stem + "-review")
@@ -51,6 +62,8 @@ def finish(source, path, template, engine="auto", notes=False, no_render=False):
     doc = path.with_suffix(".docx")
     if any(p.exists() for p in [folder, path, pdf, doc]):
         raise ValueError("同名输出或检查目录已存在，请另取新名字")
+    style = job_style(job)
+    template = template_path(template,style)
     rows = build(template, job, source.resolve().parent, path)
     folder.mkdir(parents=True, exist_ok=False)
     check(source, path, template)
@@ -63,6 +76,7 @@ def finish(source, path, template, engine="auto", notes=False, no_render=False):
                 str(path),
                 "--output",
                 str(doc),
+                "--content",str(source),
             ],
             check=True,
         )
@@ -73,7 +87,7 @@ def finish(source, path, template, engine="auto", notes=False, no_render=False):
         preview = folder / pdf.name
         if not preview.is_file():
             raise ValueError("未导出预览 PDF，请用本地办公软件另存并检查")
-    report = review(path, template, preview)
+    report = review(path, template, preview, style, job, source.resolve().parent)
     report["renderer"] = renderer
     for row, actual in zip(rows, report["pages"]):
         if row["page"] != actual["template_page"]:
@@ -83,7 +97,7 @@ def finish(source, path, template, engine="auto", notes=False, no_render=False):
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     if preview:
-        compare(folder, report)
+        compare(folder, report, template)
     show(report)
     if any(f["level"] == "error" for f in report["findings"]):
         raise ValueError(f"预览存在错误，请查看 {folder}，保留 PPTX 供修订")
@@ -107,7 +121,7 @@ if __name__ == "__main__":
     args = cli.parse_args()
     try:
         finish(
-            args.content, args.out, template_path(args.template), args.engine, args.notes, args.no_render
+            args.content, args.out, args.template, args.engine, args.notes, args.no_render
         )
-    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError, BadZipFile) as exc:
+    except (OSError, ValueError, KeyError, TypeError, ImportError, RuntimeError, subprocess.SubprocessError, BadZipFile) as exc:
         sys.exit(f"未完成交付检查：{exc}")

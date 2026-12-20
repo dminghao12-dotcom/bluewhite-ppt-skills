@@ -1,5 +1,12 @@
 # 更新记录
 
+## [3.3.1](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.3.1)（2026-12-20）
+
+- [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip) 与仓库都内置结题蓝 20 页、学者红 17 页、组会蓝 59 页和学术蓝 73 页。新增三套保留版式、图框和字体，移除示例人物、证书、校徽和编辑记录。
+- [四套样稿](README.md#科研汇报) 共 60 页，覆盖光伏储能、月球撞击坑、自注意力和住宅降温。每套可下载 PPTX、PDF 和 Word 讲稿，附生成清单、图件和数据。离线选择器支持翻页、选单页、导出整套页序和同题对比。
+- 新增按信息量选页、31 个可编辑数据图位、表格高亮和合并单元格检查。修正分组页题、讲稿计时、整数轴、双图边距和表格遮挡。
+- 加入 [安装自检](research-ppt-skill/INSTALL.md)，支持逐套重建和渲染。改进重名文件保护、输入错误提示和渲染失败后的备用转换。学术蓝旧清单和工作汇报技能继续可用。
+
 ## [3.2.0](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.2.0)（2026-12-16）
 
 - 在 7 种原版式的 11 个图位支持可编辑数值曲线、散点和分类柱图。读取 CSV、XLSX、已有 PPTX 中的图表缓存或内联数据。局部图直接引用同页主图，保留采样点和缺测。

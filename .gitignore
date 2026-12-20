@@ -12,3 +12,9 @@ node_modules/
 学术风ppt模板-蓝色.pptx
 !/research-ppt-skill/assets/学术风ppt模板-蓝色.pptx
 /research-ppt-skill/*.zip
+
+# 新版使用 assets/editions 下的发布版式，保留原始参考文件在本地。
+/research-ppt-skill/assets/styles/
+蓝色-重点项目结题答辩.pptx
+长江学者（神经信号 红色）.pptx
+组会文献汇报PPT模板-蓝色.pptx

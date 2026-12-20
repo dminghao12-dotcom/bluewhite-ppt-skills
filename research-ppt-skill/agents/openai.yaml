@@ -1,4 +1,4 @@
 interface:
   display_name: "科研 PPT"
-  short_description: "按每页证据选择学术蓝原版式，保留可编辑图表，支持全程曲线与局部放大"
-  default_prompt: "请用 $research-ppt-skill 根据所给材料制作科研 PPT，逐页按证据选版，核对图表与原始数据并检查渲染结果。"
+  short_description: "按材料选择学术蓝、结题蓝、学者红或组会蓝，复用原页并保留可编辑图表"
+  default_prompt: "请用 $research-ppt-skill 根据所给材料制作科研 PPT，按用途选风格、按证据选原页，核对图表与原始数据并检查渲染结果。"

@@ -60,7 +60,7 @@ def libreoffice(source, destination, indices, width):
             if Path(candidate).exists():
                 office = candidate
     if not office:
-        raise SystemExit('No renderer: install Microsoft PowerPoint (Windows) or LibreOffice.')
+        raise ValueError('未找到渲染器，请安装 LibreOffice 或 Windows PowerPoint。仅检查结构时可用 --no-render。')
     env = dict(os.environ)
     if platform.system() != 'Windows':
         env['FONTCONFIG_FILE'] = str(ROOT / 'assets' / 'fonts' / 'fonts.conf')
@@ -70,13 +70,22 @@ def libreoffice(source, destination, indices, width):
                         '--convert-to', 'pdf', '--outdir', str(work), str(source)],
                        check=True, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
         pdf = work / (source.stem + '.pdf')
+        if not pdf.is_file() or pdf.stat().st_size == 0:
+            raise ValueError(f'LibreOffice 未生成 {pdf.name}，请检查文稿能否打开及临时目录空间。')
         dpi = round(width / 13.333)
+        pages = []
         if shutil.which('pdftoppm'):
-            subprocess.run(['pdftoppm', '-r', str(dpi), '-png', str(pdf), str(work / 'p')], check=True)
-            pages = sorted(work.glob('p-*.png'), key=lambda p: int(p.stem.split('-')[-1]))
-        else:
-            import fitz  # PyMuPDF fallback
-            pages = []
+            try:
+                subprocess.run(['pdftoppm', '-r', str(dpi), '-png', str(pdf), str(work / 'p')],
+                               check=True,timeout=600)
+                pages = sorted(work.glob('p-*.png'), key=lambda p: int(p.stem.split('-')[-1]))
+            except (OSError,subprocess.SubprocessError):
+                pass
+        import pymupdf as fitz
+        with fitz.open(pdf) as doc:
+            if len(pages) != len(doc) or any(p.stat().st_size==0 for p in pages):
+                pages = []
+        if not pages:
             with fitz.open(pdf) as doc:
                 for n, page in enumerate(doc, 1):
                     out = work / f'p-{n}.png'

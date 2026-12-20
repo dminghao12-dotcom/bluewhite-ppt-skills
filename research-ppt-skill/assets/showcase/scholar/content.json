@@ -1,0 +1,765 @@
+{
+  "title": "月球撞击坑形态与成因",
+  "style": "scholar",
+  "slides": [
+    {
+      "page": 1,
+      "text": {
+        "11": [
+          "月球撞击坑",
+          "形态与成因"
+        ],
+        "20": "行星地质学",
+        "23": "从月球勘测轨道器影像到地质解释",
+        "24": "行星地貌研究与教学设计答辩"
+      },
+      "notes": "讲解\n一张月面照片里，凹陷的坑底有时会耸起山峰。如果山峰很亮，它会不会比坑缘还高？我想用这个问题串起一堂行星地质课。学生先读影像，再查数据，最后说明哪一项证据会让自己改变判断。\n\n资料与口径\n本报告按公开任务资料设计课堂练习与评价方法，未实施教学效果测评。月球勘测轨道器简称 LRO，其轨道相机系统简称 LROC。\nNASA Science, Moon Craters　https://science.nasa.gov/moon/lunar-craters/\nNASA Science, Tycho Crater’s Central Peak on the Moon　https://science.nasa.gov/resource/tycho-craters-central-peak-on-the-moon/\nNASA, LRO Educator Resource Kit, p. 200　https://science.nasa.gov/wp-content/uploads/2024/01/lro-educator-resource-kit.pdf#page=200"
+    },
+    {
+      "page": 2,
+      "text": {
+        "102": "01",
+        "103": "月面形态识别",
+        "112": "02",
+        "113": "坑壁与中央峰",
+        "122": "03",
+        "123": "盆地与月海",
+        "117": "04",
+        "118": "撞击证据",
+        "107": "05",
+        "108": "课堂实践设计",
+        "47": "CONTENTS"
+      },
+      "notes": "讲解\n先给出不同尺度的月面形态，再拆开看坑壁和中央峰。接下来，把视野扩大到盆地，讨论照片与测量各能回答什么。最后用已知的航天器撞击事件检验方法，并把它带进课堂。\n\n资料与口径\n内容组织参考 NASA 月球撞击坑专题与 LRO 教育资源。分组活动和评价方案为本课程设计。\nNASA Science, Moon Craters　https://science.nasa.gov/moon/lunar-craters/\nNASA, LRO Educator Resource Kit, p. 200　https://science.nasa.gov/wp-content/uploads/2024/01/lro-educator-resource-kit.pdf#page=200"
+    },
+    {
+      "page": 13,
+      "text": {
+        "7": "1.1",
+        "8": "月面形态识别",
+        "11": "从碗状凹坑到多环盆地",
+        "17": "观察坑缘辨认坑底",
+        "13": "从左到右依次是林奈坑、阿里斯塔克斯坑和东方海盆地。先沿外缘观察一圈，再到中心寻找隆起，最后比较内部有多少层环形结构。",
+        "23": "读图要点",
+        "27": {
+          "runs": [
+            "三幅影像的比例尺不同。",
+            "先记录形态，再查实际尺寸",
+            "，不要用画面中圆圈的大小推算直径。"
+          ]
+        }
+      },
+      "notes": "讲解\n左图轮廓接近圆形，中图坑内可以看到峰体和层层台阶，右图要在更大的区域内追踪多重环。三幅图来自不同地点，展示的是形态差异，并不代表同一个坑连续演化的三个阶段。\n\n资料与口径\n图 3-1 至 3-3 按左、中、右排列。类型与对象依照 NASA 的 Simple Craters、Complex Craters、Basins 三节。\n图 3-1　林奈坑。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/09/linne.png?w=1024\n图 3-2　阿里斯塔克斯坑的阶梯状内壁和中央峰。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/10/aristarchus-crater-lro-web-1.jpg?w=1024\n图 3-3　东方海盆地的多重环。NASA/GSFC/Arizona State University。原图 https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/2023/08/132_lro_orientale_1200.jpg?w=1200&h=1200&fit=clip\nNASA Science, Moon Craters　https://science.nasa.gov/moon/lunar-craters/\nNASA Science, Orientale Basin: An Explosive History　https://science.nasa.gov/moon/lunar-craters/the-explosive-history-of-orientale-basin/",
+      "images": {
+        "44": {
+          "file": "media/linne.png",
+          "fit": "cover",
+          "alt": "林奈坑。NASA/GSFC/Arizona State University"
+        },
+        "45": {
+          "file": "media/aristarchus.jpg",
+          "fit": "contain",
+          "alt": "阿里斯塔克斯坑的阶梯状内壁和中央峰。NASA/GSFC/Arizona State University"
+        },
+        "46": {
+          "file": "media/orientale.jpg",
+          "fit": "contain",
+          "alt": "东方海盆地的多重环。NASA/GSFC/Arizona State University"
+        }
+      }
+    },
+    {
+      "page": 11,
+      "text": {
+        "7": "1.2",
+        "8": "地貌分类依据",
+        "11": [
+          {
+            "runs": [
+              "月球上的简单坑多呈碗状，直径通常小于约",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "10 至 15 千米",
+              "。许多复杂坑的直径超过",
+              "15 千米",
+              "，可见台阶或中央峰。"
+            ]
+          },
+          {
+            "runs": [
+              "这些尺寸给出大致范围。分类时，还要核对",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "内壁和坑底的结构。"
+            ]
+          }
+        ]
+      },
+      "notes": "讲解\n表中各行是五个可观察的线索。底部的海恩坑全景尤其适合课堂练习。先让学生找到坑底中央长影的起点，再沿内壁向两侧追踪台阶。若某一处落在阴影里，应先记录无法判读。\n\n资料与口径\n表 4-1 按 NASA 形态分类整理。月球上的 10 至 15 千米为近似过渡尺度。下方海恩坑全景取原幅中部横向剖景，明暗同时受日照角度影响。\n图 4-1　海恩坑全景。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/10/hayn-crater-panorama.jpg?w=1024\nNASA Science, Moon Craters　https://science.nasa.gov/moon/lunar-craters/",
+      "images": {
+        "12": {
+          "file": "media/hayn.jpg",
+          "fit": "cover",
+          "alt": "海恩坑全景。NASA/GSFC/Arizona State University"
+        }
+      },
+      "tables": {
+        "10": [
+          [
+            "序号",
+            "观察位置",
+            "可见特征",
+            "典型对象",
+            "初步分类"
+          ],
+          [
+            "01",
+            "从坑缘往坑底看",
+            "碗状凹陷",
+            "林奈坑",
+            "简单坑"
+          ],
+          [
+            "02",
+            "沿着陡峭内壁观察",
+            "阶梯状",
+            "海恩坑",
+            "复杂坑"
+          ],
+          [
+            "03",
+            "沿坑底寻找凸起",
+            "中央峰",
+            "第谷坑",
+            "复杂坑"
+          ],
+          [
+            "04",
+            "追踪外围山脉",
+            "多重环",
+            "东方海",
+            "撞击盆地"
+          ],
+          [
+            "05",
+            "辨认低地中的平原",
+            "熔岩覆盖",
+            "酒海",
+            "月海平原"
+          ]
+        ]
+      }
+    },
+    {
+      "page": 9,
+      "text": {
+        "7": "2.1",
+        "8": "坑壁滑塌",
+        "22": [
+          "观察",
+          "布鲁诺坑"
+        ],
+        "18": "高速撞击挖出凹坑后，陡峭的坑壁可能失稳。成块岩体向坑内滑落，形成沿内壁分布的台阶。坑底还可能保留撞击熔体的痕迹。",
+        "16": {
+          "runs": [
+            "研究问题　",
+            "怎样从一张照片里区分坑壁滑塌和坑底熔体流动？"
+          ]
+        },
+        "71": "布鲁诺坑全貌",
+        "73": "低角度日照让一侧坑壁明亮，另一侧落入阴影。",
+        "81": {
+          "runs": [
+            "比较位置和纹理。",
+            "北侧坑壁可见台阶，坑底熔池中有旋涡。右图换到利希滕贝格 B 坑，观察熔体流过的沟槽。",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "85": "滑塌台阶",
+        "86": "熔池旋涡",
+        "96": "熔体流道",
+        "98": {
+          "runs": [
+            "成层的坡折提示",
+            "岩块滑移",
+            "。旋涡和沟槽则提示",
+            "熔体曾经流动。",
+            "",
+            ""
+          ]
+        }
+      },
+      "notes": "讲解\n左图是整座布鲁诺坑。右上第一张在北侧坑壁，第二张在坑底。第三张来自另一座撞击坑，目的是提供流动形态的对照。一次撞击可以留下不同过程的痕迹，所以先记录位置，随后再解释。\n\n资料与口径\n图 5-1、5-2、5-3 是布鲁诺坑的不同视图，图 5-4 是独立的利希滕贝格 B 坑案例。原图不是连续摄影。\n图 5-1　布鲁诺坑全貌。NASA/GSFC/Arizona State University。原图 https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/2023/09/bruno.jpg?w=2048&h=2048&fit=clip\n图 5-2　布鲁诺坑北侧的滑塌台阶。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/10/slump-terrace.png?w=1024\n图 5-3　布鲁诺坑底的熔体旋涡，M143947267LE。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/01/m143947267le.thumb_.png?w=600\n图 5-4　利希滕贝格 B 坑缘的熔体流道。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/10/lichtenberg-b-flow-channel.png?w=1000\nNASA Science, Moon Craters　https://science.nasa.gov/moon/lunar-craters/",
+      "images": {
+        "76": {
+          "file": "media/bruno.jpg",
+          "fit": "cover",
+          "alt": "布鲁诺坑全貌。NASA/GSFC/Arizona State University"
+        },
+        "5122": {
+          "file": "media/slump.png",
+          "fit": "cover",
+          "alt": "布鲁诺坑北侧的滑塌台阶。NASA/GSFC/Arizona State University"
+        },
+        "5124": {
+          "file": "media/whorl.png",
+          "fit": "cover",
+          "alt": "布鲁诺坑底的熔体旋涡，M143947267LE。NASA/GSFC/Arizona State University"
+        },
+        "5126": {
+          "file": "media/channel.png",
+          "fit": "cover",
+          "alt": "利希滕贝格 B 坑缘的熔体流道。NASA/GSFC/Arizona State University"
+        }
+      }
+    },
+    {
+      "page": 7,
+      "text": {
+        "7": "2.2",
+        "8": "中央峰的高度",
+        "11": {
+          "runs": [
+            "撞击后，坑底岩石回弹，形成第谷坑的中央峰。用同一个",
+            "坑底基准",
+            "比较峰顶和坑缘的高度，可以检验“最亮的山峰最高”这一猜想。"
+          ]
+        },
+        "13": [
+          "第谷坑",
+          "相对高度"
+        ],
+        "19": "两处高差的比较",
+        "22": "俯视与斜视",
+        "23": "中央峰顶高出坑底约 2 千米，坑缘高出坑底约 4.7 千米。",
+        "30": "左图可定位中央峰，右图可辨认山脊和阴影。阴影长度还取决于太阳高度。",
+        "17": "按两项高差估算，第谷坑的中央峰顶比坑缘低约 2.7 千米"
+      },
+      "notes": "讲解\n两根柱子从同一个零点起算。用四点七减二，得到约二点七千米。请注意斜视图的山峰轮廓，越突出的部分未必越高。还要知道相机视角、照明方向和高程参考面。\n\n资料与口径\n图表 6-A 的两项原始高度取自 NASA 第谷坑中央峰专题正文，量纲均为千米。图 6-1 为左右跨度约 130 千米的拼图，图 6-2 为 2011 年 6 月 10 日拍摄的斜视图。\n图 6-1　第谷坑俯视拼图。NASA/GSFC/Arizona State University。原图 https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/internal_resources/3375/565706main_wac_tycho_highphase.jpg?w=1300&h=1300&fit=clip\n图 6-2　第谷坑中央峰斜视图，M162350671LE。NASA/GSFC/Arizona State University。原图 https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/5/565736main_M162350671LE_full.jpg?w=2048&h=985&fit=clip\nNASA Science, Tycho Crater’s Central Peak on the Moon　https://science.nasa.gov/resource/tycho-craters-central-peak-on-the-moon/\nNASA Science, Moon Craters　https://science.nasa.gov/moon/lunar-craters/",
+      "images": {
+        "26": {
+          "file": "media/tycho-orbit.jpg",
+          "fit": "contain",
+          "alt": "第谷坑俯视拼图。NASA/GSFC/Arizona State University"
+        },
+        "32": {
+          "file": "media/tycho-peak.jpg",
+          "fit": "contain",
+          "alt": "第谷坑中央峰斜视图，M162350671LE。NASA/GSFC/Arizona State University"
+        }
+      },
+      "plots": {
+        "25": {
+          "kind": "bar",
+          "file": "data/第谷坑相对高度.csv",
+          "x_column": "地形位置",
+          "columns": [
+            "相对高度"
+          ],
+          "x_title": "地形位置",
+          "y_title": "高出坑底 (km)",
+          "y_bounds": [
+            0,
+            6
+          ],
+          "source": "NASA, Tycho Crater’s Central Peak on the Moon. Both heights refer to the crater floor. https://science.nasa.gov/resource/tycho-craters-central-peak-on-the-moon/"
+        }
+      }
+    },
+    {
+      "page": 10,
+      "text": {
+        "7": "3.1",
+        "8": "月背低地",
+        "12": "问题",
+        "16": "月球背面的亮暗分布能直接代表地势高低吗？",
+        "19": "方法",
+        "20": "比较月球背面的相机拼图和激光测高图，寻找南极-艾特肯盆地的低地。",
+        "26": "相机记录反射光，激光测高提供独立的地形证据",
+        "28": "月背",
+        "32": {
+          "runs": [
+            "月球背面分布着许多撞击坑，",
+            "",
+            "",
+            "大面积的暗色月海相对较少。"
+          ]
+        },
+        "34": [
+          "熔岩填充低地后能形成月海。",
+          {
+            "runs": [
+              "下图可见",
+              "东方海盆地的裂隙。"
+            ]
+          }
+        ],
+        "36": "东方海裂隙",
+        "37": "激光测高图",
+        "38": "蓝色区域对应低地"
+      },
+      "notes": "讲解\n左侧影像展示月球背面的整体外观。右图以南极-艾特肯盆地为中心，颜色表达地势高低。两者投影和覆盖范围不同，只适合做定性对照。下方裂隙来自另一个盆地，提供局部地形的例子。\n\n资料与口径\n图 7-1 为月球背面拼图，图 7-2 为东方海盆地局部，图 7-3 为 LRO 激光高度计 LOLA 的测高数据产品，未按颜色反推绝对高程。\n图 7-1　月球背面相机拼图。NASA/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2023/03/lunarfarsidelroc.png?w=768\n图 7-2　东方海盆地内部的裂隙。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/10/orientale-cracking.png?w=2048\n图 7-3　南极-艾特肯盆地的激光测高图。NASA/GSFC/MIT。原图 https://science.nasa.gov/wp-content/uploads/2024/01/20100409.jpg?w=600\nNASA Science, Why Study Moon Craters?　https://science.nasa.gov/moon/lunar-craters/why-study-craters/\nNASA SVS, Moon Phase and Libration, from the Other Side　https://science.nasa.gov/svs/moon-phase-and-libration-from-the-other-side/\nNASA, Moon Facts　https://science.nasa.gov/moon/facts/\nNASA Science, Moon Craters　https://science.nasa.gov/moon/lunar-craters/",
+      "images": {
+        "6146": {
+          "file": "media/farside.png",
+          "fit": "contain",
+          "alt": "月球背面相机拼图。NASA/Arizona State University"
+        },
+        "6150": {
+          "file": "media/fractures.png",
+          "fit": "cover",
+          "alt": "东方海盆地内部的裂隙。NASA/GSFC/Arizona State University"
+        },
+        "6148": {
+          "file": "media/south-pole-aitken.jpg",
+          "fit": "contain",
+          "alt": "南极-艾特肯盆地的激光测高图。NASA/GSFC/MIT"
+        }
+      }
+    },
+    {
+      "page": 7,
+      "text": {
+        "7": "3.2",
+        "8": "撞击盆地尺度",
+        "11": {
+          "runs": [
+            "判定盆地大小，先说明量到哪一圈。东方海盆地的",
+            "最外环东西跨度",
+            "约为 950 千米，远大于中央暗色平原的宽度。"
+          ]
+        },
+        "13": [
+          "盆地",
+          "边界选择"
+        ],
+        "19": "三座盆地的尺度",
+        "22": "不同的边界",
+        "23": "科罗廖夫盆地直径约 440 千米，酒海盆地约 860 千米。图中均为近似值。",
+        "30": "左图为科罗廖夫盆地，右图为酒海盆地。后者的熔岩覆盖区只占盆地的一部分。",
+        "17": "三座盆地都跨越数百千米，精确比较大小前需统一边界定义"
+      },
+      "notes": "讲解\n表面亮暗与盆地边界的区别，在这里尤其重要。东方海的数据取东西方向最外环的跨度，另外两个数字取公开资料标注的盆地直径。柱图展示数量级，不能据此精确推算三次撞击的能量比。\n\n资料与口径\n图表 8-A 的三个近似读数来自 NASA 撞击盆地专题。图 8-1 为月球轨道器 1 号影像，图 8-2 为月球勘测轨道器影像。\n图 8-1　月球轨道器 1 号拍摄的科罗廖夫盆地。NASA, Lunar Orbiter 1。原图 https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/2023/09/detail_lo1_m40.jpg?w=517&h=626&fit=clip\n图 8-2　酒海盆地。NASA, Lunar Reconnaissance Orbiter。原图 https://science.nasa.gov/wp-content/uploads/2024/10/mare-nectaris-lro.png?w=2048\nNASA Science, Moon Craters　https://science.nasa.gov/moon/lunar-craters/\nNASA Science, Orientale Basin: An Explosive History　https://science.nasa.gov/moon/lunar-craters/the-explosive-history-of-orientale-basin/",
+      "images": {
+        "26": {
+          "file": "media/korolev.jpg",
+          "fit": "contain",
+          "alt": "月球轨道器 1 号拍摄的科罗廖夫盆地。NASA, Lunar Orbiter 1"
+        },
+        "32": {
+          "file": "media/nectaris.png",
+          "fit": "contain",
+          "alt": "酒海盆地。NASA, Lunar Reconnaissance Orbiter"
+        }
+      },
+      "plots": {
+        "25": {
+          "kind": "bar",
+          "file": "data/撞击盆地尺度.csv",
+          "x_column": "盆地",
+          "columns": [
+            "水平跨度"
+          ],
+          "x_title": "盆地",
+          "y_title": "水平跨度 (km)",
+          "y_bounds": [
+            0,
+            1200
+          ],
+          "source": "NASA, Moon Craters. Korolev and Nectaris diameters, Orientale outer ring east–west span, in km. https://science.nasa.gov/moon/lunar-craters/"
+        }
+      }
+    },
+    {
+      "page": 4,
+      "text": {
+        "7": "3.3",
+        "8": "地形与重力图",
+        "12": "盆地边界",
+        "33": "01",
+        "35": "左下依次是科罗廖夫、酒海和东方海盆地的局部。",
+        "51": "02",
+        "52": {
+          "runs": [
+            "再看右下方的宽图，沿",
+            "云海低地",
+            "追踪残留坑缘。"
+          ]
+        },
+        "61": "03",
+        "62": {
+          "runs": [
+            "黑虚线",
+            "对应直径约 675 千米。"
+          ]
+        },
+        "66": "04",
+        "67": {
+          "runs": [
+            "按",
+            "灰虚线",
+            "估计约 690 千米。"
+          ]
+        },
+        "109": "辨认图例",
+        "115": {
+          "runs": [
+            "下方窄图叠加了",
+            "东方海",
+            "",
+            "",
+            "",
+            "",
+            "重力异常图。"
+          ]
+        },
+        "116": {
+          "runs": [
+            "红色处重力",
+            "较高",
+            "",
+            "，蓝色处重力",
+            "较低",
+            "。"
+          ]
+        },
+        "117": {
+          "runs": [
+            "宽图的彩色部分表示",
+            "地形",
+            "。"
+          ]
+        },
+        "71": {
+          "runs": [
+            "同样是红色，",
+            "重力异常图",
+            "",
+            "反映质量分布，",
+            "地形图",
+            "则显示高低起伏。"
+          ]
+        }
+      },
+      "notes": "讲解\n请先看右下方窄图。这是东方海的地形模型，右半边叠加了 GRAIL 探测到的重力异常。宽图换到云海，左半边的彩色代表地形，右半边是地形模型。两组虚线反映研究者对同一盆地边界的不同估计。图幅相邻并不代表它们可以叠合。\n\n资料与口径\n图 9-1 至 9-3 为不同盆地的局部，供形态参照。图 9-4 是东方海地形与重力数据的合成产品。图 9-5 为云海地形双图，黑色和灰色虚线对应直径约 675 和 690 千米的估计。\n图 9-1　月球轨道器 1 号拍摄的科罗廖夫盆地。NASA, Lunar Orbiter 1。原图 https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/2023/09/detail_lo1_m40.jpg?w=517&h=626&fit=clip\n图 9-2　酒海盆地。NASA, Lunar Reconnaissance Orbiter。原图 https://science.nasa.gov/wp-content/uploads/2024/10/mare-nectaris-lro.png?w=2048\n图 9-3　东方海盆地的多重环。NASA/GSFC/Arizona State University。原图 https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/2023/08/132_lro_orientale_1200.jpg?w=1200&h=1200&fit=clip\n图 9-4　东方海地形模型与 GRAIL 重力异常。NASA Scientific Visualization Studio。原图 https://science.nasa.gov/wp-content/uploads/2022/12/gravity-moon-map.jpg?w=1638\n图 9-5　云海盆地地形图与地形模型。NASA/GSFC/Arizona State University/DLR。原图 https://science.nasa.gov/wp-content/uploads/2024/10/nubium-basin.png?w=1875\nNASA Science, Moon Craters　https://science.nasa.gov/moon/lunar-craters/\nNASA Science, Orientale Basin: An Explosive History　https://science.nasa.gov/moon/lunar-craters/the-explosive-history-of-orientale-basin/",
+      "images": {
+        "111": {
+          "file": "media/korolev.jpg",
+          "fit": "cover",
+          "alt": "月球轨道器 1 号拍摄的科罗廖夫盆地。NASA, Lunar Orbiter 1"
+        },
+        "112": {
+          "file": "media/nectaris.png",
+          "fit": "cover",
+          "alt": "酒海盆地。NASA, Lunar Reconnaissance Orbiter"
+        },
+        "113": {
+          "file": "media/orientale.jpg",
+          "fit": "cover",
+          "alt": "东方海盆地的多重环。NASA/GSFC/Arizona State University"
+        },
+        "120": {
+          "file": "media/grail.jpg",
+          "fit": "contain",
+          "alt": "东方海地形模型与 GRAIL 重力异常。NASA Scientific Visualization Studio"
+        },
+        "70": {
+          "file": "media/nubium.png",
+          "fit": "contain",
+          "alt": "云海盆地地形图与地形模型。NASA/GSFC/Arizona State University/DLR"
+        }
+      }
+    },
+    {
+      "page": 9,
+      "text": {
+        "7": "4.1",
+        "8": "月岩样品",
+        "22": [
+          "比较",
+          "两类证据"
+        ],
+        "18": "轨道影像能分辨地表岩块和周围的裂隙，带回地球的岩石则能让研究者检查碎屑和基质。两类材料各自回答什么问题？",
+        "16": {
+          "runs": [
+            "课堂辨析　",
+            "能否把一块月岩直接归到照片中的某座撞击坑？"
+          ]
+        },
+        "71": "月岩样品 14306",
+        "73": "阿波罗 14 号带回的角砾岩中可见深浅不同的岩屑。",
+        "81": {
+          "runs": [
+            "用第谷坑举例。",
+            "左图是坑底中央峰，中图与右图分别从侧方和上方拍摄峰顶的巨石，显示岩块和周围的裂隙。",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "85": "中央峰",
+        "86": "峰顶巨石",
+        "96": "巨石俯视图",
+        "98": {
+          "runs": [
+            "把样品和具体地点联系起来，还要核对",
+            "采样位置",
+            "，并分析",
+            "岩石成分和形成时间。",
+            "",
+            ""
+          ]
+        }
+      },
+      "notes": "讲解\n样品 14306 是阿波罗 14 号带回的角砾岩。左侧照片中不同颜色的碎屑是直接观察，形成过程还需结合实验室分析判断。右侧是第谷坑的中央峰和巨石，岩块外观与地表纹理都不足以证明样品来自那座坑。\n\n资料与口径\n图 10-1 的样品编号和任务归属分别引自 NASA 影像资料和 NASA 技术报告。图 10-2 至 10-4 依次为第谷坑中央峰、峰顶巨石斜视和俯视图。没有证据把这块样品与右侧巨石联系起来。\n图 10-1　阿波罗 14 号月球角砾岩样品 14306。NASA。原图 https://science.nasa.gov/wp-content/uploads/2024/10/apollo-sample-14306.jpg?w=2048\n图 10-2　第谷坑中央峰斜视图，M162350671LE。NASA/GSFC/Arizona State University。原图 https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/5/565736main_M162350671LE_full.jpg?w=2048&h=985&fit=clip\n图 10-3　第谷坑峰顶巨石的斜视图。NASA/GSFC/Arizona State University。原图 https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/internal_resources/3374/565701main_tycho_cpeak_oblique.jpg?w=1000&h=1000&fit=clip\n图 10-4　第谷坑峰顶巨石的俯视图。NASA/GSFC/Arizona State University。原图 https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/internal_resources/3376/565703main_verticalv_boulder.jpg?w=1000&h=1000&fit=clip\nNASA, Apollo Sample 14306　https://science.nasa.gov/image-detail/apollo-sample-14306/\nNASA NTRS, Lithological Maps of Selected Apollo 14 Breccia Samples　https://ntrs.nasa.gov/citations/19780017080\nNASA Science, Moon Craters　https://science.nasa.gov/moon/lunar-craters/\nNASA Science, Tycho Crater’s Central Peak on the Moon　https://science.nasa.gov/resource/tycho-craters-central-peak-on-the-moon/",
+      "images": {
+        "76": {
+          "file": "media/apollo-14306.jpg",
+          "fit": "contain",
+          "alt": "阿波罗 14 号月球角砾岩样品 14306。NASA"
+        },
+        "5122": {
+          "file": "media/tycho-peak.jpg",
+          "fit": "cover",
+          "alt": "第谷坑中央峰斜视图，M162350671LE。NASA/GSFC/Arizona State University"
+        },
+        "5124": {
+          "file": "media/tycho-close.jpg",
+          "fit": "cover",
+          "alt": "第谷坑峰顶巨石的斜视图。NASA/GSFC/Arizona State University"
+        },
+        "5126": {
+          "file": "media/tycho-boulder.jpg",
+          "fit": "contain",
+          "alt": "第谷坑峰顶巨石的俯视图。NASA/GSFC/Arizona State University"
+        }
+      }
+    },
+    {
+      "page": 13,
+      "text": {
+        "7": "4.2",
+        "8": "新坑如何确认",
+        "11": "一次已知撞击提供了检验机会",
+        "17": "前后影像同址比较",
+        "13": "2014 年 4 月，LADEE 探测器按计划撞击月面。左图为探测器示意，中图是撞击前的月面。右图为撞击前后的影像比值图，显示了变化区。",
+        "23": "判读结果",
+        "27": {
+          "runs": [
+            "新坑直径",
+            "不足 3 米",
+            "。溅射物沿主要方向向西延伸约 200 至 300 米，沿反方向只延伸约 20 至 30 米。"
+          ]
+        }
+      },
+      "notes": "讲解\n左图是航天器示意，中图取自撞击前的月面影像。研究团队把同一位置两期影像配准，再逐像素计算比值。右图的比例尺为两百米，便于估计溅射物分布的范围。新坑非常小，不能把整个明暗变化区当作坑口。\n\n资料与口径\n2014 年 4 月 18 日，月球大气与尘埃环境探测器（LADEE）撞击月球背面。图 11-1 是航天器艺术示意。图 11-2、11-3 分别为撞击前影像及两期影像比值图，视野范围不同。溅射距离为沿主要方向的估计。\n图 11-1　LADEE 航天器艺术示意。NASA。原图 https://www.nasa.gov/wp-content/uploads/2015/02/acd13-0101-014_11_0.jpg?w=2048\n图 11-2　LADEE 撞击前的月面影像。NASA/GSFC/Arizona State University。原图 https://www.nasa.gov/wp-content/uploads/2015/02/ladee_before_0.jpg?w=673\n图 11-3　撞击区域的前后影像比值图。NASA/GSFC/Arizona State University。原图 https://www.nasa.gov/wp-content/uploads/2015/02/ladee_ratio_ano.png?w=1000\nNASA, LRO Spacecraft Captures Images of LADEE’s Impact Crater　https://www.nasa.gov/solar-system/nasas-lro-spacecraft-captures-images-of-ladees-impact-crater/",
+      "images": {
+        "44": {
+          "file": "media/ladee.jpg",
+          "fit": "cover",
+          "alt": "LADEE 航天器艺术示意。NASA"
+        },
+        "45": {
+          "file": "media/ladee-before.jpg",
+          "fit": "cover",
+          "alt": "LADEE 撞击前的月面影像。NASA/GSFC/Arizona State University"
+        },
+        "46": {
+          "file": "media/ladee-ratio.png",
+          "fit": "contain",
+          "alt": "撞击区域的前后影像比值图。NASA/GSFC/Arizona State University"
+        }
+      }
+    },
+    {
+      "page": 16,
+      "text": {
+        "7": "5.1",
+        "8": "分组判读任务",
+        "18": "遮住地名后，学生先从六幅局部影像中找出可辨认的特征",
+        "16": "小坑",
+        "52": "台阶",
+        "56": "坑缘",
+        "60": "熔池",
+        "64": "流道",
+        "68": "裂隙"
+      },
+      "notes": "讲解\n课堂拟先遮住标签，让两组学生分别写下每幅图片能直接看到的特征。第一幅和第三幅为两座不同的简单坑，图上看起来大小不同。学生需要说明比较直径前，为什么必须核对比例尺。最后揭示原图和编号，让学生根据影像出处修订答案。\n\n资料与口径\n图 12-1 至 12-6 为课堂局部判读材料，按从左至右编号。局部取景不能用于直接测量尺寸。图 12-7 是海恩坑的斜视参照图，与局部图对照，可辨识复杂坑中央峰和台阶。所列活动均为拟议教学设计。\n图 12-1　阿波罗 10 号拍摄的莫尔特克坑。NASA, Apollo 10。原图 https://science.nasa.gov/wp-content/uploads/2024/10/moltke-apollo-10.jpg?w=1015\n图 12-2　布鲁诺坑北侧的滑塌台阶。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/10/slump-terrace.png?w=1024\n图 12-3　利希滕贝格 B 坑全景。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/10/lichtenberg-b.png?w=934\n图 12-4　布鲁诺坑底的熔体旋涡，M143947267LE。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/01/m143947267le.thumb_.png?w=600\n图 12-5　利希滕贝格 B 坑缘的熔体流道。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/10/lichtenberg-b-flow-channel.png?w=1000\n图 12-6　东方海盆地内部的裂隙。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/10/orientale-cracking.png?w=2048\n图 12-7　海恩坑全景。NASA/GSFC/Arizona State University。原图 https://science.nasa.gov/wp-content/uploads/2024/10/hayn-crater-panorama.jpg?w=1024\nNASA Science, Moon Craters　https://science.nasa.gov/moon/lunar-craters/\nNASA Science, Tycho Crater’s Central Peak on the Moon　https://science.nasa.gov/resource/tycho-craters-central-peak-on-the-moon/\nNASA, LRO Educator Resource Kit, p. 200　https://science.nasa.gov/wp-content/uploads/2024/01/lro-educator-resource-kit.pdf#page=200",
+      "images": {
+        "76": {
+          "file": "media/moltke.jpg",
+          "fit": "cover",
+          "alt": "阿波罗 10 号拍摄的莫尔特克坑。NASA, Apollo 10"
+        },
+        "77": {
+          "file": "media/slump.png",
+          "fit": "cover",
+          "alt": "布鲁诺坑北侧的滑塌台阶。NASA/GSFC/Arizona State University"
+        },
+        "78": {
+          "file": "media/lichtenberg.png",
+          "fit": "cover",
+          "alt": "利希滕贝格 B 坑全景。NASA/GSFC/Arizona State University"
+        },
+        "79": {
+          "file": "media/whorl.png",
+          "fit": "cover",
+          "alt": "布鲁诺坑底的熔体旋涡，M143947267LE。NASA/GSFC/Arizona State University"
+        },
+        "80": {
+          "file": "media/channel.png",
+          "fit": "cover",
+          "alt": "利希滕贝格 B 坑缘的熔体流道。NASA/GSFC/Arizona State University"
+        },
+        "81": {
+          "file": "media/fractures.png",
+          "fit": "cover",
+          "alt": "东方海盆地内部的裂隙。NASA/GSFC/Arizona State University"
+        },
+        "82": {
+          "file": "media/hayn.jpg",
+          "fit": "cover",
+          "alt": "海恩坑全景。NASA/GSFC/Arizona State University"
+        }
+      },
+      "tables": {
+        "10": [
+          [
+            "课堂环节",
+            "提交材料"
+          ],
+          [
+            "两组独立判读",
+            "观察记录和草图"
+          ],
+          [
+            "核对拍摄条件",
+            "拍摄角度与图号"
+          ],
+          [
+            "交换推断依据",
+            "另一种可能解释"
+          ],
+          [
+            "对照原图修订",
+            "修改理由与疑问"
+          ]
+        ]
+      }
+    },
+    {
+      "page": 15,
+      "text": {
+        "7": "5.2",
+        "8": "研究能力评价",
+        "74": {
+          "runs": [
+            "答辩任务　",
+            "请学生给出一项可检验的月面地质解释。评分时，重点看他们能否区分",
+            "直接观察和机制推断",
+            "，并提出新的核查方法。",
+            "",
+            ""
+          ]
+        },
+        "70": "读图是否可靠",
+        "80": "计算能否复核",
+        "89": "推断边界",
+        "95": [
+          {
+            "runs": [
+              "标明",
+              "原图编号",
+              "",
+              "",
+              "和观察位置"
+            ]
+          },
+          {
+            "runs": [
+              "说明",
+              "光照方向",
+              "的影响"
+            ]
+          }
+        ],
+        "96": [
+          {
+            "runs": [
+              "注明",
+              "测量单位",
+              ""
+            ]
+          },
+          {
+            "runs": [
+              "统一",
+              "高度基准",
+              "",
+              "再求差",
+              ""
+            ]
+          },
+          "保留原始读数和出处"
+        ],
+        "97": [
+          {
+            "runs": [
+              "提出",
+              "一种其他解释"
+            ]
+          },
+          "说明如何区分两种解释"
+        ],
+        "16": [
+          {
+            "runs": [
+              "学生提交一张带注释的月面图和一份计算表，",
+              "同伴按图复核。"
+            ]
+          },
+          {
+            "runs": [
+              "若两组对同一处地形意见不同，",
+              "先查视角和比例尺，再讨论成因。"
+            ]
+          }
+        ]
+      },
+      "notes": "讲解\n例如，有人认为中央峰比坑缘高，可以请他标出测量基准，再查两项相对高度。若原有判断不成立，能够解释自己为何改变结论，也属于研究能力的一部分。评价方案尚未在班级中试行。\n\n资料与口径\n课堂任务和考核标准为本报告提出的方案，参考 NASA 月球教学材料中的撞击坑分类、相对年代和读图活动。\nNASA, LRO Educator Resource Kit, p. 200　https://science.nasa.gov/wp-content/uploads/2024/01/lro-educator-resource-kit.pdf#page=200\nNASA Science, Tycho Crater’s Central Peak on the Moon　https://science.nasa.gov/resource/tycho-craters-central-peak-on-the-moon/"
+    },
+    {
+      "page": 17,
+      "text": {
+        "11": [
+          "感谢各位老师",
+          "欢迎提问"
+        ],
+        "20": "行星地质学",
+        "23": "如果只能补充一项观测",
+        "24": "你会用它检验哪种解释？"
+      },
+      "notes": "讲解\n同样是月面影像，判读坑壁、测量高差和识别新坑需要不同的证据。请在这三个问题中任选一个，说说最希望补充哪种观测，以及它会怎样改变判断。\n\n资料与口径\n资料主要来自 NASA 月球科学专题及任务影像。图号、来源、数据口径与推断限制见对应页面备注。\nNASA Science, Moon Craters　https://science.nasa.gov/moon/lunar-craters/\nNASA Science, Tycho Crater’s Central Peak on the Moon　https://science.nasa.gov/resource/tycho-craters-central-peak-on-the-moon/\nNASA, LRO Spacecraft Captures Images of LADEE’s Impact Crater　https://www.nasa.gov/solar-system/nasas-lro-spacecraft-captures-images-of-ladees-impact-crater/"
+    }
+  ]
+}

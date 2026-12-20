@@ -1,4 +1,4 @@
-"""Public releases must ship the verified 73-page template and work in isolation."""
+"""The published bundle must include all four libraries, never the private source files."""
 import hashlib
 import json
 import os
@@ -27,7 +27,23 @@ class PublicPackageTests(unittest.TestCase):
             with ZipFile(archive) as z:
                 self.assertEqual(len(z.namelist()), len(set(z.namelist())))
                 template = PREFIX + 'assets/' + FILENAME
-                self.assertEqual([n for n in z.namelist() if n.lower().endswith('.pptx')], [template])
+                from style_library import EDITION_DIGESTS, STYLES, GALLERY
+                libraries = {PREFIX+'assets/editions/'+k+'.pptx':v for k,v in EDITION_DIGESTS.items()}
+                self.assertEqual({n for n in z.namelist() if n.lower().endswith('.pptx')}, {template, *libraries})
+                for name,expected in libraries.items():
+                    self.assertEqual(hashlib.sha256(z.read(name)).hexdigest(),expected)
+                for k in STYLES:
+                    self.assertIn(PREFIX+'assets/showcase/'+k+'/content.json',z.namelist())
+                encoded = z.read(PREFIX+GALLERY).decode()
+                styles = json.JSONDecoder().raw_decode(encoded.split('const data=',1)[1])[0]['styles']
+                self.assertEqual([s['id'] for s in styles], list(STYLES))
+                self.assertEqual([len(s['cards']) for s in styles], [20,17,59,73])
+                for style in styles:
+                    key = style['id']
+                    manifest = json.loads(z.read(PREFIX+'assets/showcase/'+key+'/content.json'))
+                    self.assertEqual([s['page'] for s in style['showcase']['slides']],
+                                     [s['page'] for s in manifest['slides']])
+                    self.assertIn('image',style['example'])
                 digest = hashlib.sha256()
                 with z.open(template) as data:
                     for chunk in iter(lambda: data.read(1 << 20), b''):
@@ -61,6 +77,8 @@ class PublicPackageTests(unittest.TestCase):
                                            'PPT_BLUE_TEMPLATE': '', 'BLUEWHITE_TEMPLATE': ''})
 
             self.assertEqual(len(run('scripts/blueprint.py', 'list').splitlines()), 73)
+            self.assertEqual(run('scripts/blueprint.py','styles').count('就绪'),4)
+            self.assertEqual(run('scripts/check_install.py','--full').count('通过 '),4)
             run('scripts/finish.py','assets/room-curve.json','-o','out/curves.pptx','--no-render')
             result=json.loads((root/'out/curves-review/report.json').read_text(encoding='utf-8'))
             self.assertEqual([s['template_page'] for s in result['pages']],[21,41])
@@ -80,6 +98,11 @@ class PublicPackageTests(unittest.TestCase):
             self.assertEqual(len(Presentation(root / 'out/starter.pptx').slides), 7)
             self.assertEqual(len(list((root / 'out/images').glob('*.prompt.md'))), 4)
             run('scripts/lint.py', '--input', 'out/starter.pptx')
+
+    def test_public_package_rejects_unreviewed_gallery(self):
+        with tempfile.TemporaryDirectory() as tmp, patch('pack_skill.PUBLIC_GALLERY_SHA256','invalid'):
+            with self.assertRaisesRegex(ValueError, '选择器与发布版不符'):
+                pack(Path(tmp) / 'public.zip',public=True)
 
     def test_public_package_rejects_explicit_template(self):
         with tempfile.TemporaryDirectory() as tmp:

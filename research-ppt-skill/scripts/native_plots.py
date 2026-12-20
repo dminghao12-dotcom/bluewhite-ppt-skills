@@ -2,11 +2,12 @@
 
 from copy import deepcopy
 from io import BytesIO
-from math import ceil, floor, isfinite, log10
+from math import ceil, floor, isfinite, isclose, log10
 
 from lxml import etree as ET
 from template_package import NS, A, C, P, R, _bytes
 from template_slots import frame, weighted
+from style_library import DEFAULT, STYLES
 
 # Only content frames with a verified plot area. P41 captions overlay the image's bottom.
 SLOTS = {
@@ -17,6 +18,14 @@ SLOTS = {
     32: (26, 42),
     41: (27, 30, 33),
     48: (8,),
+}
+STYLE_SLOTS = {
+    DEFAULT: SLOTS,
+    'project': {10:(40,), 11:(52,)},
+    'scholar': {7:(25,), 9:(76,), 10:(6148,), 13:(44,45,46)},
+    'journal': {13:(7,), 14:(6,), 15:(23,), 16:(15,), 17:(13,11), 21:(10,12),
+                23:(12,23), 27:(8,6), 44:(16,), 45:(15,), 46:(5,7,9), 48:(11,18,20),
+                50:(4,9), 52:(20,)},
 }
 INK = "18395F"
 COLORS = ("164690", "CD5525", "008572", "7447A5")
@@ -94,16 +103,49 @@ def _scale(values, ticks, bar=False, horizontal=False, bounds=None):
         raise ValueError("坐标跨度超出可用精度，请换算单位")
     order = 10.0 ** floor(log10(raw))
     unit = next(n * order for n in (1, 2, 2.5, 5, 10) if raw / order <= n + 1e-12)
-    if not bounds:
-        if not horizontal:
-            pad = 0.10 * (high - low) if bar else 0.04 * (high - low)
-            low -= pad if low or not bar else 0
-            high += pad if high or not bar else 0
-        if not horizontal:
-            low = floor(low / unit + 1e-9) * unit
-            high = ceil(high / unit - 1e-9) * unit
+    if horizontal:
+        # Keep end points visible. A short, regularly sampled series should label
+        # actual samples (e.g. 26, 30, 34, 38), not unrelated interpolated values.
+        xs = sorted(set(values)) if len(values)<=8 else []
+        if 2 <= len(xs) <= ticks+1 and all(isclose(b-a, xs[1]-xs[0], rel_tol=1e-9)
+                                             for a,b in zip(xs,xs[1:])):
+            unit = (high-low)/(len(xs)-1)
+        elif xs and all(float(x).is_integer() for x in xs):
+            # Irregular counts (1,4,8,16,32 heads) need a numeric scale, not fractional counts.
+            if low > 0 and high >= 4*low and any(high % n == 0 for n in range(ticks,2,-1)):
+                low = 0
+                unit = high/next(n for n in range(ticks,2,-1) if high % n == 0)
+            else:
+                unit = max(1,ceil(unit))
+                low, high = floor(low/unit)*unit, ceil(high/unit)*unit
+        else:
+            # Prefer a whole unit and the original plotting limits; favour more labels on ties.
+            integers = all(float(x).is_integer() for x in values)
+            steps = [(high-low)/k for k in range(ticks,1,-1)]
+            if integers:
+                unit = max(1,ceil(unit))
+                if (high-low)/unit<3 and ticks>=4:
+                    unit = max(1,ceil(unit/2))
+            for digits in range(1 if integers else 4):
+                choice = next((x for x in steps if isclose(x,round(x,digits),rel_tol=1e-9)),None)
+                if choice is not None:
+                    unit = choice
+                    break
+    elif not bounds:
+        pad = 0.10 * (high - low) if bar else 0.04 * (high - low)
+        low -= pad if low or not bar else 0
+        high += pad if high or not bar else 0
+        low = floor(low / unit + 1e-9) * unit
+        high = ceil(high / unit - 1e-9) * unit
     else:
-        unit = (high - low) / ticks
+        # Avoid repeating thirds on small panels with ordinary, fixed limits.
+        # Prefer the shortest exact labels, then the interval count closest to the target.
+        def score(count):
+            step = (high-low)/count
+            digits = next((d for d in range(7) if abs(step-round(step,d)) < step*1e-7), 7)
+            return digits, abs(count-ticks), -count
+        intervals = min(range(3,6), key=score)
+        unit = (high-low)/intervals
     decimals = next(
         (d for d in range(7) if all(abs(v - round(v, d)) < unit * 1e-7 for v in (unit, low))),
         None,
@@ -170,9 +212,9 @@ def _marker(parent, index, color):
     _a(_a(sp, "ln"), "noFill")
 
 
-def chart_xml(data, width, height):
+def chart_xml(data, width, height, style=DEFAULT):
     bar = data.kind == "bar"
-    small = width < 4.7 or height < 2.6
+    small = width < 4.7 or height < 2.5
     pt = 10.5 if small else 12
     if bar and (
         len(data.x) * max(weighted(k) + 0.6 for k in data.x) * pt > (width - 0.78) * 72
@@ -276,10 +318,20 @@ def chart_xml(data, width, height):
     book = _c(root, "externalData")
     book.set(f"{{{R}}}id", "rId1")
     _c(book, "autoUpdate", 0)
+    if style != DEFAULT:
+        for color in root.iter(f'{{{A}}}srgbClr'):
+            if color.get('val') == COLORS[0]:
+                color.set('val', STYLES[style]['color'])
+            elif style == 'scholar' and color.get('val') == COLORS[1]:
+                color.set('val','225C99')
+        if style == 'scholar':
+            for node in root.iter():
+                if node.get('typeface') == FACE:
+                    node.set('typeface','思源黑体 CN Medium')
     return _bytes(root)
 
 
-def workbook(data):
+def workbook(data, style=DEFAULT):
     from openpyxl import Workbook
     from openpyxl.styles import Font
     from openpyxl.utils import get_column_letter
@@ -292,7 +344,7 @@ def workbook(data):
     for i, name in enumerate(data.names, 1):
         c = sheet.cell(1, i, name)
         c.data_type = "s"
-        c.font = Font(name=FACE, size=11, b=True, color="164690")
+        c.font = Font(name="思源黑体 CN Medium" if style=="scholar" else FACE, size=11, b=True, color=STYLES[style]["color"])
         sheet.column_dimensions[get_column_letter(i)].width = max(16, len(name) * 2 + 4)
     for i, row in enumerate(zip(*data.columns), 2):
         for j, v in enumerate(row, 1):
@@ -310,9 +362,9 @@ def workbook(data):
     return b.getvalue()
 
 
-def make_frame(sh, page, sid, rid):
+def make_frame(sh, page, sid, rid, style=DEFAULT):
     """Retain the source's object ID, position in the shape tree and local transform."""
-    if sid not in SLOTS.get(page, ()):
+    if sid not in STYLE_SLOTS[style].get(page, ()):
         raise ValueError(f"原页 {page} 的 #{sid} 不适合作图，请用 inspect 查询可用图框")
     xf = sh.find("p:spPr/a:xfrm", NS)
     if xf is None:
@@ -324,21 +376,25 @@ def make_frame(sh, page, sid, rid):
     ET.SubElement(nv, f"{{{P}}}nvPr")
     trans = deepcopy(xf)
     trans.tag = f"{{{P}}}xfrm"
-    if page == 41:
+    if style == DEFAULT and page == 41:
         # Caption bands start at 5.53 inches. Keep the entire x axis visible above them.
         h = trans.find("a:ext", NS)
         h.set("cy", str(round(5.47 * 914400) - int(trans.find("a:off", NS).get("y"))))
+    if style == 'journal' and page in (21,27):
+        # Original image frames meet the blue border. An editable X-axis needs a margin.
+        extent = trans.find("a:ext", NS)
+        extent.set("cy",str(int(extent.get("cy"))-round(0.14*914400)))
     f.append(trans)
     payload = _a(_a(f, "graphic"), "graphicData", uri=C)
     ET.SubElement(payload, f"{{{C}}}chart", nsmap={"c": C, "r": R}).set(f"{{{R}}}id", rid)
     return f
 
 
-def replace_frame(shape, n, sid, rid):
-    chart = make_frame(shape, n, sid, rid)
+def replace_frame(shape, n, sid, rid, style=DEFAULT):
+    chart = make_frame(shape, n, sid, rid, style)
     parent = shape.getparent()
     parent.replace(shape, chart)
-    if n == 19 and sid == 31:
+    if style == DEFAULT and n == 19 and sid == 31:
         # The process arrow belongs to the original illustration. Leaving it
         # across real data would look like a threshold or trend.
         arrow = parent.find("p:sp/p:nvSpPr/p:cNvPr[@id='32']", NS)
@@ -347,8 +403,8 @@ def replace_frame(shape, n, sid, rid):
     return chart
 
 
-def attach(page, n, sid, shape, data):
+def attach(page, n, sid, shape, data, style=DEFAULT):
     rid = page.reserve_plot()
-    plot = replace_frame(shape, n, sid, rid)
+    plot = replace_frame(shape, n, sid, rid, style)
     _, _, w, h = frame(plot)
-    page.plot_parts[rid] = (chart_xml(data, w, h), workbook(data))
+    page.plot_parts[rid] = (chart_xml(data, w, h, style), workbook(data, style))

@@ -4,7 +4,6 @@
 """
 import argparse
 from io import BytesIO
-import json
 import math
 import posixpath
 from pathlib import Path
@@ -12,10 +11,11 @@ import sys
 from zipfile import ZipFile
 
 from lxml import etree as ET
-from blueprint import INDEX, template_path, density
+from blueprint import density
+from style_library import DEFAULT, STYLES_INDEX, job_style, template_path, open_deck, load_job
 from native_plots import replace_frame, chart_xml
 from plot_data import resolve_plots
-from template_slots import frame
+from template_slots import frame, seed_empty_cell
 from template_package import NS, R, TemplatePackage
 from template_slots import activate, file_bytes, objects, picture_fill, paragraph_text, paragraphs, EMBED
 
@@ -49,8 +49,18 @@ def _styles(root, replaced):
 
 def _matches(body, data):
     pp = paragraphs(body)
+    if not pp:
+        return data in ('',None)
     values = data if isinstance(data, list) else data.split('\n') if isinstance(data, str) else [data]
-    return [paragraph_text(p) for p in pp] == [v if isinstance(v, str) else ''.join(v['runs']) for v in values]
+    if len(pp) != len(values):
+        return False
+    for p, v in zip(pp, values):
+        if isinstance(v, str):
+            if paragraph_text(p) != v:
+                return False
+        elif not isinstance(v, dict) or [t.text or '' for t in p.findall('a:r/a:t', NS)] != v.get('runs'):
+            return False
+    return True
 
 
 def _check_chart(package, chart_path, data):
@@ -80,10 +90,10 @@ def _check_chart(package, chart_path, data):
     return True
 
 
-def _verify_plot(package, name, plot, box, seen):
+def _verify_plot(package, name, plot, box, seen, style=DEFAULT):
     """Check the expected XML, references, editable data and per-chart workbook ownership."""
     import openpyxl
-    if name in seen or package.read(name) != chart_xml(plot, *box[2:]):
+    if name in seen or package.read(name) != chart_xml(plot, *box[2:], style=style):
         return False
     target = links(package, name).get('rId1')
     if not target or target in seen or not target.endswith('.xlsx'):
@@ -116,14 +126,17 @@ def _verify_plot(package, name, plot, box, seen):
 
 
 def check(spec_path, out, template, pdf=None):
-    spec = json.loads(spec_path.read_text(encoding='utf-8-sig'))
-    original = TemplatePackage(template)
+    spec = load_job(spec_path)
+    style = job_style(spec)
+    catalog = STYLES_INDEX[style]
+    template = template_path(template,style)
+    original = open_deck(template,style,spec.get('logo'),spec_path.parent)
     deck = TemplatePackage(out)
     count = len(spec['slides'])
     if count != len(deck._order):
         raise ValueError(f'清单 {count} 页，成稿 {len(deck._order)} 页')
     if pdf is not None:
-        import fitz
+        import pymupdf as fitz
         with fitz.open(pdf) as doc:
             if len(doc) != count:
                 raise ValueError('PDF 页数与成稿不一致')
@@ -136,6 +149,7 @@ def check(spec_path, out, template, pdf=None):
             n = job['page']
             label = f"第{index}页（模板 P{n}）"
             before = original.add_slide(n).root
+            a = density(before, catalog[n]['ignore'])
             if 'active' in job:
                 activate(before, job['active'])
             after = deck.add_slide(index).root
@@ -143,7 +157,7 @@ def check(spec_path, out, template, pdf=None):
             rels = links(package, path)
             src = links(source, original._order[n-1])
             expected = next(k for k in src.values() if k.startswith('ppt/slideLayouts/'))
-            if expected not in rels.values() or ET.tostring(ET.fromstring(package.read(expected)), method='c14n') != ET.tostring(ET.fromstring(source.read(expected)), method='c14n'):
+            if expected not in rels.values() or ET.tostring(ET.fromstring(package.read(expected)), method='c14n') != ET.tostring(ET.fromstring(original._parts[expected]), method='c14n'):
                 problems.append(label+' 版式变化')
             slots = objects(after)
             source_slots = objects(before)
@@ -156,8 +170,8 @@ def check(spec_path, out, template, pdf=None):
                 sh = source_slots['images'].get(key)
                 if sh is None:
                     sh = source_slots['charts'][key]
-                expected = replace_frame(sh,n,key,rid)
-                if not _verify_plot(package,rels[rid],plot,frame(expected),seen_parts):
+                expected = replace_frame(sh,n,key,rid,style)
+                if not _verify_plot(package,rels[rid],plot,frame(expected),seen_parts,style):
                     problems.append(f'{label} 科研图 #{sid} 的坐标轴、显示数据或独立工作簿与来源不符')
             for key in slots:
                 total[key] += len(slots[key])
@@ -176,8 +190,12 @@ def check(spec_path, out, template, pdf=None):
                 if not _check_chart(package, rels[ref.get(f'{{{R}}}id')], data):
                     problems.append(f'{label} 图表 #{sid} 与工作簿或输入值不一致')
             for sid, rows in job.get('tables', {}).items():
+                orig_rows = source_slots['tables'][int(sid)].findall('.//a:tbl/a:tr', NS)
                 tr = slots['tables'][int(sid)].findall('.//a:tbl/a:tr', NS)
                 for i, row in enumerate(rows):
+                    for src, item in zip(orig_rows[i].findall('a:tc/a:txBody', NS),row):
+                        if item not in ('',None) and not paragraphs(src):
+                            seed_empty_cell(src)
                     cells = tr[i].findall('a:tc/a:txBody', NS)
                     if len(cells) != len(row) or any(not _matches(cells[j], value) for j,value in enumerate(row)):
                         problems.append(f'{label} 表格 #{sid} 第{i+1}行不符')
@@ -187,15 +205,15 @@ def check(spec_path, out, template, pdf=None):
                 text = '\n'.join(paragraph_text(p) for p in note.findall('.//p:txBody/a:p', NS)) if part else ''
                 if text.strip() != job['notes'].strip():
                     problems.append(label+' 讲稿不一致')
-            a, b = [density(x, INDEX[n]['ignore']) for x in (before, after)]
-            print(f'{label} 字宽 {b}/{a}，内容图位 {len(INDEX[n]["pictures"])}')
+            b = density(after, catalog[n]['ignore'])
+            print(f'{label} 字宽 {b}/{a}，内容图位 {len(catalog[n]["pictures"])}')
             if _styles(before, job.get('images', {})) != _styles(after, job.get('images', {})):
                 problems.append(label+' 形状、位置、分组或文字样式与原稿不一致')
     if problems:
         raise ValueError('\n'.join(problems))
     if pdf is not None:
         from review_deck import review, show
-        report = review(out,template,pdf)
+        report = review(out,template,pdf,style,spec,spec_path.parent)
         show(report)
         if any(item['level']=='error' for item in report['findings']):
             raise ValueError('该 PDF 存在文字、坐标或内容问题，请对照渲染图检查。')
@@ -211,6 +229,6 @@ if __name__ == '__main__':
     cli.add_argument('--pdf', type=Path)
     args = cli.parse_args()
     try:
-        check(args.content.resolve(), args.pptx, template_path(args.template), args.pdf)
+        check(args.content.resolve(), args.pptx, args.template, args.pdf)
     except (OSError, ValueError, KeyError, StopIteration) as e:
         sys.exit(f'检查未通过：{e}')

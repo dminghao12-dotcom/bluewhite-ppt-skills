@@ -1,8 +1,34 @@
 # 科研 PPT
 
-**给材料就能开始。** 一份技能共用 73 页学术蓝原模板。助手逐页判断要讲什么、有哪些图和数据，再选合适的原页。无需选择类型或页序。
+同一个技能有四种科研风格。可以直接说“用组会蓝精读这篇论文”“用结题蓝对照任务书”或“用学者红讲代表作”。未指定时由助手结合材料和听众选择。原学术蓝清单可以继续用。
 
-[下载完整技能](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-ppt-skill-v3.2.0.zip) · [打开 8 页可编辑样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-example.pptx) · [下载原模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/academic-blue-73.pptx)
+[下载四风格科研包 v3.3.1](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip) · [安装帮助](INSTALL.md) · [查看全部成稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.3.1)
+
+## 四种风格
+
+完整科研包包含 169 个可选原页。解压后双击 `四种风格版式选择器.html`，选中一种风格，点“看样稿”查看整套内容。可以使用键盘左右键翻页、单独加入某一页，或点“沿用整套页序”。已有选择时会追加，导出的是待填清单。四种风格各有自己的清单。
+
+切换风格后可点“对比同题单页”，对照四种版式如何呈现同一份室温数据。
+
+| 风格 | 原页号 | 适合的内容 | 可运行的教学示例 |
+| --- | --- | --- | --- |
+| 结题蓝 | 1–20 | 任务与考核、经费表、成果证明 | [核对表](assets/room-project.json) |
+| 学者红 | 1–17 | 个人贡献、项目经历、团队计划 | [验证计划](assets/room-scholar.json) |
+| 组会蓝 | 2–60 | 论文摘要、双图精读、方法与局限 | [全程和局部](assets/room-journal.json) |
+| 学术蓝 | 1–73 | 研究进展、技术路线、数据分析 | [原版曲线](assets/room-curve.json) |
+
+[风格与组件](references/style-guide.md) 列出了各套版式的常用字体、字号、字色、信息量和图文组合。三个新增模板使用已移除个人示例资料的版本。学术蓝继续使用 73 页原模板。
+
+## 四份完整样稿
+
+点击题目查看生成清单。每份清单所在目录包含配套图件和数据，具体适用范围见 [样稿来源](references/sample-sources.md)。
+
+| 风格与题目 | 篇幅 | 下载 |
+| --- | --- | --- |
+| [结题蓝 · 园区光伏与储能调度](assets/showcase/project/content.json) | 15 页 | [PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.pdf) · [逐页讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.docx) |
+| [学者红 · 月球撞击坑形态与成因](assets/showcase/scholar/content.json) | 14 页 | [PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-scholar.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-scholar.pdf) · [逐页讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-scholar.docx) |
+| [组会蓝 · 自注意力如何处理序列](assets/showcase/journal/content.json) | 16 页 | [PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-journal.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-journal.pdf) · [逐页讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-journal.docx) |
+| [学术蓝 · 城市热浪下的住宅降温策略](assets/showcase/academic/content.json) | 15 页 | [PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-academic.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-academic.pdf) · [逐页讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-academic.docx) |
 
 ## 直接使用
 
@@ -16,11 +42,11 @@
 
 ## 看清实验曲线中的局部变化
 
-把 CSV、Excel 或带有原生图表的 PPTX 交给助手。告诉它要核对的时段或异常。7 种原版式中的 11 个位置支持可编辑折线图、散点图和柱图。全程图和放大图在生成时共用数据源，成稿中各有独立工作簿。后续改数据时应从源文件重新生成，确保两图同步。
+把 CSV、Excel 或带有原生图表的 PPTX 交给助手。告诉它要核对的时段或异常。四套风格共 42 个图位支持可编辑折线图、散点图和柱图。全程图和放大图在生成时共用数据源，成稿中各有独立工作簿。后续改数据时应从源文件重新生成，确保两图同步。
 
 [下载两页可编辑示例](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-charts.pptx) · [查看填表示例](assets/room-curve.json) · [图表和原始数据](references/research-plots.md)
 
-## 挑选版式
+## 原版学术蓝选页
 
 想自己指定部分页面时，双击 [73页版式选择器.html](73页版式选择器.html)。可搜索“三图对照”“技术路线”“原生表格”，按每页配图数筛选。选好后导出清单交给助手。直接告诉助手“第 3 页用模板第 31 页”也可以。
 
@@ -34,15 +60,17 @@
 在本目录安装依赖后即可运行。下面的示例先按素材筛选原页，再从已有内容生成成稿。输出文件请使用新名字。
 
 ```bash
-python scripts/blueprint.py list --plots 2
-python scripts/finish.py assets/room-curve.json -o out/curves.pptx --notes
+python scripts/check_install.py --full --render
+python scripts/blueprint.py styles
+python scripts/blueprint.py list --style 组会蓝 --plots 2
+python scripts/finish.py assets/showcase/project/content.json -o out/project.pptx --notes
 ```
 
-查看 `out/curves-review/compare.html`，逐页核对原模板、渲染结果和脚本提示。缺少渲染器时可追加 `--no-render` 只检查结构。检查其他已做好的稿件用 `python scripts/review_deck.py 旧稿.pptx --pdf 预览.pdf`。
+查看 `out/project-review/compare.html`，逐页核对原模板、渲染结果和脚本提示。缺少渲染器时可追加 `--no-render` 只检查结构。检查其他已做好的稿件用 `python scripts/review_deck.py 旧稿.pptx --pdf 预览.pdf`。
 
 [森林水文示例](assets/forest-study.json) 展示如何说明假设、观测与限制。[读图练习](assets/reading-practice.json) 演示如何核对原始读数和图上的降幅。所有示例共用同一套规则。
 
-如需重新生成选择器，把内置原件导出为完整的 `原模板.pdf` 后运行 `python scripts/blueprint_gallery.py 原模板.pdf -o out/版式选择器.html`。
+四风格选择器的重建办法见 [安装说明](INSTALL.md)。单独重建学术蓝选择器时，把学术蓝原件导出为完整的 `原模板.pdf` 后运行 `python scripts/blueprint_gallery.py 原模板.pdf -o out/版式选择器.html`。
 
 ## 无需原件的试用稿
 

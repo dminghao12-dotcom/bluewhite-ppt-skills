@@ -77,29 +77,52 @@ def frame(shape):
     return tuple(n / EMU for n in (x, y, w, h))
 
 
-def run_details(p):
-    out = []
-    for r in p.findall('a:r', NS):
-        text = r.findtext('a:t', '', NS)
-        pr = r.find('a:rPr', NS)
-        if pr is None:
-            pr = ET.Element('rPr')
+def run_details(p, palette=None):
+    """Read direct and inherited text styles. Keep their XML unchanged for authoring."""
+    result = []
+    body = p.getparent()
+    level = int(p.find('a:pPr', NS).get('lvl', '0')) + 1 if p.find('a:pPr', NS) is not None else 1
+    defaults = [p.find('a:pPr/a:defRPr', NS),
+                body.find(f'a:lstStyle/a:lvl{level}pPr/a:defRPr', NS),
+                body.find('a:lstStyle/a:defPPr/a:defRPr', NS)]
+    line = 1
+    for r in p:
+        if r.tag == f'{{{A}}}br':
+            line += 1
+        if r.tag != f'{{{A}}}r':
+            continue
+        props = [pr for pr in [r.find('a:rPr',NS), *defaults] if pr is not None]
+
         def prop(key, default=None):
-            v = pr.get(key)
-            if v is None:
-                default_run = p.find('a:pPr/a:defRPr', NS)
-                if default_run is not None:
-                    v = default_run.get(key)
-            return default if v is None else v
-        raw = pr.find('a:solidFill/*', NS)
-        token = raw.get('val') if raw is not None else None
-        fmt = {'text': text, 'pt': int(prop('sz'))/100 if prop('sz') else None,
-               'bold': prop('b'), 'color': PALETTE.get(token, token)}
+            return next((pr.get(key) for pr in props if key in pr.attrib), default)
+
+        def element(path):
+            return next((el for pr in props for el in pr.findall(path, NS)), None)
+
+        color = element('a:solidFill/*')
+        if color is None:
+            color = body.getparent().find('p:style/a:fontRef/*', NS)
+        token = color.get('val') if color is not None else 'tx1'
+        colors = palette or PALETTE
+        fmt = dict(text=r.findtext('a:t', '', NS), pt=int(prop('sz',1800))/100,
+                   bold=prop('b','0'), color=colors.get(token, token), line=line)
+        highlight = element('a:highlight/*')
+        if highlight is not None:
+            fmt['highlight'] = colors.get(highlight.get('val'),highlight.get('val'))
+        if color is not None and len(color):
+            fmt['transforms'] = [{ET.QName(c).localname:c.get('val')} for c in color]
         for face in ('ea', 'latin'):
-            el = pr.find('a:'+face, NS)
+            el = element('a:'+face)
             fmt[face] = el.get('typeface') if el is not None else None
-        out.append(fmt)
-    return out
+        result.append(fmt)
+    return result
+
+
+def text_plan(p, palette=None):
+    group = run_details(p, palette)
+    attrs = {(r['color'], r['bold'], r['pt'], r['ea'], r['line'], r.get('highlight'), str(r.get('transforms')))
+             for r in group if r['text'].strip()}
+    return {'runs':['' for _ in group]} if len(attrs)>1 else ''
 
 
 def _distribute(parts, new):
@@ -140,7 +163,7 @@ def set_text(body, value, where, warnings):
     for i, (p, v) in enumerate(zip(pp, values), 1):
         nodes = p.findall('a:r/a:t', NS)
         orig = [t.text or '' for t in nodes]
-        if isinstance(v, dict) and isinstance(v.get('runs'), list):
+        if isinstance(v, dict) and set(v)=={'runs'} and isinstance(v.get('runs'), list):
             parts = v['runs']
             if len(parts) != len(orig):
                 raise ValueError(f'{where} 第{i}段应提供 {len(orig)} 个 runs')
@@ -167,7 +190,29 @@ def set_table(shape, rows, where, warnings):
         if not isinstance(vals, list) or len(vals) != len(row):
             raise ValueError(f'{where} 第{i}行应有 {len(row)} 列')
         for j, (cell, value) in enumerate(zip(row, vals), 1):
-            set_text(cell.find('a:txBody', NS), value, f'{where} 单元格{i},{j}', warnings)
+            body = cell.find('a:txBody', NS)
+            if not paragraphs(body):
+                if value in ('', None):
+                    continue
+                if cell.get('hMerge') in ('1','true') or cell.get('vMerge') in ('1','true'):
+                    raise ValueError(f'{where} 合并单元格{i},{j}应留空，仅填写左上角')
+                seed_empty_cell(body)
+            set_text(body, value, f'{where} 单元格{i},{j}', warnings)
+
+
+def seed_empty_cell(body):
+    # An empty budget entry has an endParaRPr rather than a run. Inherit its exact style.
+    p = body.find('a:p', NS)
+    end = p.find('a:endParaRPr', NS)
+    r = ET.Element(f'{{{A}}}r')
+    if end is not None:
+        run_style = deepcopy(end)
+        run_style.tag = f'{{{A}}}rPr'
+        r.append(run_style)
+        end.addprevious(r)
+    else:
+        p.append(r)
+    ET.SubElement(r, f'{{{A}}}t').text = '0.00'
 
 
 def file_bytes(path, base):
@@ -189,9 +234,13 @@ def picture_fill(shape):
     return fill if fill is not None else shape.find('p:spPr/a:blipFill', NS)
 
 
-def set_image(page, shape, spec, base):
+def set_image(page, shape, spec, base, reserve_bottom=0):
     if isinstance(spec, str):
         spec = {'file':spec}
+    if not isinstance(spec,dict) or not spec.get('file'):
+        raise ValueError(f'图片 #{shape[0][0].get("id")} 请填写 PNG 或 JPEG 的 file 路径')
+    if set(spec)-{'file','fit','alt'} or not isinstance(spec.get('alt',''),str):
+        raise ValueError('图片仅支持 file、fit 和文字说明 alt')
     fit = spec.get('fit', 'contain')
     if fit not in ('cover', 'contain'):
         raise ValueError('图片 fit 应为 contain（完整）或 cover（居中裁切）')
@@ -220,6 +269,14 @@ def set_image(page, shape, spec, base):
     offset = -amount / (1-amount) if shape_fill else amount
     for key in sides:
         attr.set(key, str(round(offset*50000)))
+    if reserve_bottom and fit=='contain' and not shape_fill:
+        # The paper's original image extended through the blue rule. Fit new content
+        # in the visible portion without changing the picture object or hiding evidence.
+        ih = min(w/ratio,h-reserve_bottom)
+        iw = ih*ratio
+        dx,dy = (w-iw)/2,(h-reserve_bottom-ih)/2
+        for key,gap in [('l',dx/iw),('r',dx/iw),('t',dy/ih),('b',(dy+reserve_bottom)/ih)]:
+            crop.set(key,str(round(-100000*gap)))
     nv = shape[0].find('p:cNvPr', NS)
     nv.attrib.pop('descr', None)
     nv.attrib.pop('title', None)

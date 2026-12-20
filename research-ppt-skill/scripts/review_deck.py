@@ -11,9 +11,9 @@ from itertools import groupby
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
-from blueprint import template_path
+from style_library import DEFAULT, STYLES_INDEX, style_id, template_path, open_deck
 from lxml import etree as ET
-from native_plots import SLOTS
+from native_plots import STYLE_SLOTS
 from template_package import NS, R, TemplatePackage, _rels, _target, _xml
 from template_slots import frame
 
@@ -37,32 +37,36 @@ def _signature(root):
     return out
 
 
-def _catalog(template):
-    doc = TemplatePackage(template)
+def _catalog(template,style=DEFAULT,logo=None,base=None):
+    doc = open_deck(template,style,logo,base)
     result = {}
-    for n in range(1, len(doc._order) + 1):
+    for n in STYLES_INDEX[style]:
         root = doc.add_slide(n).root
         result[n] = _signature(root)
     return result
 
 
-def _match(sig, catalog):
+def _match(sig, catalog, style=DEFAULT, preferred=None):
     # Include converted chart positions, even when no generation manifest exists.
     charts = {sid for sid, kind, box in sig if kind == "graphicFrame"}
-    for page, source in catalog.items():
+    # The five red agenda states share geometry. Prefer the specified page only if it matches.
+    for page in sorted(catalog, key=lambda n: n != preferred):
+        source = catalog[page]
         if source == sig:
             return page
-        converted = charts & set(SLOTS.get(page, ()))
+        converted = charts & set(STYLE_SLOTS[style].get(page, ()))
         if not converted:
             continue
         expected = set()
         for sid, kind, box in source:
-            if page == 19 and sid == 32 and 31 in converted:
+            if style == DEFAULT and page == 19 and sid == 32 and 31 in converted:
                 continue
             if sid in converted:
                 kind = "graphicFrame"
-                if page == 41:
+                if style == DEFAULT and page == 41:
                     box = (*box[:3], round(5.47 - box[1], 2))
+                if style == 'journal' and page in (21,27):
+                    box = (*box[:3], round(box[3] - 0.14, 2))
             expected.add((sid, kind, box))
         if sig == expected:
             return page
@@ -236,6 +240,13 @@ def _pdf_issues(page, root):
         for s in line["spans"]
         if s["text"].strip()
     ]
+    # Look for a unit beginning the next rendered line of the same paragraph.
+    for block in blocks:
+        lines = [''.join(s['text'] for s in line['spans']).strip() for line in block.get('lines',[])]
+        if any(re.search(r'\d$',a) and re.match(r'^(℃|°[CF]|%|％|kWh|kW|MPa|MW|mm|km)(?![A-Za-z])',b)
+               for a,b in zip(lines,lines[1:])):
+            add('split_unit','warning','数字与单位可能分行，请看预览并改用不换行空格或精简句子。')
+            break
     for sid, message in _overflow(page, root, blocks):
         add("text_overflow", "error", f"文字框 #{sid} {message}")
     rows = defaultdict(list)
@@ -273,9 +284,10 @@ def _pdf_issues(page, root):
     return findings
 
 
-def review(path, template, pdf=None):
+def review(path, template, pdf=None, style=DEFAULT, job=None, base=None):
     doc = TemplatePackage(path)
-    catalog = _catalog(template)
+    logo = (job or {}).get('logo')
+    catalog = _catalog(template,style,logo,base)
     pages, footers = [], defaultdict(list)
     findings = []
 
@@ -284,7 +296,7 @@ def review(path, template, pdf=None):
 
     rendered = None
     if pdf is not None:
-        import fitz
+        import pymupdf as fitz
 
         rendered = fitz.open(pdf)
     try:
@@ -293,7 +305,8 @@ def review(path, template, pdf=None):
         for i in range(1, len(doc._order) + 1):
             slide = doc.add_slide(i)
             shapes = _shapes(slide.root)
-            original = _match(_signature(slide.root), catalog)
+            preferred = job['slides'][i-1]['page'] if job else None
+            original = _match(_signature(slide.root), catalog, style, preferred)
             banner = _footer(shapes)
             if banner:
                 footers[banner].append(i)
@@ -364,7 +377,7 @@ def review(path, template, pdf=None):
                 [r["slide"] for r in rows],
                 f"连续使用 P{n}。同口径对比可保留，否则考虑换成主图、局部放大或分步方法页。",
             )
-    return dict(pages=pages, findings=findings, pdf_checked=pdf is not None)
+    return dict(style=style, pages=pages, findings=findings, pdf_checked=pdf is not None)
 
 
 def show(report):
@@ -384,10 +397,12 @@ if __name__ == "__main__":
     cli.add_argument("deck", type=Path)
     cli.add_argument("--pdf", type=Path)
     cli.add_argument("--template", type=Path)
+    cli.add_argument("--style", default=DEFAULT)
     cli.add_argument("-o", "--out", type=Path)
     args = cli.parse_args()
     try:
-        result = review(args.deck, template_path(args.template), args.pdf)
+        style = style_id(args.style)
+        result = review(args.deck, template_path(args.template,style), args.pdf, style)
         show(result)
         if args.out:
             args.out.parent.mkdir(parents=True, exist_ok=True)

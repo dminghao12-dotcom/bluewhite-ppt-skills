@@ -316,7 +316,7 @@ class _Writer:
                 self._common(_target(PRES, rel))
             else:
                 rels.remove(rel)
-        for tag in ('notesMasterIdLst', 'custShowLst'):
+        for tag in ('notesMasterIdLst', 'handoutMasterIdLst', 'custDataLst', 'custShowLst'):
             for el in root.findall('p:' + tag, NS):
                 _drop(el)
         # Sections refer to old slide IDs, whereas alignment guides still apply.
@@ -359,6 +359,11 @@ class _Writer:
         for entry in list(self.types):
             if entry.get('PartName'):
                 self.types.remove(entry)
+        # Several source decks have no jpg or xlsx parts until the first replacement.
+        for ext, kind in [('jpg','image/jpeg'), ('png','image/png')]:
+            if any(p.endswith('.'+ext) for p in self.output) and not any(
+                    e.get('Extension') == ext for e in self.types):
+                ET.SubElement(self.types, f'{{{CT}}}Default', Extension=ext, ContentType=kind)
         for name in sorted(self.output):
             if name in self.overrides:
                 ET.SubElement(self.types, f'{{{CT}}}Override', PartName='/' + name, ContentType=self.overrides[name])

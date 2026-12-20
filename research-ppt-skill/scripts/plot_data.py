@@ -122,7 +122,7 @@ def _tabular(path, spec):
             rows = [list(row) for row in sheet.values]
         finally:
             book.close()
-    if len(rows) < 2:
+    if len(rows) < 2 or not rows[0]:
         raise ValueError("数据表需要首行列名和至少一行数据")
     header = rows[0]
     xname = spec.get("x_column", header[0])
@@ -194,7 +194,8 @@ def read_plot(spec, base):
     if kind == "bar":
         if "window" in spec:
             raise ValueError("柱图请直接提供所需分类")
-        if any(not isinstance(n, (int, float, str)) or isinstance(n, bool) for n in x):
+        if any(not isinstance(n, (int, float, str)) or isinstance(n, bool)
+               or isinstance(n,float) and not isfinite(n) for n in x):
             raise ValueError("分类标签有缺失")
         x = [_text(str(n), "分类名") for n in x]
         if len(set(x)) != len(x):

@@ -1,48 +1,67 @@
 ![BlueWhite PPT Skills · 蓝白 PPT 模板](docs/images/bluewhite.svg)
 
 <p align="center">
-  把论文或工作记录做成可编辑的 PPT<br>
-  <a href="#科研汇报">科研汇报</a>　·　<a href="#工作汇报">工作汇报</a>　·　<a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-ppt-skill-v3.2.0.zip">科研包 ZIP</a>
-</p>
-
-<a name="先试跑一份样稿"></a>
-<h3 align="center">《城市热浪下的住宅降温策略》</h3>
-
-<p align="center">
-  <a href="docs/images/bluewhite-heat-all.jpg"><strong>预览 15 页样稿</strong></a> &nbsp;·&nbsp; <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-heatwave.pptx"><strong>下载 PPTX</strong></a> &nbsp;·&nbsp; <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-heatwave.pdf">下载 PDF</a>
-</p>
-
-[![《城市热浪下的住宅降温策略》完整 15 页科研样稿，按从左到右、从上到下的顺序排列，点击放大](docs/images/bluewhite-heat-all.jpg)](docs/images/bluewhite-heat-all.jpg)
-
-<p align="center">
-  <sub>15 种版式，7 张可编辑图表，附逐页讲稿。<br>16 幅插图由 AI 生成，数据来自教学模拟。</sub>
+  把论文、项目材料或工作记录做成可编辑的 PPT<br>
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip"><strong>下载四风格科研包</strong></a>　·　<a href="#科研汇报">科研汇报</a>　·　<a href="#工作汇报">工作汇报</a>　·　<a href="research-ppt-skill/INSTALL.md">安装帮助</a>
 </p>
 
 ## 快速开始
 
-把材料和提示词发给能读写文件、运行命令的 AI 助手（如 Codex）。
+把材料和下面的提示词发给能读写文件、运行命令的 AI 助手（如 Codex）。也可以先下载科研包，解压后将整个 `research-ppt-skill` 文件夹交给助手。
 
 ### 科研汇报
 
-适合组会、开题、答辩和论文精读。可附论文、实验图和原始数据。
+一个技能包含 **4 种风格、169 个版式**。下方展示 4 份完整样稿，共 60 页。可以指定风格，也可以让助手按材料选页。解压后双击 `四种风格版式选择器.html`，可离线翻看样稿、挑选单页或沿用整套页序。
 
 ```text
 请安装这个仓库里的 research-ppt-skill
 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
 
-用附件做一份 10 分钟的组会 PPT。
+用组会蓝把附件中的论文做成一份 10 分钟的组会 PPT。
 讲清研究问题、关键证据和局限，附逐页讲稿。
 ```
 
-[73 页科研模板](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/academic-blue-73.pptx) · [安装帮助](research-ppt-skill/INSTALL.md) · [使用说明](research-ppt-skill/README.md)
+[使用说明](research-ppt-skill/README.md) · [字体、配色和选页建议](research-ppt-skill/references/style-guide.md) · [样稿数据与图片来源](research-ppt-skill/references/sample-sources.md)
+
+<a name="先试跑一份样稿"></a>
+
+#### 结题蓝 · 园区光伏与储能调度（15 页）
+
+任务分工、考核指标、经费明细和交付证据。光伏与储能数据均为教学模拟。
+
+[下载可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.pptx) · [查看 PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.pdf) · [下载 Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.docx)
+
+[![结题蓝《园区光伏与储能调度》完整 15 页，按从左到右、从上到下的顺序排列，点击放大](docs/images/bluewhite-project-all.jpg)](docs/images/bluewhite-project-all.jpg)
+
+#### 学者红 · 月球撞击坑形态与成因（14 页）
+
+从月表全景到坑壁细节，结合 NASA 公开影像与高程数据，判断中央峰是否比坑缘高。
+
+[下载可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-scholar.pptx) · [查看 PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-scholar.pdf) · [下载 Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-scholar.docx)
+
+[![学者红《月球撞击坑形态与成因》完整 14 页，按从左到右、从上到下的顺序排列，点击放大](docs/images/bluewhite-scholar-all.jpg)](docs/images/bluewhite-scholar-all.jpg)
+
+#### 组会蓝 · 自注意力如何处理序列（16 页）
+
+精读《Attention Is All You Need》，对照原论文的模型图、计算量和翻译实验。
+
+[下载可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-journal.pptx) · [查看 PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-journal.pdf) · [下载 Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-journal.docx)
+
+[![组会蓝《自注意力如何处理序列》完整 16 页，按从左到右、从上到下的顺序排列，点击放大](docs/images/bluewhite-journal-all.jpg)](docs/images/bluewhite-journal-all.jpg)
+
+#### 学术蓝 · 城市热浪下的住宅降温策略（15 页）
+
+对照遮阳、通风与室温曲线，放大关键时段。采用教学模拟数据和 16 幅 AI 插图。
+
+[下载可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-academic.pptx) · [查看 PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-academic.pdf) · [下载 Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-academic.docx)
+
+[![学术蓝《城市热浪下的住宅降温策略》完整 15 页，按从左到右、从上到下的顺序排列，点击放大](docs/images/bluewhite-heat-all.jpg)](docs/images/bluewhite-heat-all.jpg)
 
 <details>
-<summary>更多科研样稿与安装说明</summary>
+<summary>更多学术蓝示例</summary>
 
 - 西向教室的外遮阳设计　[看精选页](docs/images/blueprint-preview.jpg) · [下载 8 页 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-example.pptx)
 - 室温曲线与局部放大　[看图表](docs/images/room-curve.png) · [下载 2 页 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-charts.pptx)
-
-科研技能包已含 73 页模板。解压后，把 `research-ppt-skill` 文件夹和材料一起交给助手即可。
 
 </details>
 

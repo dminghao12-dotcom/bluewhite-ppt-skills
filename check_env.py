@@ -120,7 +120,31 @@ def check_template():
             digest.update(chunk)
     if digest.hexdigest() != "4261388ae1e11631e37dbc4d814b20ecfac7cfe39cbadcf58d79ce111c415837":
         return False, "原件指纹不匹配，请检查模板路径设置或从完整科研包恢复 73 页原件"
-    return True, "73 页模板原件匹配"
+    return True, "学术蓝 73 页模板原件匹配"
+
+
+def check_research_libraries():
+    # Use the same fingerprint checks as the builder after dependencies are ready.
+    scripts = ROOT / "research-ppt-skill" / "scripts"
+    sys.path.insert(0, str(scripts))
+    try:
+        from style_library import DEFAULT, STYLES, STYLES_INDEX, template_path
+        ready = True
+        for key, info in STYLES.items():
+            if key == DEFAULT:
+                continue
+            try:
+                template_path(style=key)
+                print(f"   ✓ {info['name']} {len(STYLES_INDEX[key])} 页模板匹配")
+            except (ValueError, OSError) as err:
+                ready = False
+                print(f"   ! {info['name']} {err}")
+        return ready
+    except (ImportError, ValueError, OSError) as err:
+        print(f"   ! 请检查科研包是否完整，{err}")
+        return False
+    finally:
+        sys.path.pop(0)
 
 
 def main():
@@ -171,7 +195,9 @@ def main():
     template_ok, msg = check_template()
     print(f"   {'✓' if template_ok else '!'} {msg}")
     research = all(py_pkgs[k] for k in ("python-pptx", "Pillow", "lxml", "python-docx", "pymupdf", "openpyxl"))
-    if not research:
+    if research:
+        template_ok = check_research_libraries() and template_ok
+    else:
         print("   ! 请运行 python -m pip install -r research-ppt-skill/requirements.txt")
     print("   科研 PPT", "✓ 就绪" if research and template_ok else "请补齐上述条件")
     print("   原版工作汇报", "✓ 可生成" if py_pkgs["lxml"] else "请安装 lxml")

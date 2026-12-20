@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
-import fitz
+import pymupdf as fitz
 import openpyxl
 from lxml import etree as ET
 
