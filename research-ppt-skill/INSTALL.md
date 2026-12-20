@@ -1,12 +1,14 @@
 # 安装科研 PPT 技能
 
-[下载四风格科研包 v3.3.1](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip) · [下载四套成稿与讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.3.1)
+[轻量包 · 6.1 MB](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-lite-v3.3.1.zip) · [完整包 · 133 MB](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip) · [下载四套成稿与讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.3.1)
 
 解压后保留整个 `research-ppt-skill` 目录，把它和材料一起交给能运行命令的助手。源码与科研包均已内置四套模板。只想看版式时，双击 `四种风格版式选择器.html` 即可离线浏览，无需安装 Python。
 
 ```text
 请读 SKILL.md，配置依赖，用我的材料制作一份可编辑的科研 PPT。
 ```
+
+**日常制稿推荐轻量包。** 四种风格、169 个版式、60 页样稿缩略图和四份短例均可离线使用。轻量包压缩了内置图片，自己的图件按原文件嵌入。需要高清原页或整套样稿源文件时，再下载完整包。两个版本请分别解压。
 
 ## 安装后验证
 
@@ -15,10 +17,10 @@
 ```bash
 python -m pip install -r requirements.txt
 python scripts/check_install.py
-python scripts/check_install.py --full --render
+python scripts/check_install.py --render
 ```
 
-最后一条命令会试跑四套完整样稿，可加 `--style 学者红` 只查一套。需要保留成品时，运行对应的 `finish.py`。用英文标识 project、scholar、journal 或 academic 替换下面路径中的 journal。
+最后一条命令会试跑四份短例。完整包和源码可以使用 `python scripts/check_install.py --full --render` 试跑四套整稿。可加 `--style 学者红` 只查一套。需要保留成品时，运行对应的 `finish.py`。用英文标识 project、scholar、journal 或 academic 替换下面路径中的 journal。
 
 ```bash
 python scripts/finish.py assets/showcase/journal/content.json -o out/journal.pptx --notes
@@ -28,7 +30,7 @@ python scripts/finish.py assets/showcase/journal/content.json -o out/journal.ppt
 
 ## 查看版式与示例
 
-学术蓝原件位于 `assets/学术风ppt模板-蓝色.pptx`。结题蓝、学者红和组会蓝分别使用 `assets/editions/` 下的 `project.pptx`、`scholar.pptx`、`journal.pptx`。新增版式保留配图位置，已移除示例人物、证书和校徽。生成时用自己的图件和资料填入。组会蓝的可选页码沿用原稿 P2–60，P1 为说明。
+学术蓝模板位于 `assets/学术风ppt模板-蓝色.pptx`。结题蓝、学者红和组会蓝分别使用 `assets/editions/` 下的 `project.pptx`、`scholar.pptx`、`journal.pptx`。新增版式保留配图位置，已移除示例人物、证书和校徽。生成时用自己的图件和资料填入。组会蓝的可选页码沿用原稿 P2–60，P1 为说明。
 
 下面的命令检查模板是否就绪，列出能容纳两幅数据图的组会蓝版式，再生成一份短例。若要保留自己修改过的内容，请给输出换一个名字。
 
@@ -65,7 +67,7 @@ python scripts/finish.py assets/room-journal.json -o out/short.pptx
 python scripts/blueprint.py inspect 3,5,15 --template "assets/学术风ppt模板-蓝色.pptx" -o out/slots.json
 ```
 
-73 页原件的 SHA-256 为 `4261388ae1e11631e37dbc4d814b20ecfac7cfe39cbadcf58d79ce111c415837`。另存或修改会影响指纹。校徽和署名通过 [内容清单](references/blueprint-input.md) 更换。
+完整包内 73 页原件的 SHA-256 为 `4261388ae1e11631e37dbc4d814b20ecfac7cfe39cbadcf58d79ce111c415837`。另存或修改会影响指纹。校徽和署名通过 [内容清单](references/blueprint-input.md) 更换。
 
 ## 字体与预览
 
@@ -74,3 +76,17 @@ python scripts/blueprint.py inspect 3,5,15 --template "assets/学术风ppt模板
 - 模板引用的微软雅黑、思源宋体 CN Heavy 和思源黑体 CN Medium、Bold、Heavy 等字体未内嵌。字体替换可能改变换行，演示前请在目标设备逐页确认标题、图注和表格。
 
 生成新稿时默认移除原母版校徽。替换示例署名、图片和数据后，再核对素材来源与授权范围。
+
+<details>
+<summary>维护者如何打包和复测轻量版</summary>
+
+在完整仓库的 `research-ppt-skill` 目录运行。打包时需要 Node.js 和可供 `require("sharp")` 加载的 sharp。使用发布好的技能包无需安装 Node.js。以下为 macOS 和 Linux 示例。
+
+```bash
+python scripts/pack_lite.py -o out/lite.zip
+BLUEWHITE_TEST_LITE_ZIP=out/lite.zip python -m unittest discover -s tests -v
+```
+
+测试会在独立目录解压，按四套模板逐页核对选页清单，再试跑四份短例。发布前请另外检查渲染结果和离线选择器。
+
+</details>

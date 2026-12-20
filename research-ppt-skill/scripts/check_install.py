@@ -54,7 +54,7 @@ def main():
             if args.full:
                 source = ROOT/'assets'/'showcase'/key/'content.json'
                 if not source.is_file():
-                    raise ValueError('未安装整套样稿，去掉 --full 可运行内置短例')
+                    raise ValueError('本包未附整稿素材，去掉 --full 可运行四份短例。如需完整复现请使用完整包')
             else:
                 source = ROOT/'assets'/('room-curve.json' if key==DEFAULT else f'room-{key}.json')
             job = load_job(source)

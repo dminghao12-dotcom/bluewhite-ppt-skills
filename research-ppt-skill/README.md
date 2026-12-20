@@ -2,11 +2,11 @@
 
 同一个技能有四种科研风格。可以直接说“用组会蓝精读这篇论文”“用结题蓝对照任务书”或“用学者红讲代表作”。未指定时由助手结合材料和听众选择。原学术蓝清单可以继续用。
 
-[下载四风格科研包 v3.3.1](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip) · [安装帮助](INSTALL.md) · [查看全部成稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.3.1)
+[轻量包 · 6.1 MB](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-lite-v3.3.1.zip) · [完整包 · 133 MB](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip) · [安装帮助](INSTALL.md) · [查看全部成稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.3.1)
 
 ## 四种风格
 
-完整科研包包含 169 个可选原页。解压后双击 `四种风格版式选择器.html`，选中一种风格，点“看样稿”查看整套内容。可以使用键盘左右键翻页、单独加入某一页，或点“沿用整套页序”。已有选择时会追加，导出的是待填清单。四种风格各有自己的清单。
+两个包均有 169 个可选版式。日常制稿推荐 [轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-lite-v3.3.1.zip)，保留离线缩略图、四份短例、可编辑图表和原生排版。仓库与完整包另含高清预览和整套样稿素材。解压后双击 `四种风格版式选择器.html`，选中一种风格，点“看样稿”查看整套内容。可以使用键盘左右键翻页、单独加入某一页，或点“沿用整套页序”。已有选择时会追加，导出的是待填清单。四种风格各有自己的清单。
 
 切换风格后可点“对比同题单页”，对照四种版式如何呈现同一份室温数据。
 
@@ -17,7 +17,7 @@
 | 组会蓝 | 2–60 | 论文摘要、双图精读、方法与局限 | [全程和局部](assets/room-journal.json) |
 | 学术蓝 | 1–73 | 研究进展、技术路线、数据分析 | [原版曲线](assets/room-curve.json) |
 
-[风格与组件](references/style-guide.md) 列出了各套版式的常用字体、字号、字色、信息量和图文组合。三个新增模板使用已移除个人示例资料的版本。学术蓝继续使用 73 页原模板。
+[风格与组件](references/style-guide.md) 列出了各套版式的常用字体、字号、字色、信息量和图文组合。三个新增模板使用已移除个人示例资料的版本。学术蓝沿用 73 页原版式。
 
 ## 四份完整样稿
 
@@ -48,7 +48,7 @@
 
 ## 原版学术蓝选页
 
-想自己指定部分页面时，双击 [73页版式选择器.html](73页版式选择器.html)。可搜索“三图对照”“技术路线”“原生表格”，按每页配图数筛选。选好后导出清单交给助手。直接告诉助手“第 3 页用模板第 31 页”也可以。
+使用轻量包时，在四种风格选择器内切换到学术蓝。完整包也可以双击 [73页版式选择器.html](73页版式选择器.html)。可搜索“三图对照”“技术路线”“原生表格”，按每页配图数筛选。选好后导出清单交给助手。直接告诉助手“第 3 页用模板第 31 页”也可以。
 
 版式可以任意组合。只用一页讲三种状态时选 31。需要解释方法时接 15。有九项分类数据和原始记录，再考虑 48 和 69。对应图文见 [教室采光示例](assets/shading-defense.json)。示例采用 AI 插图和教学假设值。
 
@@ -57,10 +57,10 @@
 <details>
 <summary>命令行与其他示例</summary>
 
-在本目录安装依赖后即可运行。下面的示例先按素材筛选原页，再从已有内容生成成稿。输出文件请使用新名字。
+以下命令适用于完整包与源码，轻量包请参考 [轻量包说明](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/blob/v3.3.1/research-ppt-skill/LITE.md)。下面的示例先按素材筛选原页，再从已有内容生成成稿。输出文件请使用新名字。
 
 ```bash
-python scripts/check_install.py --full --render
+python scripts/check_install.py --render
 python scripts/blueprint.py styles
 python scripts/blueprint.py list --style 组会蓝 --plots 2
 python scripts/finish.py assets/showcase/project/content.json -o out/project.pptx --notes

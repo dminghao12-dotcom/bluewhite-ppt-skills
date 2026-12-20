@@ -79,6 +79,8 @@ def all_styles(out, pdf_dir=None, examples=None, showcase=None, existing=None):
     if existing:
         previous = existing.read_text(encoding='utf-8')
         reusable = {s['id']:s for s in json.JSONDecoder().raw_decode(previous.split('const data=',1)[1])[0]['styles']}
+        if any(c.get('mime') == 'image/webp' for s in reusable.values() for c in s['cards']):
+            raise ValueError('重建原页时请去掉 --existing，或使用完整包中的高清预览')
     library = []
     for key,meta in STYLES.items():
         if key in reusable:
@@ -91,7 +93,7 @@ def all_styles(out, pdf_dir=None, examples=None, showcase=None, existing=None):
                 card.update(STYLES_INDEX[key][n],plan=scaffold(deck.add_slide(n).root,n,key),
                             plotSlots=STYLE_SLOTS[key].get(n,()))
             del deck
-        elif key == DEFAULT:
+        elif key == DEFAULT and (ASSETS.parent/'73页版式选择器.html').exists():
             old = (ASSETS.parent/'73页版式选择器.html').read_text(encoding='utf-8')
             cards = json.JSONDecoder().raw_decode(old.split('const data=',1)[1])[0]['cards']
             # The legacy single-style selector may predate changes to split runs.

@@ -20,7 +20,7 @@ from template_slots import ASSETS
 def compare(folder, report, template=None):
     """Keep the review separate from audience files. Reuse reference previews embedded offline."""
     style = report.get('style', DEFAULT)
-    if style == DEFAULT:
+    if style == DEFAULT and (ASSETS.parent / "73页版式选择器.html").is_file():
         gallery = (ASSETS.parent / "73页版式选择器.html").read_text(encoding="utf-8")
         cards = json.JSONDecoder().raw_decode(gallery.split("const data=", 1)[1])[0]["cards"]
     elif (ASSETS.parent / GALLERY).exists():
@@ -44,7 +44,8 @@ img{width:100%;background:white;display:block}p{margin:.3em 0}li{color:#7d4016}
             i, n = row["slide"], row["page"]
             card = by_page[n]
             f.write(f"<h2>{STYLES[style]['name']} 原页 {n}　{escape(card['name'])}　／　成稿 {i}</h2>")
-            f.write(f"""<figure><img loading="lazy" alt="原页 {n}" src="data:image/jpeg;base64,{card["image"]}">
+            mime = 'image/webp' if card.get('mime')=='image/webp' else 'image/jpeg'
+            f.write(f"""<figure><img loading="lazy" alt="原页 {n}" src="data:{mime};base64,{card["image"]}">
 <a href="slide-{i:02d}.png"><img loading="lazy" src="slide-{i:02d}.png" alt="成稿 {i}"></a></figure>""")
             f.write(f"<p>正文折算字宽　原文 {row['original']}　成稿 {row['actual']}</p>")
             warnings = row["messages"] + [a["message"] for a in report["findings"] if i in a["pages"]]

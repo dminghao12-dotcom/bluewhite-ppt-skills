@@ -12,6 +12,7 @@ from template_slots import ASSETS, EMBED, file_bytes
 
 DEFAULT = 'academic'
 GALLERY = '四种风格版式选择器.html'
+LITE_DIGESTS = {}
 STYLES = {
     'project': dict(name='结题蓝', aliases=['项目蓝','重点项目结题答辩','项目结题蓝'], color='034A90',
         description='按任务和考核指标对照合同、进展与交付结果。',
@@ -104,7 +105,7 @@ def template_path(path=None, style=DEFAULT):
     with tpl.open('rb') as f:
         for chunk in iter(lambda: f.read(1 << 20), b''):
             digest.update(chunk)
-    if digest.hexdigest() not in (cfg['digest'], EDITION_DIGESTS.get(style)):
+    if digest.hexdigest() not in (cfg['digest'], EDITION_DIGESTS.get(style), LITE_DIGESTS.get(style)):
         raise ValueError(f"{cfg['name']}原件指纹不匹配。请核对风格，或从完整技能包恢复 {options[0].name}。")
     return tpl.resolve()
 

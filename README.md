@@ -2,24 +2,26 @@
 
 <p align="center">
   把论文、项目材料或工作记录做成可编辑的 PPT<br>
-  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip"><strong>下载四风格科研包</strong></a>　·　<a href="#科研汇报">科研汇报</a>　·　<a href="#工作汇报">工作汇报</a>　·　<a href="research-ppt-skill/INSTALL.md">安装帮助</a>
+  <a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-lite-v3.3.1.zip"><strong>下载轻量科研包 · 6.1 MB</strong></a>　·　<a href="#科研汇报">科研汇报</a>　·　<a href="#工作汇报">工作汇报</a>　·　<a href="research-ppt-skill/INSTALL.md">安装帮助</a>
 </p>
 
 ## 快速开始
 
-把材料和下面的提示词发给能读写文件、运行命令的 AI 助手（如 Codex）。也可以先下载科研包，解压后将整个 `research-ppt-skill` 文件夹交给助手。
+把材料和下面的提示词发给能读写文件、运行命令的 AI 助手（如 Codex）。也可以先下载轻量包，解压后将整个 `research-ppt-skill` 文件夹交给助手。
 
 ### 科研汇报
 
 一个技能包含 **4 种风格、169 个版式**。下方展示 4 份完整样稿，共 60 页。可以指定风格，也可以让助手按材料选页。解压后双击 `四种风格版式选择器.html`，可离线翻看样稿、挑选单页或沿用整套页序。
 
 ```text
-请安装这个仓库里的 research-ppt-skill
-https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
+请下载并安装 research-ppt-skill 轻量包
+https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-lite-v3.3.1.zip
 
 用组会蓝把附件中的论文做成一份 10 分钟的组会 PPT。
 讲清研究问题、关键证据和局限，附逐页讲稿。
 ```
+
+日常制稿用 [轻量包（6.1 MB）](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-lite-v3.3.1.zip) 即可。需要高清版式预览、整套样稿的图件和数据时，再下载 [完整包（133 MB）](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip)。
 
 [使用说明](research-ppt-skill/README.md) · [字体、配色和选页建议](research-ppt-skill/references/style-guide.md) · [样稿数据与图片来源](research-ppt-skill/references/sample-sources.md)
 
