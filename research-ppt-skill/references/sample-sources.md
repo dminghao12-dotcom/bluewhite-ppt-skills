@@ -2,13 +2,13 @@
 
 [四份成稿与讲稿](../README.md#四份完整样稿) 共 60 页。每份 PPTX 的演讲者备注按页列出资料和口径。使用样稿做自己的汇报时，请更换示例数据、图片与署名，并保留实际使用的素材出处和许可信息。
 
-## 结题蓝 · 园区光伏与储能调度
-
-[生成清单](../assets/showcase/project/content.json) 与 [计算脚本](../assets/showcase/project/model.py) 采用教学假设，比较同一负荷和光伏出力下的充电安排。电费、考核目标和经费表用于演示结题汇报的组织方式。照片来自不同设施，对应的作者、原始文件和授权条件见 [图片来源](../assets/showcase/project/图片来源.md)。
-
 ## 学者红 · 月球撞击坑形态与成因
 
 [生成清单](../assets/showcase/scholar/content.json) 把公开月表影像用于教学设计。地貌判读参考 NASA 的 [月球撞击坑专题](https://science.nasa.gov/moon/lunar-craters/)、[第谷坑中央峰](https://science.nasa.gov/resource/tycho-craters-central-peak-on-the-moon/) 和 [东方海盆地](https://science.nasa.gov/moon/lunar-craters/the-explosive-history-of-orientale-basin/)。各图的来源与署名见对应页备注。答辩中的教学安排与评价方案仅作示范。
+
+## 结题蓝 · 园区光伏与储能调度
+
+[生成清单](../assets/showcase/project/content.json) 与 [计算脚本](../assets/showcase/project/model.py) 采用教学假设，比较同一负荷和光伏出力下的充电安排。电费、考核目标和经费表用于演示结题汇报的组织方式。照片来自不同设施，对应的作者、原始文件和授权条件见 [图片来源](../assets/showcase/project/图片来源.md)。
 
 ## 组会蓝 · 自注意力如何处理序列
 

@@ -2,16 +2,25 @@
 
 把论文、实验数据或项目材料交给能运行命令的 AI 助手，告诉它**讲给谁听、讲多久、重点讲什么**。助手从 169 个版式里选页，输出可编辑的 PowerPoint，按需附 PDF 和逐页讲稿。
 
-[下载轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-lite-v3.3.2.zip) · [预览 60 页科研样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills#科研汇报) · [安装与排错](INSTALL.md)
+## 用 Codex 安装
+
+把下面两行一起发给 Codex。只做科研汇报时，安装轻量包即可。
+
+```text
+https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
+请按根目录的 INSTALL.md 安装科研轻量包，配好依赖并试跑。
+```
+
+[预览 60 页科研样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills#科研汇报) · [手动安装与排错](INSTALL.md)
 
 ## 第一次使用
 
-解压后，把整个 `research-ppt-skill` 文件夹和论文放进同一工作目录。用 Codex 等助手打开这个目录，附上论文，发出下面这段话。
+装好后，附上自己的材料，直接告诉 Codex 汇报要求。
 
 ```text
-请先读 research-ppt-skill/SKILL.md，配置依赖，用附件做一份 10 分钟的组会汇报。
-重点解释论文中最重要的一张图，说明对照组、主要发现和研究局限。
-请把可编辑的 PPTX 和逐页讲稿放进成稿文件夹。
+用学者红做一份 10 分钟的学术答辩 PPT。
+从附件中选出两项代表作，分别讲清问题、主要证据和我的贡献。
+请输出可编辑的 PPTX 和逐页讲稿。
 ```
 
 还没准备材料时，把任务改成“用包内的 room-curve.json 生成两页室温曲线示例，附逐页讲稿”。第 1 页对照全程和局部，第 2 页并列比较三个指标。打开 PPTX，选中图表即可编辑数据。
@@ -22,10 +31,10 @@
 
 | 风格 | 原页号 | 适合的材料 | 一句示例 |
 | --- | --- | --- | --- |
+| 学者红 | 1–17 | 个人贡献、代表作、教学答辩 | “每项贡献先讲问题，再放图和证据。” |
 | 组会蓝 | 2–60 | 论文原图、实验对照、方法与局限 | “原图放右边，左边按阅读顺序讲清每一步。” |
 | 学术蓝 | 1–73 | 研究进展、技术路线、时间序列 | “用一张全程图和一张放大图解释峰值。” |
 | 结题蓝 | 1–20 | 任务书、考核指标、经费表 | “把目标、完成值和验收证据放在一起。” |
-| 学者红 | 1–17 | 个人贡献、代表作、教学答辩 | “每项贡献先讲问题，再放图和证据。” |
 
 [字体、色彩和信息密度](references/style-guide.md) · [图文填写规则](references/blueprint-input.md) · [可编辑图表](references/research-plots.md)
 
@@ -35,10 +44,10 @@
 
 | 风格与题目 | 篇幅 | 下载 |
 | --- | --- | --- |
-| [结题蓝 · 园区光伏与储能调度](assets/showcase/project/content.json) | 15 页 | [PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.pdf) · [逐页讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.docx) |
 | [学者红 · 月球撞击坑形态与成因](assets/showcase/scholar/content.json) | 14 页 | [PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-scholar.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-scholar.pdf) · [逐页讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-scholar.docx) |
 | [组会蓝 · 自注意力如何处理序列](assets/showcase/journal/content.json) | 16 页 | [PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-journal.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-journal.pdf) · [逐页讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-journal.docx) |
 | [学术蓝 · 城市热浪下的住宅降温策略](assets/showcase/academic/content.json) | 15 页 | [PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-academic.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-academic.pdf) · [逐页讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-academic.docx) |
+| [结题蓝 · 园区光伏与储能调度](assets/showcase/project/content.json) | 15 页 | [PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.pdf) · [逐页讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.docx) |
 
 ## 看清实验曲线中的局部变化
 

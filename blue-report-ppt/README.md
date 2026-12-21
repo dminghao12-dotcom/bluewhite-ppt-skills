@@ -2,15 +2,23 @@
 
 将周报、项目进度表或已有 PPT 整理成可编辑的季度复盘、年终总结或述职报告。内置 36 页蓝色看板式模板，可以整页使用，也可以组合不同页的图表和内容区。
 
-[下载工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip) · [看 15 页汇报样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills#工作汇报) · [查看版式目录](references/catalog.md)
+## 用 Codex 安装
+
+把下面两行一起发给 Codex。
+
+```text
+https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
+请按根目录的 INSTALL.md 安装工作汇报包，配好依赖并试跑。
+```
+
+[看 15 页汇报样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills#工作汇报) · [手动下载](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip) · [查看版式目录](references/catalog.md)
 
 ## 第一次使用
 
-解压后，把整个 `blue-report-ppt` 文件夹和周报放在同一目录。用 Codex 等能读写文件、运行命令的 AI 助手打开这个目录，发出下面这段话。
+装好后，附上周报和进度表，把下面这段话发给 Codex。
 
 ```text
-请读 blue-report-ppt/SKILL.md 并配置依赖。
-根据周报和进度表做一份给部门负责人的季度复盘。
+请用工作汇报技能做一份给部门负责人的季度复盘。
 先对照目标与实际进度，再讲延期原因和下一步安排。
 缺失的数字标为待确认。将可编辑的 PPTX 保存到“成稿”文件夹。
 ```

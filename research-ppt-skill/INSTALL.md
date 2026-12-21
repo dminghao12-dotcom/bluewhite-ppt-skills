@@ -1,12 +1,25 @@
 # 安装与排错
 
+## 让 Codex 安装
+
+把下面两行一起发给 Codex。安装完成后，可以直接发论文和制稿要求。
+
+```text
+https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
+请按根目录的 INSTALL.md 安装科研轻量包，配好依赖并试跑。
+```
+
+[查看 Codex 安装步骤](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/blob/main/INSTALL.md)
+
+## 手动下载
+
 | 需要什么 | 下载 |
 | --- | --- |
 | 直接用自己的论文、图片和数据制稿 | [科研轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-lite-v3.3.2.zip)，含四套版式和四份短例 |
 | 查看高分辨率原模板或重建全部 60 页样稿 | [科研完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-v3.3.2.zip)，另含样稿清单、图件和数据 |
 | 只想在 PowerPoint 里修改成稿 | [直接下载 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills#科研汇报)，无需安装技能 |
 
-## 用 AI 助手制作第一份 PPT
+## 手动解压后制作第一份 PPT
 
 1. 解压 ZIP，保留整个 `research-ppt-skill` 文件夹。把它和一篇论文 PDF 放进一个新目录。
 2. 用能读写文件并运行命令的助手打开这个目录，例如 Codex。将下方文字发给它。
