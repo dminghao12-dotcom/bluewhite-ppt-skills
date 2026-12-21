@@ -2,7 +2,7 @@
 
 ## 共用规则
 
-- 用 `python scripts/blueprint.py styles` 查看四套模板是否就绪。缺少文件时按 [安装说明](../INSTALL.md) 恢复。解压后双击 `四种风格版式选择器.html` 可对照各套原页与完整样稿。新增三套模板的示例照片已清空，图框仍保留。
+- 用 `python scripts/blueprint.py styles` 查看四套模板是否就绪。缺少文件时按 [安装说明](../INSTALL.md) 恢复。可参考[四份样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills#科研汇报)中的图文组合，或用 `python scripts/blueprint.py list --style 组会蓝` 查看候选页。新增三套模板的示例照片已清空，图框仍保留。
 - `list`、`inspect` 和 `plan` 都用同一 `--style`。例如 `python scripts/blueprint.py plan --style 结题蓝 1,5,9,12,18,20 -o work/content.json`。沿用 [填写格式](blueprint-input.md) 的文字、图片、表格和备注字段。编号和图位以本次 inspect 为准。只把讲稿、原图号、依据及限制放入本次备注。成稿运行 `python scripts/finish.py work/content.json -o work/汇报.pptx`，它按清单选模板和对照原图。
 - 标题、栏题、数字、段落和图注原位填写。保留正文框、线条、底纹、编号及分组的相对位置。复用原母版、主题和文字片段，勿把截图当成成品。每页先找读者应先看的证据，再按原来的对齐线和分区放解读。高密度靠明确分区和紧邻图注，勿在留白处另塞总结。
 - inspect 的 `runs` 按原顺序列出东亚字体、拉丁字体、字号、字重开关、基础色与行号。有颜色变换时还要看 `transforms`。字体名自身含 Bold 或 Heavy 时，即使粗体开关为 0 也保留原字面。不同颜色、字号、软换行或字重用 `{"runs":["原位短标签","具体内容"]}` 这类格式，数量与原段一致，允许部分留空。不要按比例把新句切到一半变色。多段用数组。表格用 cell_runs 找到高亮片段，数字、单位和比较范围一起核对。表格合并区域只写左上角，其余保留 null。原来空着的普通预算格可填写真实值或留空。

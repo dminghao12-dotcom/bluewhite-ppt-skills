@@ -35,10 +35,10 @@ def main():
     args = cli.parse_args()
     print('Python',sys.version.split()[0],sys.executable,flush=True)
     dependencies()
-    from style_library import DEFAULT, GALLERY, STYLES, style_id, template_path, load_job
+    from style_library import DEFAULT, STYLES, style_id, template_path, load_job
     installed = ROOT/'assets'/'editions'
     # Older single-style installations may lack the other three libraries.
-    full_bundle = (ROOT/GALLERY).exists() or installed.exists() or (ROOT/'assets'/'showcase').exists()
+    full_bundle = installed.exists() or (ROOT/'assets'/'showcase').exists()
     selected = [style_id(args.style)] if args.style else list(STYLES)
     failed = []
     for key in selected:
@@ -76,6 +76,10 @@ def main():
                         or (args.render and (not out.with_suffix('.pdf').is_file()
                                             or not (Path(tmp)/'trial-review'/'compare.html').is_file()))):
                     raise ValueError('生成结果与原页或指定格式不符')
+                if args.render:
+                    proof = (Path(tmp)/'trial-review'/'compare.html').read_text(encoding='utf-8')
+                    if proof.count('src="data:image/png;base64,')!=len(job['slides']):
+                        raise ValueError('缺少逐页模板对照图')
                 print(f"  {label} 通过 {len(report['pages'])} 页，原生图表 "
                       f"{sum(len(p['charts']) for p in report['pages'])} 张，提示 {len(report['findings'])} 项", flush=True)
                 for item in report['findings']:

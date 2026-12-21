@@ -18,3 +18,6 @@ node_modules/
 蓝色-重点项目结题答辩.pptx
 长江学者（神经信号 红色）.pptx
 组会文献汇报PPT模板-蓝色.pptx
+
+# 旧版生成的离线预览不放入技能目录。
+/research-ppt-skill/*版式选择器.html

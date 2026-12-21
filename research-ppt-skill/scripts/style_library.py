@@ -11,7 +11,6 @@ from template_package import (A, NS, P, R, TemplatePackage, _bytes, _drop, _file
 from template_slots import ASSETS, EMBED, file_bytes
 
 DEFAULT = 'academic'
-GALLERY = '四种风格版式选择器.html'
 LITE_DIGESTS = {}
 STYLES = {
     'project': dict(name='结题蓝', aliases=['项目蓝','重点项目结题答辩','项目结题蓝'], color='034A90',

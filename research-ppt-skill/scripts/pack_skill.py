@@ -4,22 +4,21 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from blueprint import FILENAME, template_path
-from style_library import STYLES, DEFAULT, GALLERY, EDITION_DIGESTS, load_job, job_style
+from style_library import STYLES, EDITION_DIGESTS, load_job, job_style
 from hashlib import sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'research-ppt-skill/'
-PUBLIC_GALLERY_SHA256 = '94c8eb3e753adafd920395d4310e097b90a97a9412b731b9731ebc8015d4dff3'
 FILES = [
-    'SKILL.md', 'README.md', 'INSTALL.md', 'LICENSE', '73页版式选择器.html', 'requirements.txt', 'agents/openai.yaml',
-    'assets/style-pages.json', 'assets/style-gallery.html', 'scripts/style_library.py', 'scripts/check_install.py',
-    'assets/blueprint-pages.json', 'assets/blueprint-gallery.html', 'assets/forest-study.json',
+    'SKILL.md', 'README.md', 'INSTALL.md', 'LICENSE', 'requirements.txt', 'agents/openai.yaml',
+    'assets/style-pages.json', 'scripts/style_library.py', 'scripts/check_install.py',
+    'assets/blueprint-pages.json', 'assets/forest-study.json',
     'assets/reading-practice.json', 'assets/shading-defense.json', 'assets/fonts/fonts.conf',
     'references/sample-sources.md', 'references/style-guide.md', 'references/blueprint-pages.md', 'references/blueprint-input.md', 'references/research-plots.md',
     'assets/room-curve.json', 'assets/room-trace.csv',
     *[f'assets/room-{key}.json' for key in ('project','scholar','journal')],
     *[f'assets/images/{name}.jpg' for name in ('sunlit', 'shaded', 'louvers')],
-    *[f'scripts/{name}.py' for name in ('blueprint', 'blueprint_check', 'blueprint_gallery',
+    *[f'scripts/{name}.py' for name in ('blueprint', 'blueprint_check',
        'template_package', 'template_slots', 'render', 'notes_docx', 'paperfig', 'verify_delivery',
        'plot_data','native_plots', 'review_deck', 'finish')],
     # 提供无需模板即可运行的七页旧版示例和它直接依赖的文件。
@@ -91,12 +90,6 @@ def pack(out, template=None, *, public=False, styles=False, showcase=False):
             if not path.is_file() or path.resolve()!=path or sha256(path.read_bytes()).hexdigest()!=expected:
                 raise ValueError(f'发布版式缺失或指纹不匹配，{rel}')
             extra[rel] = path
-        gallery = ROOT/GALLERY
-        if not gallery.is_file() or gallery.resolve()!=gallery:
-            raise ValueError('缺少离线选择器，请先核对完整源码')
-        if public and sha256(gallery.read_bytes()).hexdigest() != PUBLIC_GALLERY_SHA256:
-            raise ValueError('选择器与发布版不符，请确认预览不含个人资料')
-        extra[GALLERY] = gallery
     if public or showcase:
         extra.update(_samples())
     for name in FILES:
@@ -119,7 +112,7 @@ def pack(out, template=None, *, public=False, styles=False, showcase=False):
             raise ValueError('压缩包校验失败')
     label = '四风格公开包，含 169 页版式和样稿' if public else '本地包，含 73 页原模板'
     if styles:
-        label = '四风格包，含发布版式及离线预览'
+        label = '四风格包，含四套发布版式'
     print(f'{label} → {out}')
 
 
@@ -127,8 +120,8 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('-o', '--out', type=Path, required=True)
     mode = cli.add_mutually_exclusive_group()
-    mode.add_argument('--styles', action='store_true', help='打包四套发布版式与选择器')
-    mode.add_argument('--public', action='store_true', help='四套已校验的版式文件、选择器与完整样稿')
+    mode.add_argument('--styles', action='store_true', help='打包四套发布版式')
+    mode.add_argument('--public', action='store_true', help='四套已校验的版式文件与完整样稿')
     mode.add_argument('--template', type=Path, help='将指定的原件加入本地包')
     cli.add_argument('--showcase', action='store_true', help='在本地四风格包中加入四套可复建样稿')
     args = cli.parse_args()

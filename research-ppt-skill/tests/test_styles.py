@@ -16,7 +16,7 @@ from blueprint_check import check
 from native_plots import STYLE_SLOTS
 from pack_skill import pack
 from review_deck import review
-from style_library import GALLERY, STYLES, STYLES_INDEX, open_deck, style_id, template_path
+from style_library import STYLES, STYLES_INDEX, open_deck, style_id, template_path
 from template_package import NS, TemplatePackage, _rels, _target, _xml, _references
 from template_slots import objects, paragraphs
 
@@ -80,21 +80,20 @@ class StyleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pack(Path('never.zip'),styles=True,public=True)
 
-    def test_gallery_when_present(self):
-        path = ROOT/GALLERY
-        if not path.exists():
-            self.skipTest('本地预览未生成')
-        data = json.JSONDecoder().raw_decode(path.read_text(encoding='utf-8').split('const data=',1)[1])[0]
-        self.assertEqual([s['id'] for s in data['styles']],list(STYLES))
-        for style in data['styles']:
-            key = style['id']
-            cards = style['cards']
-            self.assertEqual([c['page'] for c in cards],list(STYLES_INDEX[key]))
-            for c in cards:
-                self.assertEqual(c['page'],c['plan']['page'])
-                self.assertEqual(c['plotSlots'],list(STYLE_SLOTS[key].get(c['page'],())))
-                self.assertEqual(c['count'],c['width'])
-                self.assertTrue(c['image'].startswith('/9j/'))
+    def test_reference_images_render_unique_pages_in_requested_order(self):
+        from unittest.mock import patch
+        from base64 import b64decode
+        from finish import reference_images
+        def fake_render(path, folder, engine, width):
+            self.assertEqual(engine,'powerpoint')
+            self.assertEqual(len(TemplatePackage(path)._order), 2)
+            for i in (1,2):
+                (folder/f'slide-{i:02d}.png').write_bytes(bytes([i]))
+        with patch('finish.render',side_effect=fake_render) as renderer:
+            images=reference_images(self.require('journal'),[50,13,50],'powerpoint')
+        renderer.assert_called_once()
+        self.assertEqual(list(images),[50,13])
+        self.assertEqual([b64decode(images[n]) for n in (50,13,50)],[bytes([1]),bytes([2]),bytes([1])])
 
     def test_theme_and_brand(self):
         for key,page,sid in [('project',3,41),('scholar',9,8),('journal',13,3)]:

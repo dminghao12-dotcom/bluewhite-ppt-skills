@@ -1,59 +1,56 @@
-# 安装科研 PPT 技能
+# 安装与排错
 
-[轻量包 · 6.1 MB](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-lite-v3.3.1.zip) · [完整包 · 133 MB](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip) · [下载四套成稿与讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.3.1)
+| 需要什么 | 下载 |
+| --- | --- |
+| 直接用自己的论文、图片和数据制稿 | [科研轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-lite-v3.3.2.zip)，含四套版式和四份短例 |
+| 查看高分辨率原模板或重建全部 60 页样稿 | [科研完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-v3.3.2.zip)，另含样稿清单、图件和数据 |
+| 只想在 PowerPoint 里修改成稿 | [直接下载 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills#科研汇报)，无需安装技能 |
 
-解压后保留整个 `research-ppt-skill` 目录，把它和材料一起交给能运行命令的助手。源码与科研包均已内置四套模板。只想看版式时，双击 `四种风格版式选择器.html` 即可离线浏览，无需安装 Python。
+## 用 AI 助手制作第一份 PPT
+
+1. 解压 ZIP，保留整个 `research-ppt-skill` 文件夹。把它和一篇论文 PDF 放进一个新目录。
+2. 用能读写文件并运行命令的助手打开这个目录，例如 Codex。将下方文字发给它。
+3. 打开成稿文件夹，检查图表、字体和换行。下一次换一篇论文即可复用。
 
 ```text
-请读 SKILL.md，配置依赖，用我的材料制作一份可编辑的科研 PPT。
+请先读 research-ppt-skill/SKILL.md 并配置依赖。
+用这篇论文做一份 10 分钟的组会 PPT，重点讲清主图、结论与局限。
+把可编辑的 PPTX 和逐页讲稿保存到成稿文件夹，并告诉我文件位置。
 ```
 
-**日常制稿推荐轻量包。** 四种风格、169 个版式、60 页样稿缩略图和四份短例均可离线使用。轻量包压缩了内置图片，自己的图件按原文件嵌入。需要高清原页或整套样稿源文件时，再下载完整包。两个版本请分别解压。
+## 在命令行试跑
 
-## 安装后验证
-
-在解压出的技能根目录，用同一 Python 环境运行（建议 Python 3.9 或更高版本）。快速试跑不会修改原件或创建长期输出。渲染需要本机 LibreOffice 或 Windows PowerPoint，结构检查可独立使用。
+在解压得到的 `research-ppt-skill` 目录中运行，建议使用 Python 3.9 或更高版本。下面两条命令不需要自己的材料。
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/check_install.py
+python scripts/finish.py assets/room-curve.json -o out/demo.pptx --notes
+```
+
+完成后查看 `out/demo.pptx`、`out/demo.pdf` 和 `out/demo.docx`。第 1 页有全程图和局部图，第 2 页有三张并列图。制稿后可在 `out/demo-review/compare.html` 对照本次用到的模板页与成稿。重复试跑请改用新文件名。
+
+**没有预览软件时**，在第二条命令末尾加 `--no-render`。这样仍有 PPTX 和 Word 讲稿，跳过 PDF 与页面对照。下面的检查命令也可以去掉 `--render`。
+
+## 检查安装
+
+```bash
+python scripts/blueprint.py styles
 python scripts/check_install.py --render
 ```
 
-最后一条命令会试跑四份短例。完整包和源码可以使用 `python scripts/check_install.py --full --render` 试跑四套整稿。可加 `--style 学者红` 只查一套。需要保留成品时，运行对应的 `finish.py`。用英文标识 project、scholar、journal 或 academic 替换下面路径中的 journal。
+第一条命令应显示四种风格就绪，第二条会试跑四份短例。完整包还可运行 `python scripts/check_install.py --full --render`，核对 60 页整稿。只查一种风格可加 `--style 组会蓝`。
+
+查看有两处可编辑数据图位的组会蓝版式，用 `python scripts/blueprint.py list --style 组会蓝 --plots 2`。想保留一套完整成稿，用完整包运行以下命令。
 
 ```bash
 python scripts/finish.py assets/showcase/journal/content.json -o out/journal.pptx --notes
 ```
 
-`--full` 会逐套运行完整清单并检查 PPTX、Word 和页序，加 `--render` 还检查预览和原页对照。请将检查输出保留在本机，检查通过后仍要用演示设备查看实际字体和折行。出现同名输出提示请另选文件名。手工改过的 PPTX 不会回写清单。
-
-## 查看版式与示例
-
-学术蓝模板位于 `assets/学术风ppt模板-蓝色.pptx`。结题蓝、学者红和组会蓝分别使用 `assets/editions/` 下的 `project.pptx`、`scholar.pptx`、`journal.pptx`。新增版式保留配图位置，已移除示例人物、证书和校徽。生成时用自己的图件和资料填入。组会蓝的可选页码沿用原稿 P2–60，P1 为说明。
-
-下面的命令检查模板是否就绪，列出能容纳两幅数据图的组会蓝版式，再生成一份短例。若要保留自己修改过的内容，请给输出换一个名字。
-
-```bash
-python scripts/blueprint.py styles
-python scripts/blueprint.py list --style 组会蓝 --plots 2
-python scripts/finish.py assets/room-journal.json -o out/short.pptx
-```
-
-完成后打开 `out/short.pptx` 和 `out/short.pdf`，在 `out/short-review/compare.html` 逐页对照。缺少渲染器时给生成命令加 `--no-render`，仅检查结构。
-
-<details>
-<summary>重新生成离线选择器</summary>
-
-在技能根目录运行 `python scripts/blueprint_gallery.py --styles -o out/四种风格版式选择器.html`。若要带完整样稿，先用 `finish.py` 分别生成四份预览 PDF，按英文标识命名为 `project.pdf`、`scholar.pdf`、`journal.pdf`、`academic.pdf`，再给选择器命令加 `--showcase PDF目录`。同题对比使用四份 room 示例对应的 PDF，沿用相同的命名规则，放在另一目录，用 `--examples 另一目录` 加入。
-
-</details>
-
 ## 更新旧版或恢复模板
 
 已有学术蓝内容清单可以直接继续使用。原先的两套独立入口已并入本技能。若先前手动安装过旧入口，新稿直接使用 `research-ppt-skill`。
 
-从早期版本更新时，可以直接安装 [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip)。如只补原件，将 [单独下载的 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/academic-blue-73.pptx) 改名为 `学术风ppt模板-蓝色.pptx`，保存到 `research-ppt-skill/assets/`。请保留自己修改过的副本。
+从早期版本更新时，可以直接安装 [完整科研包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-v3.3.2.zip)。如只补原件，将 [单独下载的 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/academic-blue-73.pptx) 改名为 `学术风ppt模板-蓝色.pptx`，保存到 `research-ppt-skill/assets/`。请保留自己修改过的副本。
 
 默认读取内置文件。排查学术蓝路径问题时，脚本按以下顺序选择原件。
 
@@ -87,6 +84,6 @@ python scripts/pack_lite.py -o out/lite.zip
 BLUEWHITE_TEST_LITE_ZIP=out/lite.zip python -m unittest discover -s tests -v
 ```
 
-测试会在独立目录解压，按四套模板逐页核对选页清单，再试跑四份短例。发布前请另外检查渲染结果和离线选择器。
+测试会在独立目录解压，按四套模板逐页核对选页清单，再试跑四份短例。发布前请另外检查本次成稿与原页对照。
 
 </details>

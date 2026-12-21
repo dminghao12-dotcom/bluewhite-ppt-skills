@@ -1,23 +1,33 @@
 # 科研 PPT 轻量包
 
-包含结题蓝、学者红、组会蓝和学术蓝四套模板。双击 `四种风格版式选择器.html`，可离线查看 169 个版式和四份样稿的 60 张缩略图，支持单页挑选、导出页序和同题对比。
+内置组会蓝、学术蓝、结题蓝和学者红，共 169 个版式。直接给材料，助手会按每页内容选版。
 
-把解压得到的 `research-ppt-skill` 文件夹和材料交给能运行命令的助手。可以直接说“请读 SKILL.md，用组会蓝讲解附件里的论文，附逐页讲稿”。按材料替换示例图文时，自己的原始图片不会经过轻量包的压缩程序。
+## 先做第一份 PPT
 
-## 安装与验证
+解压后，把 `research-ppt-skill` 文件夹和论文 PDF 放在同一目录。用能读写文件、执行命令的 AI 助手打开这个目录，例如 Codex。把这段话发给它。
 
-在本目录运行以下命令。需要预览时安装 LibreOffice，Windows 也可使用已安装的 PowerPoint 和 pywin32。只检查结构可去掉自检命令的 `--render`，并给生成命令加 `--no-render`。
+```text
+请先读 research-ppt-skill/SKILL.md，配置依赖。
+用我的论文做一份 10 分钟的组会 PPT，重点解释主图和研究局限。
+把可编辑的 PPTX 和逐页讲稿放进成稿文件夹。
+```
+
+还没准备材料时，可以直接让助手“用包内的 room-curve.json 生成两页室温曲线示例，附讲稿”。需要指定风格时加一句“用组会蓝”即可。
+
+## 命令行试跑
+
+在本目录运行以下命令。生成 PDF 和原页对照需要 LibreOffice，Windows 也可使用 PowerPoint 和 pywin32。没有渲染器时去掉自检命令的 `--render`，给生成命令加 `--no-render`。
 
 ```bash
 python -m pip install -r requirements.txt
 python scripts/check_install.py --render
-python scripts/finish.py assets/room-journal.json -o out/journal.pptx --notes
+python scripts/finish.py assets/room-curve.json -o out/demo.pptx --notes
 ```
 
-输出在 `out`，同名文件不会覆盖。演示前请在目标设备上核对微软雅黑、思源宋体和思源黑体的显示与折行。模板文件已经压缩，请保留原目录和文件名。
+打开 `out/demo.pptx` 和 `out/demo.docx`。第一张幻灯片展示整段曲线与局部放大，第二张并列比较三个指标。已渲染时还可查看 `out/demo.pdf` 和 `out/demo-review/compare.html`。再次运行请换一个文件名。
 
-## 可选资料
+## 样稿与帮助
 
-[下载成稿、PDF 和逐页讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.3.1) · [风格与组件](references/style-guide.md) · [图表说明](references/research-plots.md) · [素材来源](references/sample-sources.md)
+[浏览并下载四套样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills#科研汇报) · [风格与组件](references/style-guide.md) · [图表说明](references/research-plots.md) · [素材来源](references/sample-sources.md) · [安装排错](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/blob/v3.3.2/research-ppt-skill/INSTALL.md)
 
-轻量包适合日常制稿。内置背景、示例图片和预览经过压缩，原生文字、表格和图表可编辑。需要高清原页、复现四套整稿或运行 `check_install.py --full` 时，另解压 [完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip)，或使用完整仓库。请勿将两个版本的模板和脚本混装。
+轻量包压缩了模板背景和示例图片，你插入的图片保留原文件质量。演示前请在目标设备核对微软雅黑、思源宋体和思源黑体的显示与折行。需要完整样稿的数据、配图或 `check_install.py --full` 时，另行解压 [完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-v3.3.2.zip)。两个版本的脚本和模板请分开存放。

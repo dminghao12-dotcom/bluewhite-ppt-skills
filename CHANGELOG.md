@@ -1,5 +1,12 @@
 # 更新记录
 
+## [3.3.2](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.3.2)（2026-12-22）
+
+- [首页](README.md) 提供科研与工作汇报的独立下载、两段可复制的提示词和无需自备材料的试用示例。四份科研样稿与 15 页工作汇报继续完整展示。
+- [科研轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-lite-v3.3.2.zip) 从约 6.1 MB 降至 3.6 MB，保留四种风格和 169 个版式。[科研完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-v3.3.2.zip) 另含高分辨率模板和四套样稿的生成材料。
+- 两个包均移除离线版式选择器。制稿后的逐页对照使用本次渲染器生成实际用到的模板页，同一页重复引用时只渲染一次。原有清单和指定模板页号的用法仍可使用。
+- [工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip) 补全 12 页试做示例的命令与配置，缩短示例文案并补齐未替换的标题。页库和制稿脚本不变。
+
 ## [3.3.1](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.3.1)（2026-12-20）
 
 - 默认下载 [轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-lite-v3.3.1.zip)，约 6.1 MB。合并两份选择器，压缩模板背景、示例图片及 229 张版式与样稿预览。使用者插入的图片保持原文件质量。[完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/research-ppt-skill-v3.3.1.zip) 保留高清预览与整稿复现素材。

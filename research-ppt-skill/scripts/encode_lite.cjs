@@ -5,10 +5,6 @@ sharp.cache(false);
 sharp.concurrency(2);
 async function encode(file, kind) {
   const img = sharp(file, { failOn: 'error' });
-  if (kind === 'preview' || kind === 'layout') {
-    return ['webp', await img.resize({width: kind === 'layout' ? 416 : 608, withoutEnlargement: true})
-      .webp({quality: kind === 'layout' ? 46 : 56, effort: 5}).toBuffer()];
-  }
   const source = await img.metadata();
   let max = {sample: 128, decor: 1440, tutorial: 480}[kind];
   if (!max) throw Error('Unknown media type');

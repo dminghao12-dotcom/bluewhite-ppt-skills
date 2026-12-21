@@ -1,17 +1,34 @@
-# blue-report-ppt（通用版）
+# 工作汇报 PPT
 
-蓝色数据看板风格的述职 / 工作汇报 PPT 技能包。它内置一套 36 页的精选页库（由 136 页模板去重而来），有三种用法：
-- 整页复用
-- 从不同页里截取区块拼成新页
-- 把已有 PPT 按这套风格重排
+将周报、项目进度表或已有 PPT 整理成可编辑的季度复盘、年终总结或述职报告。内置 36 页蓝色看板式模板，可以整页使用，也可以组合不同页的图表和内容区。
 
-制作时只替换文字、原生图表数据和演讲备注，原版的形状、图标和字体不动。
+[下载工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip) · [看 15 页汇报样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills#工作汇报) · [查看版式目录](references/catalog.md)
 
-## 给任意 agent 使用
+## 第一次使用
 
-1. 把整个 `blue-report-ppt` 文件夹交给 agent，或放进它能读取的目录。
-2. 对它说：**「先读 blue-report-ppt/SKILL.md，按里面的流程做」**，再给内容或要重排的 PPT。
-3. 如果这个 agent 支持 Agent Skills（带 `SKILL.md` 的技能文件夹格式），也可以直接把文件夹放进它的 skills 目录，它会自动识别。
+解压后，把整个 `blue-report-ppt` 文件夹和周报放在同一目录。用 Codex 等能读写文件、运行命令的 AI 助手打开这个目录，发出下面这段话。
+
+```text
+请读 blue-report-ppt/SKILL.md 并配置依赖。
+根据周报和进度表做一份给部门负责人的季度复盘。
+先对照目标与实际进度，再讲延期原因和下一步安排。
+缺失的数字标为待确认。将可编辑的 PPTX 保存到“成稿”文件夹。
+```
+
+## 在命令行试做 12 页述职报告
+
+下方命令在解压出的 `blue-report-ppt` 目录内运行。使用包内的模拟销售数据，生成 `demo.pptx`。这份命令行练习与首页的 15 页模板交付案例题材不同。请在空白工作副本里试跑，保留自己的原稿。
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/tpl.py pick assets/library.pptx demo.pptx 1,4,6,9,11,12,18,21,25,27,33,2
+python scripts/tpl.py compose demo.pptx assets/library.pptx examples/compose.json
+python scripts/tpl.py fill demo.pptx examples/fill.json
+python scripts/tpl.py chart demo.pptx examples/chart.json
+python scripts/tpl.py check demo.pptx --lib assets/library.pptx
+```
+
+要检查排版，运行 `python scripts/tpl.py render demo.pptx`，查看生成的 PDF 和逐页预览。要写入自己的讲稿，再运行 `python scripts/tpl.py notes demo.pptx notes.json`，其中 `notes.json` 由你或助手另行准备。
 
 ## 环境要求
 
@@ -29,17 +46,4 @@ assets/overview-*.jpg    页库总览缩略图
 assets/pages/Lxx.jpg     单页大图（带 1 英寸网格，用于组合时选区域）
 references/catalog.md    每页用途、页眉/页码段落号、图表、常用区块坐标
 examples/                一份 12 页成品的 fill / chart / compose 配置
-```
-
-## 快速示例
-
-```bash
-cp blue-report-ppt/scripts/tpl.py .
-python tpl.py pick blue-report-ppt/assets/library.pptx out.pptx 1,4,6,9,11,12,18,21,25,27,33,2
-python tpl.py dump out.pptx            # 查看每页可替换的段落号
-python tpl.py fill out.pptx fill.json  # 替换文字（宽度超出会提示）
-python tpl.py chart out.pptx chart.json
-python tpl.py notes out.pptx notes.json
-python tpl.py check out.pptx
-python tpl.py render out.pptx          # 出 PDF + preview/page-*.png 自查（Windows 无 LibreOffice 时自动退回 PowerPoint/WPS COM）
 ```

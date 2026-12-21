@@ -1,6 +1,5 @@
 """Maintainer build of the slim offline ZIP. Requires Node and sharp only at packaging time."""
 import argparse
-from base64 import b64decode, b64encode
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -9,12 +8,11 @@ import subprocess
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from pack_skill import ROOT, PREFIX, FILES, PUBLIC_GALLERY_SHA256
-from style_library import DEFAULT, STYLES, EDITION_DIGESTS, STYLES_INDEX, GALLERY
+from pack_skill import ROOT, PREFIX, FILES
+from style_library import DEFAULT, STYLES, EDITION_DIGESTS, STYLES_INDEX
 from template_package import CSU_LOGO, TemplatePackage, _bytes, _target, _xml, _references, _rels
 from template_slots import objects, picture_fill
 
-OLD_SELECTOR = '73页版式选择器.html'
 
 
 def encode(folder, jobs):
@@ -106,29 +104,6 @@ def template(path, key, folder):
     return out.getvalue()
 
 
-def gallery(folder):
-    path=ROOT/GALLERY
-    if path.resolve()!=path or sha256(path.read_bytes()).hexdigest()!=PUBLIC_GALLERY_SHA256:
-        raise ValueError('选择器与发布版不符')
-    html=path.read_text(encoding='utf-8')
-    head,body=html.split('const data=',1)
-    data,end=json.JSONDecoder().raw_decode(body)
-    records=[]
-    kinds=[]
-    for item in data['styles']:
-        records.extend(item['cards'])
-        records.extend(item['showcase']['slides'])
-        records.append(item['example'])
-        kinds.extend(['layout']*len(item['cards'])+['preview']*(len(item['showcase']['slides'])+1))
-    jobs=((b64decode(r['image']),kind) for r,kind in zip(records,kinds))
-    for record,(ext,b) in zip(records,encode(folder,jobs)):
-        if ext!='.webp':
-            raise ValueError('预览格式错误')
-        record.update(image=b64encode(b).decode('ascii'),mime='image/webp')
-    payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-    return (head+'const data='+payload+body[end:]).replace('data:image/jpeg;', 'data:image/webp;').encode()
-
-
 def compact():
     for name in FILES+['LITE.md']:
         p=ROOT/name
@@ -141,15 +116,13 @@ def compact():
             data=template(ROOT/name,key,Path(t))
         digests[key]=sha256(data).hexdigest()
         yield name,data
-    with tempfile.TemporaryDirectory() as t:
-        yield GALLERY,gallery(Path(t))
     photos=[f for f in FILES if f.startswith('assets/images/')]
     with tempfile.TemporaryDirectory() as t:
         jobs=[((ROOT/f).read_bytes(),'tutorial') for f in photos]
         for f,(ext,b) in zip(photos,encode(Path(t),jobs)):
             yield (f,b) if ext==Path(f).suffix or (ext=='.jpeg' and f.endswith('.jpg')) else (f,(ROOT/f).read_bytes())
     for name in FILES:
-        if name==OLD_SELECTOR or name in photos:
+        if name in photos:
             continue
         data=(ROOT/name).read_bytes()
         if name=='scripts/style_library.py':
@@ -160,9 +133,8 @@ def compact():
             data=(ROOT/'LITE.md').read_bytes()
         elif name.endswith('.md'):
             text=data.decode()
-            text=text.replace('../assets/showcase/', 'https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/blob/v3.3.1/research-ppt-skill/assets/showcase/')
-            text=text.replace('../README.md#四份完整样稿','https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/blob/v3.3.1/research-ppt-skill/README.md#四份完整样稿')
-            text=text.replace('科研包中的 `assets/showcase/', '完整包中的 `assets/showcase/').replace('检查四套完整样稿用','轻量包自带四份短例。仅在完整包中检查整稿时用')
+            text=text.replace('../assets/showcase/', 'https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/blob/v3.3.2/research-ppt-skill/assets/showcase/')
+            text=text.replace('../README.md#四份完整样稿','https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/blob/v3.3.2/research-ppt-skill/README.md#四份完整样稿')
             if name=='references/sample-sources.md':
                 text=text.replace('在技能根目录运行', '在完整包或源码的技能根目录运行')
             data=text.encode()

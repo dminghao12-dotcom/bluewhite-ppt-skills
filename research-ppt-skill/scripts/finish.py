@@ -1,6 +1,8 @@
 """Build an academic deck, check the saved objects, render it and review both sets of pages."""
 
 import argparse
+from base64 import b64encode
+import tempfile
 import json
 import shutil
 import subprocess
@@ -10,27 +12,37 @@ from pathlib import Path
 from zipfile import BadZipFile
 
 from blueprint import build
-from style_library import DEFAULT, STYLES, GALLERY, job_style, template_path, load_job
+from style_library import DEFAULT, STYLES, STYLES_INDEX, job_style, template_path, load_job
 from blueprint_check import check
 from render import render
 from review_deck import review, show
-from template_slots import ASSETS
+from template_package import TemplatePackage
+
+
+def reference_images(template, pages, engine):
+    """Render just the distinct template pages used in this report with the actual renderer."""
+    numbers = list(dict.fromkeys(pages))
+    if not numbers:
+        return {}
+    with tempfile.TemporaryDirectory(prefix="ppt-reference-") as tmp:
+        tmp = Path(tmp)
+        deck = TemplatePackage(template)
+        for n in numbers:
+            deck.add_slide(n)
+        selected = tmp / "reference.pptx"
+        deck.save(selected)
+        del deck
+        render(selected, tmp, engine=engine, width=1056)
+        return {number: b64encode((tmp / f"slide-{i:02d}.png").read_bytes()).decode("ascii")
+                for i, number in enumerate(numbers, 1)}
 
 
 def compare(folder, report, template=None):
-    """Keep the review separate from audience files. Reuse reference previews embedded offline."""
+    """Create a per-deck proof without depending on a prebuilt selector or network access."""
     style = report.get('style', DEFAULT)
-    if style == DEFAULT and (ASSETS.parent / "73页版式选择器.html").is_file():
-        gallery = (ASSETS.parent / "73页版式选择器.html").read_text(encoding="utf-8")
-        cards = json.JSONDecoder().raw_decode(gallery.split("const data=", 1)[1])[0]["cards"]
-    elif (ASSETS.parent / GALLERY).exists():
-        gallery = (ASSETS.parent / GALLERY).read_text(encoding="utf-8")
-        library = json.JSONDecoder().raw_decode(gallery.split("const data=", 1)[1])[0]["styles"]
-        cards = next(s["cards"] for s in library if s["id"] == style)
-    else:
-        from blueprint_gallery import render_cards
-        cards = render_cards(style, template, {r["page"] for r in report["pages"]})
-    by_page = {c['page']:c for c in cards}
+    originals = reference_images(template_path(template, style), (r["page"] for r in report["pages"]),
+                                 report.get("renderer") or "auto")
+    by_page = STYLES_INDEX[style]
     out = folder / "compare.html"
     with out.open("x", encoding="utf-8") as f:
         f.write("""<!doctype html><html lang="zh-CN"><meta charset="UTF-8">
@@ -44,8 +56,7 @@ img{width:100%;background:white;display:block}p{margin:.3em 0}li{color:#7d4016}
             i, n = row["slide"], row["page"]
             card = by_page[n]
             f.write(f"<h2>{STYLES[style]['name']} 原页 {n}　{escape(card['name'])}　／　成稿 {i}</h2>")
-            mime = 'image/webp' if card.get('mime')=='image/webp' else 'image/jpeg'
-            f.write(f"""<figure><img loading="lazy" alt="原页 {n}" src="data:{mime};base64,{card["image"]}">
+            f.write(f"""<figure><img loading="lazy" alt="原页 {n}" src="data:image/png;base64,{originals[n]}">
 <a href="slide-{i:02d}.png"><img loading="lazy" src="slide-{i:02d}.png" alt="成稿 {i}"></a></figure>""")
             f.write(f"<p>正文折算字宽　原文 {row['original']}　成稿 {row['actual']}</p>")
             warnings = row["messages"] + [a["message"] for a in report["findings"] if i in a["pages"]]

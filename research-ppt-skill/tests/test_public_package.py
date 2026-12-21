@@ -27,23 +27,17 @@ class PublicPackageTests(unittest.TestCase):
             with ZipFile(archive) as z:
                 self.assertEqual(len(z.namelist()), len(set(z.namelist())))
                 template = PREFIX + 'assets/' + FILENAME
-                from style_library import EDITION_DIGESTS, STYLES, GALLERY
+                from style_library import EDITION_DIGESTS, STYLES
                 libraries = {PREFIX+'assets/editions/'+k+'.pptx':v for k,v in EDITION_DIGESTS.items()}
                 self.assertEqual({n for n in z.namelist() if n.lower().endswith('.pptx')}, {template, *libraries})
                 for name,expected in libraries.items():
                     self.assertEqual(hashlib.sha256(z.read(name)).hexdigest(),expected)
                 for k in STYLES:
                     self.assertIn(PREFIX+'assets/showcase/'+k+'/content.json',z.namelist())
-                encoded = z.read(PREFIX+GALLERY).decode()
-                styles = json.JSONDecoder().raw_decode(encoded.split('const data=',1)[1])[0]['styles']
-                self.assertEqual([s['id'] for s in styles], list(STYLES))
-                self.assertEqual([len(s['cards']) for s in styles], [20,17,59,73])
-                for style in styles:
-                    key = style['id']
-                    manifest = json.loads(z.read(PREFIX+'assets/showcase/'+key+'/content.json'))
-                    self.assertEqual([s['page'] for s in style['showcase']['slides']],
-                                     [s['page'] for s in manifest['slides']])
-                    self.assertIn('image',style['example'])
+                self.assertFalse(any(n.lower().endswith('.html') for n in z.namelist()))
+                self.assertNotIn(PREFIX+'scripts/blueprint_gallery.py', z.namelist())
+                self.assertEqual([len(json.loads(z.read(PREFIX+'assets/showcase/'+k+'/content.json'))['slides'])
+                                  for k in STYLES],[15,14,16,15])
                 digest = hashlib.sha256()
                 with z.open(template) as data:
                     for chunk in iter(lambda: data.read(1 << 20), b''):
@@ -53,20 +47,6 @@ class PublicPackageTests(unittest.TestCase):
                     self.assertTrue(name.startswith('research-ppt-skill/'))
                     self.assertNotIn('..', Path(name).parts)
                     self.assertNotIn(Path(name).suffix.lower(), {'.pdf', '.docx', '.zip'})
-                self.assertIn(b'/*DATA*/null', z.read('research-ppt-skill/assets/blueprint-gallery.html'))
-                gallery = z.read(PREFIX + '73页版式选择器.html').decode()
-                self.assertNotIn('data-scene', gallery)
-                self.assertNotIn('/*DATA*/null', gallery)
-                library = json.JSONDecoder().raw_decode(gallery.split('const data=', 1)[1])[0]
-                self.assertEqual(list(library), ['cards'])
-                self.assertEqual([row['page'] for row in library['cards']], list(range(1, 74)))
-                self.assertTrue(all(row['plan']['page']==row['page'] for row in library['cards']))
-                from native_plots import SLOTS
-                from blueprint import INDEX
-                self.assertEqual(sum(len(r['plotSlots']) for r in library['cards']),11)
-                for row in library['cards']:
-                    self.assertEqual(row['plotSlots'],list(SLOTS.get(row['page'],())))
-                    self.assertEqual(row['keywords'],INDEX[row['page']]['keywords'])
                 z.extractall(tmp)
             root = Path(tmp) / 'research-ppt-skill'
 
@@ -99,9 +79,9 @@ class PublicPackageTests(unittest.TestCase):
             self.assertEqual(len(list((root / 'out/images').glob('*.prompt.md'))), 4)
             run('scripts/lint.py', '--input', 'out/starter.pptx')
 
-    def test_public_package_rejects_unreviewed_gallery(self):
-        with tempfile.TemporaryDirectory() as tmp, patch('pack_skill.PUBLIC_GALLERY_SHA256','invalid'):
-            with self.assertRaisesRegex(ValueError, '选择器与发布版不符'):
+    def test_public_package_rejects_mismatched_edition(self):
+        with tempfile.TemporaryDirectory() as tmp, patch('pack_skill.EDITION_DIGESTS',{'project':'invalid'}):
+            with self.assertRaisesRegex(ValueError, '发布版式缺失或指纹不匹配'):
                 pack(Path(tmp) / 'public.zip',public=True)
 
     def test_public_package_rejects_explicit_template(self):
