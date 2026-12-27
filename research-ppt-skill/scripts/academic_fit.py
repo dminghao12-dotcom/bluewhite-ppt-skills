@@ -5,7 +5,7 @@ from hashlib import sha256
 from math import isfinite, log
 from pathlib import Path
 
-from template_slots import ASSETS, frame, objects
+from template_slots import ASSETS
 
 # These are ranked starting points, not a sequence or minimum slide count.
 USES = {
@@ -63,29 +63,6 @@ def assign(ratios, slots, plot_ids, plots):
         return min(choices) if choices else None
 
     return best(0,tuple(ids))
-
-
-def rank(matches, relation, ratios, plots, width, catalog, plot_map, deck=None):
-    """Filter only on explicit requirements. Preserve legacy list() otherwise."""
-    options=USES[relation] if relation else tuple(matches)
-    rows=[]
-    for n in matches:
-        if n>73 or n not in options:
-            continue
-        order=options.index(n)
-        chosen=()
-        distance=0
-        if ratios:
-            shapes=objects(deck.add_slide(n).root)['images']
-            slots={sid:frame(shapes[sid])[2]/frame(shapes[sid])[3]
-                   for sid in catalog[n]['pictures']}
-            assignment=assign(ratios,slots,plot_map.get(n,()),plots or 0)
-            if not assignment:
-                continue
-            distance,chosen=assignment
-        width_diff=abs(catalog[n]['width']-width) if width is not None else 0
-        rows.append((distance,width_diff,order,n,chosen))
-    return [(n,chosen) for _,_,_,n,chosen in sorted(rows)]
 
 
 def assess(job, base, rows):

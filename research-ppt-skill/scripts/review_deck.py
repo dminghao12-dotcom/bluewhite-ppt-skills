@@ -67,6 +67,7 @@ def _catalog(template,style=DEFAULT,logo=None,base=None):
 
 
 def _match(sig, catalog, style=DEFAULT, preferred=None):
+    from template_slots import CAPTION_EDGE
     # Include converted chart positions, even when no generation manifest exists.
     charts = {sid for sid, kind, box in sig if kind == "graphicFrame"}
     # The five red agenda states share geometry. Prefer the specified page only if it matches.
@@ -75,16 +76,21 @@ def _match(sig, catalog, style=DEFAULT, preferred=None):
         if source == sig:
             return page
         converted = charts & set(STYLE_SLOTS[style].get(page, ()))
-        if not converted:
+        has_overlay = style == DEFAULT and page in (*CAPTION_EDGE,19)
+        if not converted and not has_overlay:
             continue
         expected = set()
         for sid, kind, box in source:
-            if style == DEFAULT and page == 19 and sid == 32 and 31 in converted:
+            if style == DEFAULT and page == 19 and sid == 32 and (31 in converted or not any(v[0]==32 for v in sig)):
                 continue
             if sid in converted:
                 kind = "graphicFrame"
-                if style == DEFAULT and page == 41:
-                    box = (*box[:3], round(5.47 - box[1], 2))
+            edge=CAPTION_EDGE.get(page,{}).get(sid)
+            if style == DEFAULT and edge and (sid,kind,box) not in sig:
+                # Signatures are rounded to 0.01 inch before matching.
+                new_box=next((b for k,t,b in sig if sid==k and t==kind and len(b)==4 and
+                              b[:3]==box[:3] and abs(b[1]+b[3]-edge)<.011),None)
+                if new_box is not None:box=new_box
             expected.add((sid, kind, box))
         if sig == expected:
             return page

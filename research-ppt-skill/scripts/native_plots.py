@@ -22,7 +22,7 @@ SLOTS = {
 }
 STYLE_SLOTS = {
     DEFAULT: dict(SLOTS),  # SLOTS remains the original 73-page API.
-    'scholar': {7:(25,), 9:(76,), 10:(6148,), 13:(44,45,46)},
+    'scholar': {3:(3,), 7:(25,), 9:(76,), 10:(6148,), 13:(44,45,46)},
 }
 for family in PRIMARY:
     STYLE_SLOTS[family].update({n:tuple(row['plots']) for n,row in STYLES_INDEX[family].items()
@@ -245,14 +245,14 @@ def chart_xml(data, width, height, style=DEFAULT):
         _c(s, "idx", i)
         _c(s, "order", i)
         _cache(s, "tx", col, [series["name"]], True, True)
-        color = COLORS[i]
+        color = COLORS[(i+data.palette_start)%len(COLORS)]
         if bar:
             _fill(_c(s, "spPr"), color)
             _c(s, "invertIfNegative", 0)
             if data.emphasis is not None:
                 pt_override = _c(s, "dPt")
                 _c(pt_override, "idx", data.x.index(data.emphasis))
-                _fill(_c(pt_override, "spPr"), COLORS[1])
+                _fill(_c(pt_override, "spPr"), COLORS[(1+data.palette_start)%len(COLORS)])
             _cache(s, "cat", "A", data.x, True)
             _cache(s, "val", col, series["values"])
         else:
@@ -276,6 +276,13 @@ def chart_xml(data, width, height, style=DEFAULT):
                         point = _c(s, "dPt")
                         _c(point, "idx", j)
                         _marker(point, i, color)
+            if data.fit_line:
+                line=_c(s, 'trendline')
+                _c(line,'name').text=series['name']+'拟合'
+                _stroke(line,color,1.5)
+                _c(line,'trendlineType','linear')
+                _c(line,'dispRSqr',0)
+                _c(line,'dispEq',0)
             _cache(s, "xVal", "A", data.x)
             _cache(s, "yVal", col, series["values"])
             _c(s, "smooth", 0)

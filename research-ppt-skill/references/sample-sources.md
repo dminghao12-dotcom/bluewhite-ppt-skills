@@ -1,5 +1,8 @@
 # 学者红和学术蓝的样稿来源
 
+[新版三份样稿的论文、数据、图号和模拟说明](case-studies.md)
+
+
 ### 组会文献汇报
 
 《自注意力如何处理长句》的[学者红](../assets/reports/paper.json)与[学术蓝](../assets/reports/academic/paper.json)使用 Vaswani 等的 [Attention Is All You Need，2017 年会议版](https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf) 图 1、图 2、式（1）、第 3.2.2 节和第 3.5 节。比较结果使用会议版表 2 和表 3。表 2 的英法大模型得分为 41.0。学术蓝将表 3 的头数、层数与随机失活率并列展示，柱高为开发集基础版 25.8 分减去所选设置的分数。未换算的原值保存在该页备注。注意力可视化单独引用 [arXiv 第七版第 13 页图 3](https://arxiv.org/pdf/1706.03762v7#page=13)。图内公式随论文原图展示。分组验证是组会讨论建议。

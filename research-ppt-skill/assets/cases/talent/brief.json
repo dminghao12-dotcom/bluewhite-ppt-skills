@@ -1,0 +1,223 @@
+{
+  "style": "scholar",
+  "title": "高校教学科研岗人才竞选答辩（模拟）",
+  "slides": [
+    {
+      "role": "封面",
+      "goal": "高校教学科研岗位人才竞选答辩",
+      "width": 56
+    },
+    {
+      "role": "目录",
+      "goal": "个人履历、教学、代表作、社会服务、聘期计划",
+      "width": 40,
+      "chapter": 1
+    },
+    {
+      "role": "个人履历",
+      "goal": "候选人教育经历、工作履历与近四年教学负担",
+      "width": 238,
+      "images": [
+        {
+          "file": "@/reports/media/talent-03-10.jpg",
+          "fit": "cover",
+          "slot": 10
+        }
+      ],
+      "plots": [
+        "bar"
+      ],
+      "component": "月桂荣誉"
+    },
+    {
+      "role": "教学育人",
+      "goal": "两项荣誉、三年课程建设和四次教学交流",
+      "width": 252,
+      "images": [
+        {
+          "file": "@/reports/media/talent-06-91.jpg",
+          "slot": 91,
+          "region": [
+            0.0,
+            0,
+            0.213,
+            1
+          ]
+        },
+        {
+          "file": "@/reports/media/talent-06-91.jpg",
+          "slot": 801,
+          "region": [
+            0.262,
+            0,
+            0.475,
+            1
+          ]
+        },
+        {
+          "file": "@/reports/media/talent-06-91.jpg",
+          "slot": 802,
+          "region": [
+            0.524,
+            0,
+            0.737,
+            1
+          ]
+        },
+        {
+          "file": "@/reports/media/talent-06-91.jpg",
+          "slot": 803,
+          "region": [
+            0.786,
+            0,
+            0.999,
+            1
+          ]
+        }
+      ],
+      "component": "四张照片"
+    },
+    {
+      "role": "教学育人",
+      "goal": "学生独立讲图与跨学科培养，核对培养人数",
+      "width": 189,
+      "images": [
+        {
+          "file": "@/reports/media/talent-07-26.jpg",
+          "fit": "cover",
+          "slot": 26
+        },
+        {
+          "file": "@/reports/media/talent-07-32.jpg",
+          "fit": "cover",
+          "slot": 32
+        }
+      ],
+      "plots": [
+        "bar"
+      ],
+      "component": "双栏红签"
+    },
+    {
+      "role": "研究背景",
+      "goal": "如何判断学生真正理解了图中证据",
+      "width": 222,
+      "images": [
+        {
+          "file": "@/reports/media/talent-09-76.jpg",
+          "fit": "cover",
+          "slot": 76
+        },
+        {
+          "file": "@/reports/media/talent-09-5122.jpg",
+          "fit": "cover",
+          "slot": 5122
+        },
+        {
+          "file": "@/reports/media/talent-09-5124.jpg",
+          "fit": "cover",
+          "slot": 5124
+        },
+        {
+          "file": "@/reports/media/talent-09-5126.jpg",
+          "fit": "cover",
+          "slot": 5126
+        }
+      ],
+      "component": "侧签"
+    },
+    {
+      "role": "代表性成果",
+      "goal": "代表作一，脑成像读图的分层评价量表和本人贡献",
+      "width": 194,
+      "images": [
+        {
+          "file": "@/reports/media/talent-10-6146.jpg",
+          "fit": "cover",
+          "slot": 6146
+        },
+        {
+          "file": "@/reports/media/talent-10-6148.jpg",
+          "fit": "cover",
+          "slot": 6148
+        },
+        {
+          "file": "@/reports/media/talent-10-6150.jpg",
+          "fit": "cover",
+          "slot": 6150
+        }
+      ],
+      "component": "代表作分区"
+    },
+    {
+      "role": "代表性成果",
+      "goal": "代表作二，六个教学班的独立读图考核与对照",
+      "width": 264,
+      "plots": [
+        "bar"
+      ],
+      "tables": [
+        [
+          7,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "component": "热力表"
+    },
+    {
+      "role": "科研项目",
+      "goal": "五个科研与教改项目及本人分工",
+      "width": 237,
+      "images": [
+        {
+          "file": "@/reports/media/talent-11-12.jpg",
+          "fit": "cover",
+          "slot": 12
+        }
+      ],
+      "tables": [
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "role": "社会服务",
+      "goal": "按四个评分项目比较两校初评和复评分歧",
+      "width": 179,
+      "images": [
+        {
+          "file": "@/reports/media/talent-10-6148.jpg",
+          "slot": 44,
+          "region": [
+            0.49,
+            0.478,
+            1,
+            1
+          ]
+        }
+      ],
+      "plots": [
+        "bar",
+        "bar"
+      ],
+      "component": "旗签结论"
+    },
+    {
+      "role": "研究计划",
+      "goal": "未来三年的研究工作、人才培养和实验条件",
+      "width": 305,
+      "component": "三栏计划"
+    },
+    {
+      "role": "致谢",
+      "goal": "回到申报岗位与工作重点",
+      "width": 43
+    }
+  ]
+}

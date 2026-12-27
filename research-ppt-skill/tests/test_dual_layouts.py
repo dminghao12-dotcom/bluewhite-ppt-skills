@@ -22,7 +22,7 @@ from template_slots import objects, frame
 class DualTests(unittest.TestCase):
     def test_default_and_explicit_search(self):
         self.assertEqual(PRIMARY, ('scholar','academic'))
-        self.assertEqual([len(featured(s)) for s in PRIMARY], [46,85])
+        self.assertEqual([len(featured(s)) for s in PRIMARY], [48,87])
         self.assertEqual([len(DESIGNS[s]) for s in PRIMARY], [33,16])
         for style in PRIMARY:
             self.assertEqual(set(STYLES_INDEX[style])-set(candidates(style=style)),RESERVE[style])

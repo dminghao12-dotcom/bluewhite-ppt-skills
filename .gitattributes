@@ -1,1 +1,2 @@
 research-ppt-skill/assets/showcase/**/data/*.csv -text whitespace=cr-at-eol
+research-ppt-skill/assets/cases/**/media/*.csv -text whitespace=cr-at-eol

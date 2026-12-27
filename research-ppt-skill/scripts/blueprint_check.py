@@ -15,7 +15,7 @@ from blueprint import density
 from style_library import DEFAULT, STYLES_INDEX, job_style, template_path, open_deck, load_job
 from native_plots import replace_frame, chart_xml
 from plot_data import resolve_plots
-from template_slots import frame, seed_empty_cell
+from template_slots import frame, seed_empty_cell, protect_original_figures
 from scholar_native import recenter
 from template_package import NS, R, TemplatePackage, _rels, _target
 from template_slots import activate, detail_rect, image_for_slot, objects, picture_fill, paragraph_text, paragraphs, EMBED
@@ -162,6 +162,7 @@ def check(spec_path, out, template, pdf=None):
             if expected not in rels.values() or ET.tostring(ET.fromstring(package.read(expected)), method='c14n') != ET.tostring(ET.fromstring(original._parts[expected]), method='c14n'):
                 problems.append(label+' 版式变化')
             slots = objects(after)
+            protect_original_figures(before,style,n,job.get('images',{}))
             source_slots = objects(before)
             if style=='scholar' and catalog[n].get('extended') and n!=33:
                 recenter(before,[''.join(slots['text'][sid].xpath('.//a:t/text()',namespaces=NS)) for sid in (7,8)])
@@ -215,6 +216,9 @@ def check(spec_path, out, template, pdf=None):
                     problems.append(label+' 讲稿不一致')
             b = density(after, catalog[n]['ignore'])
             print(f'{label} 字宽 {b}/{a}，内容图位 {len(catalog[n]["pictures"])}')
+            if 'heat' in job:
+                from component_pages import apply_heat
+                apply_heat(before,job,style)
             if _styles(before, job.get('images', {})) != _styles(after, job.get('images', {})):
                 problems.append(label+' 形状、位置、分组或文字样式与原稿不一致')
     if problems:

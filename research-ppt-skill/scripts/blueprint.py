@@ -6,14 +6,15 @@ from pathlib import Path
 import sys
 
 from template_package import NS
-from academic_fit import STRUCTURAL, USES, parse_ratios, rank
+from academic_fit import STRUCTURAL, USES, parse_ratios
+from layout_search import PURPOSE, rank_layouts
 from scholar_native import recenter
 from extended_layouts import DESIGNS, PRIMARY, RESERVE
 from style_library import ORIGINAL_INDEX, featured
 from native_plots import STYLE_SLOTS, attach
 from style_library import DEFAULT, STYLES, STYLES_INDEX, job_style, open_deck, style_id, template_path, load_job, validate_job
 from plot_data import resolve_plots
-from template_slots import (PALETTE, activate, text_plan, frame, objects, paragraphs,
+from template_slots import (protect_original_figures, PALETTE, activate, text_plan, frame, objects, paragraphs,
                             paragraph_text, run_details, set_image, set_table, set_text, weighted)
 
 FILENAME, DIGEST = STYLES[DEFAULT]['file'], STYLES[DEFAULT]['digest']
@@ -134,7 +135,7 @@ def _fill(page, spec, base, messages, style=DEFAULT):
     n = spec['page']
     meta = STYLES_INDEX[style][n]
     slots = objects(page.root)
-    unknown = set(spec) - {'page','notes','active','plots',*KEEP,*KEEP.values()}
+    unknown = set(spec) - {'page','notes','active','plots','heat',*KEEP,*KEEP.values()}
     if unknown:
         raise ValueError(f'未知字段 {sorted(unknown)}')
     if style == 'scholar' and meta.get('extended') and n != 33:
@@ -153,6 +154,7 @@ def _fill(page, spec, base, messages, style=DEFAULT):
     for sid in meta['ignore']:
         for node in slots['text'][sid].findall('p:txBody//a:t', NS):
             node.text = ''
+    protect_original_figures(page.root, style, n, spec.get('images', {}))
     for kind, lookup in slots.items():
         items = spec.get(kind, {})
         kept = spec.get(KEEP[kind], [])
@@ -193,6 +195,10 @@ def _fill(page, spec, base, messages, style=DEFAULT):
                         raise ValueError(f'饼图 #{sid} 与百分比文字 #{field} 不一致')
             else:
                 set_table(sh, value, label, messages)
+    if 'heat' in spec:
+        from component_pages import apply_heat
+        if not isinstance(spec['heat'],dict):raise ValueError('heat 须是表格编号与热力范围的映射')
+        apply_heat(page.root,spec,style)
     for raw, data in resolve_plots(plots,base).items():
         sid = int(raw)
         sh = slots['images'].get(sid)
@@ -206,11 +212,21 @@ def _fill(page, spec, base, messages, style=DEFAULT):
 
 
 def preview_slide(deck, n, style):
-    """Render the teaching figures for extended layouts. Keep plan fields blank."""
+    """Show filled, de-identified references. Scaffolds always start from the clean native template."""
     page = deck.add_slide(n)
     design = DESIGNS.get(style, {}).get(n)
     if design:
         _fill(page, design.manifest(style,n), None, [], style)
+    elif style in STYLES_INDEX:
+        from template_slots import ASSETS
+        sample=None
+        if style=='scholar' and n<=17:
+            sample=load_job(ASSETS/'reports/talent.json')['slides'][n-1]
+        elif n in (51,52,90,91) and STYLES_INDEX[style][n].get('extended'):
+            bundle=json.loads((ASSETS/'reports/components.json').read_text(encoding='utf-8'))
+            sample=next(s for s in bundle[style] if s['page']==n)
+        if sample is not None:
+            _fill(page, sample, ASSETS, [], style)
     return page
 
 
@@ -340,7 +356,7 @@ def main():
     listing.add_argument('--images', type=int, help='只显示内容图位数相符的版式，装饰不计')
     listing.add_argument('--width', type=int, help='按与预估文字宽度的接近程度排序')
     listing.add_argument('--plots', type=int, help='指定要在原页容纳的可编辑科研图表数')
-    listing.add_argument('--relation',choices=tuple(USES),help='按证据之间的关系选学术蓝原页')
+    listing.add_argument('--relation',choices=tuple(dict.fromkeys([*USES,*PURPOSE])),help='按要讲的内容和证据关系检索两套版式')
     listing.add_argument('--ratios',help='按顺序列出本页全部图片宽高比，例 16:9,4:3。另需原生图时加 --plots')
     for name in ('inspect','plan','build','sample'):
         p = commands.add_parser(name, help=dict(inspect='查看图位、文字与字号', plan='生成可填写 JSON',
@@ -385,11 +401,7 @@ def main():
             matched = [n for n in matched if len(STYLE_SLOTS[style].get(n,())) >= args.plots]
         placements={}
         if args.relation or args.ratios:
-            if style!='academic':
-                raise ValueError('原页关系和图片比例匹配仅适用于学术蓝。')
-            ratios=parse_ratios(args.ratios)
-            deck=open_deck(template_path(style=style),style) if ratios else None
-            placements=dict(rank(matched,args.relation,ratios,args.plots,args.width,catalog,STYLE_SLOTS[style],deck))
+            placements=dict(rank_layouts(matched,args.relation,parse_ratios(args.ratios),args.plots,args.width,style))
             matched=list(placements)
         if not matched:
             raise ValueError('没有符合条件的版式，请调整关键词或拆分页内材料。')

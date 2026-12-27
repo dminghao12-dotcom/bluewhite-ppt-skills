@@ -30,13 +30,17 @@ def dependencies():
 
 def custom_job(folder, key):
     """Exercise start → external CSV → editable chart on a fresh, unrelated topic."""
-    from reports import start
+    from layout_search import materialize
     from contextlib import redirect_stdout
     from io import StringIO
 
     # P41 in each library accepts three panels but uses different object IDs.
     with redirect_stdout(StringIO()):
-        draft = start('defense' if key == 'scholar' else 'research', folder, '41', key)
+        path=folder.parent/'用途.json'
+        path.write_text(json.dumps(dict(style=key,slides=[dict(role='分组数据',goal='三间教室，三组同口径数据',plots=['bar']*3)]),ensure_ascii=False),encoding='utf-8')
+        plan=materialize(path,folder,'research')
+        if plan['pages'][0]['chosen']['page']!=41:raise ValueError('三组同尺度对照未能按材料找到原模板')
+        draft=json.loads((folder/'content.json').read_text(encoding='utf-8'))
     item = draft['slides'][0]
     title = '三间教室的照明用电量'
     draft['title'] = title
@@ -81,7 +85,16 @@ def main():
     from style_library import DEFAULT, STYLES, PRIMARY, style_id, template_path, load_job
     selected = [style_id(args.style)] if args.style else list(PRIMARY)
     failed = []
+    from case_reports import CASES,check_case,prepare_case
     tasks=[]
+    case_names={}
+    for kind,(family,title,count,charts) in CASES.items():
+        if family not in selected:continue
+        check_case(kind)
+        print(f'  {title}　已重新匹配 {count} 页及 {charts} 张图表的位置',flush=True)
+        if args.full:
+            case_names[title]=kind
+            tasks.append((family,ROOT/'assets/cases'/kind/'content.json',title))
     for key in selected:
         if args.full:
             tasks.extend((key, report_source(k,key), STYLES[key]['name']+' '+label)
@@ -94,6 +107,8 @@ def main():
             template_path(style=key)
             with tempfile.TemporaryDirectory(prefix='PPT test ') as tmp:
                 fresh = source is None
+                if label in case_names:
+                    source = prepare_case(case_names[label],Path(tmp)/'样稿项目')
                 if fresh:
                     source = custom_job(Path(tmp)/'新材料',key)
                 job = load_job(source)
@@ -119,6 +134,11 @@ def main():
                     if proof.count('src="data:image/png;base64,')!=len(job['slides']):
                         raise ValueError('缺少逐页模板对照图')
                 charts = sum(len(p['charts']) for p in report['pages'])
+                if label in case_names:
+                    expected=CASES[case_names[label]][3]
+                    if (charts!=expected or not all(p.get('layout_match') for p in report['pages'])
+                            or any(not c['embedded'] for p in report['pages'] for c in p['charts'])):
+                        raise ValueError('新样稿的模板复核或可编辑数据表不完整')
                 if fresh:
                     if charts != 3 or any(not c['embedded'] for p in report['pages'] for c in p['charts']):
                         raise ValueError('新数据未生成三张内嵌工作簿的图表。')

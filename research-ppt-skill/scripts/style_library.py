@@ -9,6 +9,7 @@ from lxml import etree as ET
 from template_package import (A, NS, P, R, TemplatePackage, _bytes, _drop, _file_image,
                               _link, _rels, _rels_path, _xml)
 from template_slots import ASSETS, EMBED, file_bytes
+import component_pages
 from extended_layouts import PRIMARY, RESERVE, DESIGNS, extend_deck
 
 DEFAULT = 'academic'
@@ -35,6 +36,13 @@ STYLES_INDEX[DEFAULT] = {r['page']:r for r in json.loads(
 ORIGINAL_INDEX = {key:dict(rows) for key,rows in STYLES_INDEX.items()}
 for key,designs in DESIGNS.items():
     STYLES_INDEX[key].update({n:design.profile(key,n) for n,design in designs.items()})
+
+
+for key, extra in component_pages.PAGES.items():
+    for number, row in extra.items():
+        if number in STYLES_INDEX[key]:raise RuntimeError('组件页编号重复')
+        donor=STYLES_INDEX[key][row['source_pages'][0]]
+        STYLES_INDEX[key][number]=dict(row,ignore=donor['ignore'],decor=donor['decor'])
 
 
 def featured(style):
@@ -154,6 +162,7 @@ def open_deck(path, style, logo=None, base=None):
     """Normalize only a private in-memory copy, also used by the independent shape check."""
     deck = TemplatePackage(path)
     extend_deck(deck,style)
+    component_pages.install(deck,style)
     if style == DEFAULT:
         if logo and logo != 'template':
             blob, ext, _ = file_bytes(logo, base)
@@ -170,6 +179,13 @@ def open_deck(path, style, logo=None, base=None):
     for n in ORIGINAL_INDEX[style]:
         name = deck._order[n-1]
         root, rels = _xml(parts[name]), _rels(parts,name)
+        # Keep the evidence above its caption. The donor arrow touches the first legend.
+        if n==9:
+            arrow=component_pages._get(root,90)
+            arrow.getparent().remove(arrow)
+        if n==10:
+            component_pages._place(component_pages._get(root,6150),(4.359,5.034,4.304,.836))
+            component_pages._place(component_pages._get(root,36),(4.36,5.885,4.30,.358))
         # Strip sample descriptions and editor metadata, not the actual figure masks.
         for nv in root.findall('.//p:cNvPr', NS):
             nv.attrib.pop('descr', None)

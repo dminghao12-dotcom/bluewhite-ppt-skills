@@ -2,26 +2,49 @@
 
 <p align="center">
   <strong>把论文、实验数据和工作记录做成可编辑的 PPT</strong><br>
-  <a href="#快速开始">快速开始</a> · <a href="#scholar">学者红</a> · <a href="#academic">学术蓝</a> · <a href="#工作汇报">工作汇报</a>
+  <a href="#快速开始">快速开始</a> · <a href="#新版样稿">新版样稿</a> · <a href="#scholar">学者红</a> · <a href="#academic">学术蓝</a> · <a href="#工作汇报">工作汇报</a>
 </p>
 
 ## 快速开始
 
-**把下面这句话发给智能体，就能安装学者红和学术蓝。** 适用于 Codex 等能联网、读写文件和运行 Python 的智能体。
+把这句话发给能联网、读写文件和运行 Python 的智能体，就能安装学者红和学术蓝。
 
 ```text
 请按 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 里的 INSTALL.md 安装科研 PPT 技能并自检。
 ```
 
-智能体会自动获取安装文件、配置依赖并自检。装好后发来材料和要求，比如「用学术蓝做一份 10 分钟的中期答辩 PPT，附逐页讲稿。」
+装好后，把论文、图表或申报材料交给智能体，说明汇报场合和时长。已有安装包也可以直接发给它，说「请解压安装这个 Skill，配好依赖并自检」。
+
+[轻量安装包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.5.0/research-ppt-skill-lite-v4.5.0.zip) · [高清安装包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.5.0/research-ppt-skill-v4.5.0.zip) · [安装与排错](INSTALL.md) · [工作汇报安装](INSTALL.md#工作汇报安装)
+
+## 新版样稿
+
+**v4.5.0**　这次主要改了选模板的方式。讲一条曲线的局部变化，放大图就排在主图旁边。比较三组实验，三张图用同一套刻度并排放。人才竞选沿用了学者红的履历栏、月桂和项目表。
+
+[![文献汇报、开题答辩和人才竞选的六张代表页](docs/images/research-4.5/samples.jpg)](docs/images/research-4.5/samples.jpg)
+
+| 用途 | 主题 | 全稿缩略图 | 下载 |
+| --- | --- | --- | --- |
+| 文献汇报 | 上海口袋绿地的降温距离 | [查看 10 页](research-ppt-skill/assets/cases/paper/preview.jpg) | [PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.5.0/paper-shanghai.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.5.0/paper-shanghai.pdf) · [讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.5.0/paper-shanghai.docx) |
+| 开题答辩 | 考虑放电间隔的锂离子电池容量预测 | [查看 10 页](research-ppt-skill/assets/cases/defense/preview.jpg) | [PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.5.0/defense-battery.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.5.0/defense-battery.pdf) · [讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.5.0/defense-battery.docx) |
+| 人才竞选 | 医学图像教学与学习评价（模拟） | [查看 12 页](research-ppt-skill/assets/cases/talent/preview.jpg) | [PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.5.0/talent-teaching.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.5.0/talent-teaching.pdf) · [讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.5.0/talent-teaching.docx) |
+
+**[三份完整稿打包下载](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.5.0/research-reports-v4.5.0.zip)**　共 32 页，17 张图表带可编辑工作簿。文献汇报用论文原图和补充表，开题答辩用 NASA 公开数据，人才竞选为模拟示例。[资料来源](research-ppt-skill/references/case-studies.md#资料出处与使用范围)
+
+<details>
+<summary>对照学者红原模板看人才竞选的三页改动</summary>
+
+[![左侧为脱敏模板，右侧为新稿。沿用履历表和月桂，活动照拆为四张，成果页放入两张表和复测图](docs/images/research-4.5/scholar-comparison.jpg)](docs/images/research-4.5/scholar-comparison.jpg)
+
+</details>
+
+两种安装包都带这三份稿的图、数据和逐页讲稿。装好后可以直接说「用这个 Skill 把首页三份样稿都做一遍」。[本地复现步骤](research-ppt-skill/README.md#复现首页三份稿)
 
 觉得好用，欢迎点一下右上角的 **Star**。遇到问题或想加新版式，可以[提 Issue](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/issues)。
 
-[安装与排错](INSTALL.md) · [工作汇报安装说明](INSTALL.md#工作汇报安装)
-
 ## 科研汇报
 
-每张图按从左到右、从上到下的顺序展示**组会文献、开题或中期答辩、人才竞选、科研汇报**。点击报告标题展开全稿，点击缩略图放大。
+下面两套各有四份整稿。每张图按从左到右、从上到下的顺序展示**组会文献、开题或中期答辩、人才竞选、科研汇报**。点击报告标题展开全稿，点击缩略图放大。
 
 <a name="scholar"></a>
 

@@ -27,7 +27,7 @@ class LiteTests(unittest.TestCase):
             subprocess.run([sys.executable, "-B", "-c", VERIFY], cwd=root, env=env, check=True)
             result = subprocess.check_output([sys.executable, "-B", "scripts/check_install.py", "--full"],
                                              cwd=root, env=env, encoding="utf-8")
-            self.assertEqual(result.count("通过 "), 8)
+            self.assertEqual(result.count("通过 "), 11)
             self.assertEqual(result.count("新材料验证完成"), 2)
 
 
@@ -37,8 +37,8 @@ sys.path.insert(0, "scripts")
 from style_library import STYLES, STYLES_INDEX, featured, PRIMARY, open_deck, template_path
 from blueprint import scaffold, preview_slide
 assert set(STYLES_INDEX) == set(STYLES)
-assert sum(len(pages) for pages in STYLES_INDEX.values()) == 139
-assert [len(featured(s)) for s in PRIMARY]==[46,85]
+assert sum(len(pages) for pages in STYLES_INDEX.values()) == 143
+assert [len(featured(s)) for s in PRIMARY]==[48,87]
 for key, pages in STYLES_INDEX.items():
     deck = open_deck(template_path(style=key), key)
     for n in pages:

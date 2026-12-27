@@ -52,13 +52,18 @@ def compare(folder, report, template=None):
 h1{font-size:24px}h2{font-size:17px;margin:2rem 0 .5rem}figure{display:grid;grid-template-columns:1fr 1fr;margin:0;gap:12px}
 img{width:100%;background:white;display:block}p{margin:.3em 0}li{color:#7d4016}
 @media(max-width:800px){figure{grid-template-columns:1fr}}</style>
-<h1>左侧为原页，右侧为成稿</h1><p>窄屏依次上下排列。点击成稿放大检查图例、坐标轴、换行和剪裁。</p>""")
+<h1>左侧为模板参考，右侧为成稿</h1><p>脱敏页和组件页用教学示例展示布局。窄屏依次上下排列。点击成稿放大检查图例、坐标轴、换行和剪裁。</p>""")
         for row in report["pages"]:
             i, n = row["slide"], row["page"]
             card = by_page[n]
             f.write(f"<h2>{STYLES[style]['name']} 原页 {n}　{escape(card['name'])}　／　成稿 {i}</h2>")
             f.write(f"""<figure><img loading="lazy" alt="原页 {n}" src="data:image/png;base64,{originals[n]}">
 <a href="slide-{i:02d}.png"><img loading="lazy" src="slide-{i:02d}.png" alt="成稿 {i}"></a></figure>""")
+            options=row.get('layout_match')
+            if options:
+                names='、'.join(options['chosen']['components'])
+                alternatives='、'.join('P'+str(v['page']) for v in options['alternatives']) or '无'
+                f.write(f"<p>用途　{escape(options['role'])}　　组件　{escape(names)}　　其他候选　{escape(alternatives)}</p>")
             stats=row.get('body_text')
             if stats:
                 f.write(f"<p>正文折算字宽　原文 {stats['original']}　成稿 {stats['actual']}。不含页题和章号，图中数据另看。</p>")
@@ -108,6 +113,18 @@ def finish(source, path, template, engine="auto", notes=False, no_render=False):
     if style=='academic':
         from academic_fit import assess
         report['findings'].extend(assess(job,source.resolve().parent,rows))
+    # Brief-created jobs get a second pass using final images, text lengths and chart count.
+    record=source.parent/'selection.json'
+    if record.is_file() and source.name=='content.json':
+        from layout_search import review_draft
+        prev=json.loads(record.read_text(encoding="utf-8-sig"))
+        if isinstance(prev,dict) and prev.get('scene') and prev.get('style')==style and prev.get('pages'):
+            if [v.get('chosen',{}).get('page') for v in prev['pages']]==[v['page'] for v in job['slides']]:
+                check_fit=review_draft(source,prev['scene'],folder/'选版复核',previous=prev)
+                for proof,rec in zip(report['pages'],check_fit['pages']):
+                    proof['layout_match']=rec
+            else:
+                print('成稿页序与原选版记录不同。请按新顺序运行 reports.py match 核对。')
     report["renderer"] = renderer
     for row, actual in zip(rows, report["pages"]):
         if row["page"] != actual["template_page"]:

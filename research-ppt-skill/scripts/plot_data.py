@@ -21,6 +21,8 @@ class Plot:
     source: str
     y_bounds: object = None
     emphasis: object = None
+    fit_line: bool = False
+    palette_start: int = 0
 
     @property
     def columns(self):
@@ -159,7 +161,7 @@ def read_plot(spec, base):
     if not isinstance(spec, dict) or spec.get("kind") not in ("line", "scatter", "bar"):
         raise ValueError("图表 kind 可选 line、scatter、bar")
     kind = spec["kind"]
-    allowed = {"kind", "source", "x_title", "y_title", "window", "y_bounds", "names", "emphasis"}
+    allowed = {"kind", "source", "x_title", "y_title", "window", "y_bounds", "names", "emphasis", "fit_line", "palette_start"}
     if "file" in spec:
         raw = _text(spec["file"], "file")
         p = ASSETS / raw[2:] if raw.startswith("@/") else Path(base) / raw
@@ -235,6 +237,13 @@ def read_plot(spec, base):
     emphasis = spec.get("emphasis")
     if emphasis is not None and (kind != "bar" or len(series) != 1 or emphasis not in x):
         raise ValueError("emphasis 须是单系列柱状图中存在的分类名")
+    trend=spec.get('fit_line',False)
+    offset=spec.get('palette_start',0)
+    if not isinstance(trend,bool) or (trend and kind!='scatter'):
+        raise ValueError('fit_line=true 只适用于散点图')
+    if trend and any(len({x[i] for i,y in zip(keep,s['values']) if y is not None})<2 for s in result):
+        raise ValueError('拟合直线需要每组至少两个不同横坐标')
+    if type(offset)!=int or not 0<=offset<=3:raise ValueError('palette_start 应为 0 至 3')
     return Plot(
         kind,
         [x[i] for i in keep],
@@ -243,7 +252,7 @@ def read_plot(spec, base):
         _text(spec.get("y_title"), "y_title"),
         _text(spec.get("source"), "source"),
         bounds,
-        emphasis,
+        emphasis, trend, offset,
     )
 
 

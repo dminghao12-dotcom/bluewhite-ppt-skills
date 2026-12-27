@@ -16,7 +16,8 @@ import subprocess
 import sys
 import tempfile
 
-FIG_RE = re.compile(r"^(?:Fig(?:ure)?\.?\s*\d+\s*[\|:\.])", re.M | re.I)
+# Indented captions and two independent columns on one line are common in PDFs.
+FIG_RE = re.compile(r"(?:^|[ \t]{2,})[ \t]*((?:Fig(?:ure)?\.?|图)[ \t]*\d+[ \t]*[|:.：｜])", re.M | re.I)
 
 
 def _fitz():

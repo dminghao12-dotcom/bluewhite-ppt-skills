@@ -380,3 +380,25 @@ def activate(root, section):
         left, right = shape[49+offset], shape[dest+offset]
         swap_nodes(left, right, 'p:spPr')
         swap_nodes(left, right, 'p:spPr/a:xfrm')
+
+
+# User images stop above the existing caption fills. Heights are in slide inches.
+CAPTION_EDGE={25:{5:5.59},41:{27:5.47,30:5.47,33:5.47},67:{2:4.40,3:6.56}}
+
+
+def protect_original_figures(root, style, number, images):
+    """The blue source has an arrow over the sample flow and overlapping caption bands."""
+    if style != 'academic' or number not in (*CAPTION_EDGE,19) or not images:
+        return
+    slots = objects(root)['images']
+    ids = {int(k) for k in images}
+    if number == 19 and 31 in ids:
+        arrow = slots[31].getparent().find("p:sp/p:nvSpPr/p:cNvPr[@id='32']", NS)
+        if arrow is not None:
+            sh = arrow.getparent().getparent()
+            sh.getparent().remove(sh)
+    for sid,edge in CAPTION_EDGE.get(number,{}).items():
+        if sid in ids:
+            xf = slots[sid].find('p:spPr/a:xfrm',NS)
+            top = int(xf.find('a:off',NS).get('y'))
+            xf.find('a:ext',NS).set('cy',str(round(edge*EMU)-top))

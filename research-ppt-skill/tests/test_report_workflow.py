@@ -102,7 +102,7 @@ class ReportWorkflows(unittest.TestCase):
                                 self.assertTrue(raw.startswith('@/'))
                                 self.assertNotIn('..',Path(raw).parts)
                                 self.assertTrue((BASE/'assets'/raw[2:]).is_file())
-                draft=start(kind,Path(td)/kind,style='学术蓝')
+                draft=start(kind,Path(td)/kind,style='学术蓝',example_order=True)
                 self.assertEqual(draft['style'],'academic')
                 self.assertEqual([s['page'] for s in draft['slides']],
                                  [s['page'] for s in job['slides']])

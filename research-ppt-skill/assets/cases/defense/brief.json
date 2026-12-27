@@ -1,0 +1,15 @@
+{
+ "style":"academic",
+ "slides":[
+  {"role":"封面","goal":"硕士论文开题答辩，说明研究对象和资料来源","width":52},
+  {"role":"原图与局部","goal":"对照整段衰减趋势与一次短时容量回升","plots":["line","zoom"],"width":132},
+  {"role":"文献比较","goal":"并列比较对回升幅度的模型假设与实际观测，指出验证缺口","images":["media/Qin-2016-Fig5.png","media/McKinney-2026-Fig6.png"],"width":218},
+  {"role":"实验条件","goal":"借助两张实验设施照片区分放电间隔与真实静置，定义预测目标","images":["media/battery.png","media/sharp-lab.jpg"],"width":198},
+  {"role":"分组数据","goal":"三只电芯同步测试，逐只对照四次长间隔的容量变化","plots":["bar","bar","bar"],"width":159},
+  {"role":"技术路线","goal":"比较沿用上次容量、依据历史变化预测和加入间隔的三个方案","width":258},
+  {"role":"可行性","goal":"核对留出电芯的七次长间隔，给出两个检验阈值","plots":["bar"],"width":180},
+  {"role":"局限与验证","goal":"识别四类风险，给出处理办法及结论边界","width":209},
+  {"role":"研究计划","stages":4,"goal":"依次安排记录复核、建模、预测回放与论文写作，将待复核的文献原图放在对应步骤旁","images":["media/Xu-2019-Fig1.png","media/Xu-2019-Fig2.png"],"width":240},
+  {"role":"致谢","goal":"收束研究问题并致谢","width":52}
+ ]
+}

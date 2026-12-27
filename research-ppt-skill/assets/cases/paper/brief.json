@@ -1,0 +1,91 @@
+{
+  "style": "academic",
+  "title": "上海口袋绿地的降温能延伸多远？",
+  "original_only": true,
+  "slides": [
+    {
+      "role": "封面",
+      "goal": "上海口袋绿地的降温能延伸多远？",
+      "width": 53
+    },
+    {
+      "role": "实验条件",
+      "goal": "上海外环内的 41 处口袋绿地",
+      "width": 165,
+      "images": [
+        "media/Fig1.jpg"
+      ]
+    },
+    {
+      "role": "主图精读",
+      "goal": "面积较大的绿地通常更凉",
+      "width": 127,
+      "images": [
+        "media/Fig2.jpg",
+        "media/Fig3.jpg"
+      ]
+    },
+    {
+      "role": "方法原理",
+      "goal": "如何从温差曲线读出降温距离？",
+      "width": 223,
+      "plots": [
+        "line"
+      ]
+    },
+    {
+      "role": "并列对照",
+      "goal": "37 处绿地的平均降温距离为 132 米",
+      "width": 136,
+      "plots": [
+        "bar",
+        "scatter"
+      ]
+    },
+    {
+      "role": "并列对照",
+      "goal": "绿地越大，降温就越远吗？",
+      "width": 252,
+      "images": [
+        "media/Fig5A.png",
+        "media/Fig5B.png"
+      ]
+    },
+    {
+      "role": "分组数据",
+      "goal": "不同植被组合的降温表现",
+      "width": 174,
+      "images": [
+        "media/Fig4.jpg",
+        "media/Fig6A.png",
+        "media/Fig6D.png"
+      ]
+    },
+    {
+      "role": "读数核对",
+      "goal": "周边绿地斑块越密，降温距离往往越短",
+      "width": 184,
+      "plots": [
+        "bar",
+        "bar",
+        "bar"
+      ],
+      "tables": [
+        [
+          10,
+          3
+        ]
+      ]
+    },
+    {
+      "role": "局限与验证",
+      "goal": "能把 132 米直接用在街区规划里吗？",
+      "width": 229
+    },
+    {
+      "role": "致谢",
+      "goal": "换一种环带宽度，首峰还在原处吗？",
+      "width": 57
+    }
+  ]
+}

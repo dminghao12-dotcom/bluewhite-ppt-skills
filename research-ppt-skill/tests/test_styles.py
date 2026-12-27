@@ -58,7 +58,7 @@ class StyleTests(unittest.TestCase):
             raise
 
     def test_catalog(self):
-        self.assertEqual([len(STYLES_INDEX[k]) for k in NEW], [50])
+        self.assertEqual([len(STYLES_INDEX[k]) for k in NEW], [52])
         for key in NEW:
             self.assertEqual(style_id(STYLES[key]['name']),key)
             for n,row in STYLES_INDEX[key].items():
@@ -67,7 +67,7 @@ class StyleTests(unittest.TestCase):
             self.assertEqual(candidates(style=key),featured(key))
             self.assertEqual(candidates(style=key,include_all=True),list(STYLES_INDEX[key]))
         self.assertEqual(parse_pages('3,学术贡献,3','scholar'),[3,10,3])
-        for bad in ['51','61-65','0','60-2']:
+        for bad in ['53','61-65','0','60-2']:
             with self.assertRaises(ValueError):
                 parse_pages(bad,'scholar')
         with self.assertRaises(ValueError):

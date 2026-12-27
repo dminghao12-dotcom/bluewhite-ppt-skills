@@ -14,13 +14,48 @@ PREFIX = 'research-ppt-skill/'
 MATERIAL = SHARED_MATERIAL + ['academic/data/三方案降幅.csv','academic/data/独立开窗试算.csv']
 REPORT_FILES = {f'reports/{prefix}{key}':style
                 for style,prefix in (('scholar',''),('academic','academic/')) for key in REPORTS}
+CASE_MEDIA = {
+    'paper': (
+        'Fig1.jpg',
+        'Fig2.jpg',
+        'Fig3.jpg',
+        'Fig4.jpg',
+        'Fig5A.png',
+        'Fig5B.png',
+        'Fig6A.png',
+        'Fig6D.png',
+        'S1_17号样地拟合曲线.csv',
+        'S1_37处温差与距离.csv',
+        '补充表1_样地强度与距离.csv',
+    ),
+    'defense': (
+        'B0005.csv',
+        'B0018_intervals.csv',
+        'McKinney-2026-Fig6.png',
+        'Qin-2016-Fig5.png',
+        'Xu-2019-Fig1.png',
+        'Xu-2019-Fig2.png',
+        'all_discharges.csv',
+        'battery.png',
+        'sharp-lab.jpg',
+        'synchronous_events.csv',
+    ),
+    'talent': (
+        '模拟读图评分.csv',
+        '模拟跨校复核.csv',
+    ),
+}
 FILES = [
+    'scripts/case_reports.py', 'references/case-studies.md',
+    *[f'assets/cases/{key}/{file}' for key in CASE_MEDIA
+      for file in ('brief.json','content.json','preview.jpg')],
+    *[f'assets/cases/{key}/media/{file}' for key,files in CASE_MEDIA.items() for file in files],
     'SKILL.md', 'README.md', 'INSTALL.md', 'LICENSE', 'requirements.txt', 'agents/openai.yaml',
-    'scripts/academic_fit.py', 'scripts/scholar_native.py', 'scripts/scholar_pages.py',
+    'scripts/layout_search.py', 'scripts/component_pages.py', 'scripts/academic_fit.py', 'scripts/scholar_native.py', 'scripts/scholar_pages.py',
     'scripts/extended_layouts.py', 'references/extended-pages.md',
     'assets/dual-scholar.json', 'assets/dual-academic.json', 'scripts/reports.py',
     *[f'assets/{name}.{ext}' for name in REPORT_FILES for ext in ('json','jpg')],
-    'assets/reports/media/long.png',
+    'assets/reports/media/long.png','assets/reports/components.json','references/layout-search.md',
     *[f'assets/reports/media/talent-{name}.jpg' for name in (
         '03-10','03-3','04-111','04-120','04-70','06-91','07-25','07-26','07-32',
         '09-76','09-5122','09-5124','09-5126','10-6146','10-6148','10-6150',

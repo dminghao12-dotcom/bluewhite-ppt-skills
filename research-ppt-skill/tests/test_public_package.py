@@ -57,10 +57,10 @@ class PublicPackageTests(unittest.TestCase):
                     encoding='utf-8', env={**os.environ, 'PYTHONPATH': '', 'PYTHONIOENCODING': 'utf-8',
                                            'PPT_BLUE_TEMPLATE': '', 'BLUEWHITE_TEMPLATE': ''})
 
-            self.assertEqual(len(run('scripts/blueprint.py', 'list').splitlines()), 85)
+            self.assertEqual(len(run('scripts/blueprint.py', 'list').splitlines()), 87)
             self.assertEqual(run('scripts/blueprint.py','styles').count('就绪'),2)
             checked = run('scripts/check_install.py','--full')
-            self.assertEqual(checked.count('通过 '),8)
+            self.assertEqual(checked.count('通过 '),11)
             self.assertEqual(checked.count('新材料验证完成'),2)
             run('scripts/finish.py','assets/room-curve.json','-o','out/curves.pptx','--no-render')
             result=json.loads((root/'out/curves-review/report.json').read_text(encoding='utf-8'))
