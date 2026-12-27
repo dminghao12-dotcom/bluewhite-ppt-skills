@@ -28,11 +28,53 @@ def dependencies():
                          f'。请在同一个 Python 环境运行 "{sys.executable}" -m pip install -r "{ROOT / "requirements.txt"}"')
 
 
+def custom_job(folder, key):
+    """Exercise start → external CSV → editable chart on a fresh, unrelated topic."""
+    from reports import start
+    from contextlib import redirect_stdout
+    from io import StringIO
+
+    # P41 in each library accepts three panels but uses different object IDs.
+    with redirect_stdout(StringIO()):
+        draft = start('defense' if key == 'scholar' else 'research', folder, '41', key)
+    item = draft['slides'][0]
+    title = '三间教室的照明用电量'
+    draft['title'] = title
+    source = '安装测试用假设数据。单位为千瓦时，连续记录三天。'
+    (folder/'media'/'照明.csv').write_text(
+        '日期,甲教室,乙教室,丙教室\n周一,14,11,9\n周二,12,10,8\n周三,10,9,8\n',
+        encoding='utf-8')
+    finding = '从周一到周三，甲教室用电量减少 4 千瓦时，三间教室中降幅最大。'
+    if key == 'scholar':
+        fields = {7:'1.1', 8:title,
+                  101:{'runs':['同一时段记录三间教室的用电量，按','相同刻度','比较三天的变化。']},
+                  102:'甲教室', 103:{'runs':['从 14 降到 10 千瓦时，减少了 ','4',' 千瓦时。']},
+                  104:'乙教室', 105:{'runs':['每天少用 ','1',' 千瓦时。']},
+                  106:'丙教室', 107:{'runs':['后两天用电量均为 ','8',' 千瓦时。']},
+                  108:finding}
+        ids = (201,202,203)
+    else:
+        fields = {90:'1.1', 92:title, 25:'甲教室从 14 降到 10 千瓦时。',
+                  24:'乙教室每天少用 1 千瓦时。', 26:'丙教室后两天均为 8 千瓦时。',
+                  29:'甲教室',32:'乙教室',35:'丙教室',5:finding}
+        ids = (27,30,33)
+    if set(map(str,fields)) != set(item['text']) or set(map(str,ids)) != set(item['plots']):
+        raise ValueError('新稿字段与三图原页不一致，请核对安装版本。')
+    item['text'] = {str(k):v for k,v in fields.items()}
+    item['notes'] = '讲解\n先对照三间教室周一和周三的读数。' + finding + '\n\n资料与口径\n' + source
+    for sid,name in zip(ids,('甲教室','乙教室','丙教室')):
+        item['plots'][str(sid)] = dict(kind='bar',file='media/照明.csv',x_column='日期',
+            columns=[name],x_title='日期',y_title='用电量 (kWh)',source=source,y_bounds=[0,18])
+    target = folder/'content.json'
+    target.write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    return target
+
+
 def main():
     cli = argparse.ArgumentParser(description='核对安装环境，试跑结束后自动清理本次临时目录。')
     cli.add_argument('--style',help='仅检查指定风格。省略时检查两套主风格。')
     cli.add_argument('--render',action='store_true',help='同时测试本机导出 PDF 与原页对照')
-    cli.add_argument('--full',action='store_true',help='复现所选风格的全部整稿，同时检查 Word 讲稿')
+    cli.add_argument('--full',action='store_true',help='复现整稿，检查 Word 讲稿，再从空白清单和新 CSV 制稿')
     args = cli.parse_args()
     print('Python',sys.version.split()[0],sys.executable,flush=True)
     dependencies()
@@ -44,13 +86,17 @@ def main():
         if args.full:
             tasks.extend((key, report_source(k,key), STYLES[key]['name']+' '+label)
                          for k,label in REPORTS.items())
+            tasks.append((key,None,STYLES[key]['name']+' 新材料'))
         else:
             tasks.append((key,ROOT/'assets'/('dual-'+key+'.json'),STYLES[key]['name']))
     for key,source,label in tasks:
         try:
             template_path(style=key)
-            job = load_job(source)
             with tempfile.TemporaryDirectory(prefix='PPT test ') as tmp:
+                fresh = source is None
+                if fresh:
+                    source = custom_job(Path(tmp)/'新材料',key)
+                job = load_job(source)
                 out = Path(tmp)/'trial.pptx'
                 cmd = [sys.executable,'-B',str(ROOT/'scripts'/'finish.py'),str(source),'-o',str(out)]
                 if args.full:
@@ -72,8 +118,14 @@ def main():
                     proof = (Path(tmp)/'trial-review'/'compare.html').read_text(encoding='utf-8')
                     if proof.count('src="data:image/png;base64,')!=len(job['slides']):
                         raise ValueError('缺少逐页模板对照图')
-                print(f"  {label} 通过 {len(report['pages'])} 页，原生图表 "
-                      f"{sum(len(p['charts']) for p in report['pages'])} 张，提示 {len(report['findings'])} 项", flush=True)
+                charts = sum(len(p['charts']) for p in report['pages'])
+                if fresh:
+                    if charts != 3 or any(not c['embedded'] for p in report['pages'] for c in p['charts']):
+                        raise ValueError('新数据未生成三张内嵌工作簿的图表。')
+                    print(f"  {label}验证完成，已从独立 CSV 生成三幅可编辑图表和讲稿。",flush=True)
+                else:
+                    print(f"  {label} 通过 {len(report['pages'])} 页，原生图表 "
+                          f"{charts} 张，提示 {len(report['findings'])} 项",flush=True)
                 for item in report['findings']:
                     print('   ',item['pages'],item['message'])
         except (ValueError,OSError,subprocess.SubprocessError) as exc:

@@ -234,17 +234,75 @@ def picture_fill(shape):
     return fill if fill is not None else shape.find('p:spPr/a:blipFill', NS)
 
 
-def set_image(page, shape, spec, base, reserve_bottom=0):
+def image_for_slot(shape, spec, base, *, academic=False):
+    """Respect the original rounded picture mask even on viewers ignoring its negative crop."""
+    if isinstance(spec,str):
+        spec={'file':spec}
+    blob,ext,ratio=file_bytes(spec['file'],base)
+    geom=shape.find('p:spPr/a:prstGeom',NS)
+    if (not academic or spec.get('fit','contain')!='contain' or
+            geom is None or geom.get('prst')!='roundRect' or shape.tag!=f'{{{P}}}pic'):
+        return blob,ext,ratio
+    _,_,w,h=frame(shape)
+    target=w/h
+    if abs(ratio/target-1)<0.025:
+        return blob,ext,ratio
+    # Keep source bytes on disk. Embed the original pixels in a transparent
+    # viewport of the frame's ratio. No changes to group transforms or strokes.
+    with Image.open(BytesIO(blob)) as src:
+        size=max(src.width,round(src.height*target)),max(src.height,round(src.width/target))
+        if size[0]*size[1]>32_000_000:
+            raise ValueError('原图与圆角图框比例相差过大，请换匹配的原页。')
+        image=Image.new('RGBA',size)
+        image.paste(src.convert('RGBA'),((size[0]-src.width)//2,(size[1]-src.height)//2))
+        stream=BytesIO()
+        image.save(stream,format='PNG')
+        return stream.getvalue(),'png',target
+
+
+def detail_rect(shape, region, ratio):
+    """Place an explicitly selected region into an original rectangular PPT picture.
+    Keep the entire source inside the package. Expand the window if needed to
+    avoid changing the figure's aspect ratio, never drop part of the selection.
+    """
+    from math import isfinite
+    geom=shape.find('p:spPr/a:prstGeom',NS)
+    if shape.tag!=f'{{{P}}}pic' or geom is None or geom.get('prst')!='rect':
+        raise ValueError('局部放大请使用矩形原图框。')
+    if (not isinstance(region,list) or len(region)!=4 or
+            not all(type(v) in (int,float) and 0<=v<=1 and isfinite(v) for v in region)):
+        raise ValueError('region 须为归一化的左、上、右、下四个坐标，范围 0 至 1。')
+    l,t,r,b=region
+    if r<=l or b<=t:
+        raise ValueError('region 需要有效的宽和高。')
+    _,_,w,h=frame(shape)
+    box_aspect=w/h/ratio
+    width=max(r-l,(b-t)*box_aspect)
+    height=width/box_aspect
+    if min(width,height)<.0001 or max(width,height)>1.000001:
+        raise ValueError('选区与原图框比例不符，请调整选区或改用其他矩形框。')
+    x=max(0,min(1-width,(l+r-width)/2))
+    y=max(0,min(1-height,(t+b-height)/2))
+    return {side:str(max(0,round(value*100000))) for side,value in
+            zip(('l','t','r','b'),(x,y,1-x-width,1-y-height))}
+
+
+def set_image(page, shape, spec, base, reserve_bottom=0, *, academic=False):
     if isinstance(spec, str):
         spec = {'file':spec}
     if not isinstance(spec,dict) or not spec.get('file'):
         raise ValueError(f'图片 #{shape[0][0].get("id")} 请填写 PNG 或 JPEG 的 file 路径')
-    if set(spec)-{'file','fit','alt'} or not isinstance(spec.get('alt',''),str):
-        raise ValueError('图片仅支持 file、fit 和文字说明 alt')
+    if set(spec)-{'file','fit','alt','region'} or not isinstance(spec.get('alt',''),str):
+        raise ValueError('图片仅支持 file、fit、alt 和 region')
     fit = spec.get('fit', 'contain')
     if fit not in ('cover', 'contain'):
         raise ValueError('图片 fit 应为 contain（完整）或 cover（居中裁切）')
-    blob, ext, ratio = file_bytes(spec['file'], base)
+    blob, ext, ratio = image_for_slot(shape, spec, base, academic=academic)
+    region=None
+    if 'region' in spec:
+        if fit!='contain' or reserve_bottom:
+            raise ValueError('局部放大不能和自动裁切或底部遮挡同时使用。')
+        region=detail_rect(shape,spec['region'],ratio)
     fill = picture_fill(shape)
     blip = fill.find('a:blip', NS)
     rid = page.replace_image(blip.get(EMBED), blob, ext)
@@ -277,6 +335,9 @@ def set_image(page, shape, spec, base, reserve_bottom=0):
         dx,dy = (w-iw)/2,(h-reserve_bottom-ih)/2
         for key,gap in [('l',dx/iw),('r',dx/iw),('t',dy/ih),('b',(dy+reserve_bottom)/ih)]:
             crop.set(key,str(round(-100000*gap)))
+    if region is not None:
+        crop.attrib.clear()
+        crop.attrib.update(region)
     nv = shape[0].find('p:cNvPr', NS)
     nv.attrib.pop('descr', None)
     nv.attrib.pop('title', None)
@@ -286,8 +347,8 @@ def set_image(page, shape, spec, base, reserve_bottom=0):
 
 def activate(root, section):
     """复用原稿目录的高亮样式。只交换样式，不交换文字、位置和形状 ID。"""
-    if type(section) is not int or not 1 <= section <= 5:
-        raise ValueError('原稿第 5 页目录 active 取 1–5')
+    if type(section) is not int or not 0 <= section <= 5:
+        raise ValueError('原稿第 5 页目录 active 取 0–5，0 为全章总览')
     if section == 1:
         return
     shape = {int(s[0][0].get('id')): s for s in root.xpath('.//p:sp|.//p:cxnSp', namespaces=NS)}
@@ -298,7 +359,21 @@ def activate(root, section):
             raise ValueError('目录结构不匹配，请使用原版模板')
         old.getparent().replace(old, deepcopy(new))
         new.getparent().replace(new, old)
-    dest = (49, 55, 61, 67, 74)[section-1]
+    states=(49,55,61,67,74)
+    if section==0:
+        # The original blue tab can also cover all five sections at once.
+        for dest in states[1:]:
+            for offset in (3,4):
+                path='p:txBody/a:p/a:r/a:rPr'
+                el=shape[dest+offset].find(path,NS)
+                el.getparent().replace(el,deepcopy(shape[49+offset].find(path,NS)))
+            for offset in (0,2):
+                el=shape[dest+offset].find('p:spPr',NS)
+                base=deepcopy(shape[49+offset].find('p:spPr',NS))
+                base.replace(base.find('a:xfrm',NS),deepcopy(el.find('a:xfrm',NS)))
+                el.getparent().replace(el,base)
+        return
+    dest = states[section-1]
     for offset in (3, 4):
         swap_nodes(shape[49+offset], shape[dest+offset], 'p:txBody/a:p/a:r/a:rPr')
     for offset in (0, 2):

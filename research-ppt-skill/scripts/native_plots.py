@@ -18,6 +18,7 @@ SLOTS = {
     32: (26, 42),
     41: (27, 30, 33),
     48: (8,),
+    69: (9, 10, 11),  # 读数表右侧三幅同口径小图。
 }
 STYLE_SLOTS = {
     DEFAULT: dict(SLOTS),  # SLOTS remains the original 73-page API.
@@ -279,7 +280,11 @@ def chart_xml(data, width, height, style=DEFAULT):
             _cache(s, "yVal", col, series["values"])
             _c(s, "smooth", 0)
     if bar:
-        if len(data.series) * len(data.x) <= (4 if small else 8):
+        # Keep values legible on single-series panels with short category labels.
+        capacity = 4 if small else 8
+        if style == DEFAULT and len(data.series)==1 and width >= 3.8 and height >= 2.25:
+            capacity = max(capacity, 5)
+        if len(data.series) * len(data.x) <= capacity:
             labels = _c(plot, "dLbls")
             vals = [v for series in data.series for v in series["values"] if v is not None]
             fmt = "0.##" if any(not v.is_integer() for v in vals) else "0"

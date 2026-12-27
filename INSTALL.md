@@ -6,19 +6,21 @@
 请按 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 的 INSTALL.md 安装科研 PPT 技能，配好依赖，用学者红和学术蓝各做一份样稿。
 ```
 
+如果已经下载 ZIP，找到内含 `SKILL.md`、`assets/` 和 `scripts/` 的 `research-ppt-skill` 文件夹。解压后保留它的完整结构。用 GitHub 的 **Code → Download ZIP** 下载整个仓库时，只需把其中的技能文件夹交给助手即可。用 Releases 下载时，制稿请选择下表中的技能包。`academic-reports` 和 `scholar-reports` 是成品示例。
+
 ### 1. 选择安装包
 
-科研汇报默认使用 v4.4.0 轻量包，包含学者红和学术蓝各四份整稿、配图、数据和逐页预览。需要高分辨率图片或重跑热平衡模型时选完整包。工作汇报使用独立安装包。下载到临时目录，解压前核对 SHA-256。
+科研汇报默认使用 v4.4.2 轻量包，包含学者红和学术蓝各四份整稿、配图、数据和逐页预览。需要高分辨率图片或重跑热平衡模型时选完整包。工作汇报使用独立安装包。下载到临时目录，解压前核对 SHA-256。
 
 | 安装包 | 技能目录 |
 | --- | --- |
-| [科研轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/research-ppt-skill-lite-v4.4.0.zip) | `research-ppt-skill` |
-| [科研完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/research-ppt-skill-v4.4.0.zip) | `research-ppt-skill` |
+| [科研轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/research-ppt-skill-lite-v4.4.2.zip) | `research-ppt-skill` |
+| [科研完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/research-ppt-skill-v4.4.2.zip) | `research-ppt-skill` |
 | [工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip) | `blue-report-ppt` |
 
 ```text
-440ae00c8d10ed3826234edb0cf03e6593610d195bdc3459caa585030be8cd65  research-ppt-skill-lite-v4.4.0.zip
-e4674250cc163de7a0a4c0ab52b1c773b47b96d37b4526f553b2960be67bb908  research-ppt-skill-v4.4.0.zip
+2355bc30cbf8eecf3fc0758b6150cf932edac2a10cb98a6b44cd7c7e0475dac1  research-ppt-skill-lite-v4.4.2.zip
+cadb8c4cf8cab2b683b3decff442f518f73d4e27c8376704d1f59398e6c021a3  research-ppt-skill-v4.4.2.zip
 c22fa6891cabbb9e2104c6cfff8e165c7a27467663c9ea66bce5c6c4141b16d5  blue-report-ppt.zip
 ```
 
@@ -66,9 +68,31 @@ python scripts/check_install.py
 python scripts/reports.py demo defense --style both -o out/同题答辩
 ```
 
-上面的命令用学者红和学术蓝各生成一份 11 页答辩稿。将 `defense` 换为 `paper`、`talent` 或 `research` 可以更换场合，换为 `all` 可生成两种风格的八份整稿。只要一套时，用 `--style 学者红` 或 `--style 学术蓝`。每份均附逐页 Word 讲稿。若已安装 LibreOffice 或带 pywin32 的 Windows PowerPoint，在 `demo` 命令末尾加 `--render` 可同时输出 PDF。两种安装包均可离线生成八份整稿。
+上面的命令生成两份同题答辩稿，学者红 11 页，学术蓝 8 页。将 `defense` 换为 `paper`、`talent` 或 `research` 可以更换场合，换为 `all` 可生成两种风格的八份整稿，共 93 页。只要一套时，用 `--style 学者红` 或 `--style 学术蓝`。每份均附逐页 Word 讲稿。若已安装 LibreOffice 或带 pywin32 的 Windows PowerPoint，在 `demo` 命令末尾加 `--render` 可同时输出 PDF。两种安装包均可离线生成八份整稿。
 
-更换材料时用 [新建清单](research-ppt-skill/README.md#用自己的内容起稿)，不要直接把示例业绩和数据用于正式汇报。
+**验证新材料**　换电脑或首次部署时，可用下列命令检查八份整稿、Word 讲稿和红蓝两种模板的 CSV 替换。自检会新建临时项目，依次验证空白清单、原页、三幅可编辑图表和内嵌工作簿。测试数据为教学假设，运行后自动清理。
+
+```bash
+python scripts/check_install.py --full
+```
+
+加 `--render` 可同时验证 PDF 和逐页对照。上一步的 `demo` 会保留样稿，适合查看效果。自检不会保存成品。
+
+### 5. 用自己的资料制作科研 PPT
+
+用户已经说明汇报类型时直接起稿。未说明时先确认组会文献、开题或中期答辩、人才竞选、科研汇报中的哪一种。把本次项目单独存放，按材料、听众和时长选择版式。请助手先读技能目录下的 `SKILL.md` 及相应样稿，按[新稿填写说明](research-ppt-skill/README.md#用自己的内容起稿)操作。
+
+```bash
+python scripts/reports.py start 中期答辩 --style 学术蓝 -o out/我的答辩
+```
+
+将图片和数据放进新稿的 `media/`。助手用 `guide.json` 比对位置，按本次材料填写 `content.json`，保留原页编号、图位和颜色分段。填完后运行下列命令。没有渲染器时可加 `--no-render` 生成 PPTX 和 Word，并明确告知用户图文排版尚需核对。
+
+```bash
+python scripts/finish.py out/我的答辩/content.json -o out/我的答辩/中期答辩.pptx --notes
+```
+
+### 6. 工作汇报的验证
 
 **工作汇报包**　用包里的模拟数据生成 12 页述职示例，检查页数、文件结构和模板文字残留。
 
@@ -82,7 +106,7 @@ python scripts/tpl.py check out/work.pptx --lib assets/library.pptx
 
 若已有 LibreOffice 或可用的 Windows PowerPoint，可另行验证科研预览，运行 `python scripts/check_install.py --render`。缺少渲染器时仍可生成可编辑的 PPTX。
 
-### 5. 告知使用者如何开始
+### 7. 告知使用者如何开始
 
 分别说明安装位置、Python 环境和试跑结果，给出示例文件位置。区分结构检查与渲染检查。下一条消息可以直接发「用学者红把附件做成 10 分钟的答辩 PPT，附逐页讲稿」。如果技能列表没有刷新，再重启 Codex。
 

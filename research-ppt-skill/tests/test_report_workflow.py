@@ -86,7 +86,7 @@ class ReportWorkflows(unittest.TestCase):
     def test_academic_samples_and_new_drafts(self):
         self.assertEqual(source('paper','学术蓝'),source('paper','academic'))
         with tempfile.TemporaryDirectory() as td, redirect_stdout(StringIO()):
-            for kind,expected in zip(REPORTS,(10,11,17,15)):
+            for kind,expected in zip(REPORTS,(8,8,12,15)):
                 path=source(kind,'academic')
                 job=load_job(path)
                 self.assertEqual(job['style'],'academic')
@@ -113,7 +113,7 @@ class ReportWorkflows(unittest.TestCase):
                     self.assertNotIn(sample,raw)
                 if kind=='talent':
                     agenda=[s for s in draft['slides'] if s['page']==5]
-                    self.assertEqual([s['active'] for s in agenda],list(range(1,6)))
+                    self.assertEqual([s['active'] for s in agenda],[0])
                     self.assertTrue(all(53 in s['keep_text'] for s in agenda))
 
     def test_both_styles_preflight_before_writing(self):
@@ -129,3 +129,24 @@ class ReportWorkflows(unittest.TestCase):
             self.assertIn('已有同名文件',p.stderr)
             self.assertFalse((Path(td)/'scholar').exists())
             self.assertEqual(protected.read_bytes(),b'original')
+
+    def test_blue_original_page_routing(self):
+        from reports import BLUE_ORIGINALS
+        from style_library import ORIGINAL_INDEX
+        flat=[n for _,pages in BLUE_ORIGINALS for n in pages]
+        self.assertEqual(sorted(flat),list(range(1,74)))
+        used=set()
+        for k in REPORTS:
+            for row in load_job(source(k,'academic'))['slides']:
+                self.assertIn(row['page'],ORIGINAL_INDEX['academic'])
+                used.add(row['page'])
+        self.assertTrue({15,19,21,27,28,31,32,33,37,41,43,45,47,58,65,67,69,70}<=used)
+        with tempfile.TemporaryDirectory() as tmp,redirect_stdout(StringIO()):
+            path=Path(tmp)/'所有原页'
+            start('paper',path,'1-73','学术蓝')
+            guide=json.loads((path/'guide.json').read_text())
+            self.assertEqual([r['blue_template']['original'] for r in guide],list(range(1,74)))
+            for item in guide:
+                for alt in item['blue_template']['alternatives']:
+                    self.assertNotEqual(item['page'],alt['page'])
+                    self.assertIn(alt['page'],ORIGINAL_INDEX['academic'])

@@ -28,6 +28,7 @@ class LiteTests(unittest.TestCase):
             result = subprocess.check_output([sys.executable, "-B", "scripts/check_install.py", "--full"],
                                              cwd=root, env=env, encoding="utf-8")
             self.assertEqual(result.count("通过 "), 8)
+            self.assertEqual(result.count("新材料验证完成"), 2)
 
 
 VERIFY = """

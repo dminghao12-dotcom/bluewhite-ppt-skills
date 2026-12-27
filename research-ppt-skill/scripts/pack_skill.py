@@ -16,7 +16,7 @@ REPORT_FILES = {f'reports/{prefix}{key}':style
                 for style,prefix in (('scholar',''),('academic','academic/')) for key in REPORTS}
 FILES = [
     'SKILL.md', 'README.md', 'INSTALL.md', 'LICENSE', 'requirements.txt', 'agents/openai.yaml',
-    'scripts/scholar_native.py', 'scripts/scholar_pages.py',
+    'scripts/academic_fit.py', 'scripts/scholar_native.py', 'scripts/scholar_pages.py',
     'scripts/extended_layouts.py', 'references/extended-pages.md',
     'assets/dual-scholar.json', 'assets/dual-academic.json', 'scripts/reports.py',
     *[f'assets/{name}.{ext}' for name in REPORT_FILES for ext in ('json','jpg')],

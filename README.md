@@ -7,17 +7,19 @@
 
 ## 快速开始
 
-把下面这句话发给 Codex，或交给能运行 Python 的本地助手。
+把下面这句话发给 Codex 或能读写文件、运行 Python 的 Agent。
 
 ```text
 请按 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 的 INSTALL.md 安装科研 PPT 技能，配好依赖，用学者红和学术蓝各做一份样稿。
 ```
 
-[科研轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/research-ppt-skill-lite-v4.4.0.zip) · [科研完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/research-ppt-skill-v4.4.0.zip) · [工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip) · [安装说明](INSTALL.md)
+**[下载科研制稿技能 ZIP（推荐）](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/research-ppt-skill-lite-v4.4.2.zip)** · [高清素材完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/research-ppt-skill-v4.4.2.zip) · [安装说明](INSTALL.md) · [工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip)
+
+已经下载 ZIP？把整个包和你的材料交给 Agent，告诉它「解压后读 SKILL.md，按原模板帮我做一份 10 分钟的中期答辩，附逐页讲稿」。两种制稿包都能生成下面八份样稿。
 
 ## 科研汇报
 
-每张图从左到右、从上到下依次是**组会文献、开题或中期答辩、人才竞选、科研汇报**。点报告标题展开全部页面，点缩略图放大。
+每张图按从左到右、从上到下的顺序展示**组会文献、开题或中期答辩、人才竞选、科研汇报**。点击报告标题展开全稿，点击缩略图放大。
 
 <a name="scholar"></a>
 
@@ -25,14 +27,14 @@
 
 [![学者红四类汇报内页](docs/images/scholar-grid.jpg)](docs/images/scholar-grid.jpg)
 
-**[下载学者红四份完整稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-reports-v4.4.0.zip)**　PPTX · PDF · Word 讲稿
+**[下载学者红四份完整稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-reports-v4.4.2.zip)**　PPTX · PDF · Word 讲稿
 
 <details>
 <summary><a name="paper"></a><strong>组会文献汇报</strong>　自注意力如何处理长句 · 10&nbsp;页</summary>
 
 从一个英文长句入手，对照论文里的模型图、公式和两项翻译实验，讨论注意力图能解释什么。
 
-[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-paper.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-paper.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-paper.docx) · [整稿清单](research-ppt-skill/assets/reports/paper.json)
+[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-paper.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-paper.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-paper.docx) · [整稿清单](research-ppt-skill/assets/reports/paper.json)
 
 <table>
   <tr>
@@ -62,7 +64,7 @@
 
 这份中期答辩从九个座位的采光差异讲到测量方案、假设读数和现场复测。用于开题时可把进展部分换成可行性与预期检验。
 
-[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-defense.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-defense.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-defense.docx) · [整稿清单](research-ppt-skill/assets/reports/defense.json)
+[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-defense.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-defense.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-defense.docx) · [整稿清单](research-ppt-skill/assets/reports/defense.json)
 
 <table>
   <tr>
@@ -93,7 +95,7 @@
 
 沿用长江学者候选人答辩示例的五章顺序，完整呈现个人经历、立德树人、学术贡献、社会服务和发展计划。人物与业绩为模拟情境。
 
-[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-talent.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-talent.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-talent.docx) · [整稿清单](research-ppt-skill/assets/reports/talent.json)
+[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-talent.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-talent.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-talent.docx) · [整稿清单](research-ppt-skill/assets/reports/talent.json)
 
 <table>
   <tr>
@@ -134,7 +136,7 @@
 
 用三天的室温教学模拟解释卧室为何比室外晚四小时达到峰值，再比较遮阳和夜间通风各自适用的时段。
 
-[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-research.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-research.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/scholar-research.docx) · [整稿清单](research-ppt-skill/assets/reports/research.json)
+[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-research.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-research.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/scholar-research.docx) · [整稿清单](research-ppt-skill/assets/reports/research.json)
 
 <table>
   <tr>
@@ -167,105 +169,87 @@
 
 [![学术蓝四类汇报内页](docs/images/academic-grid.jpg)](docs/images/academic-grid.jpg)
 
-**[下载学术蓝四份完整稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-reports-v4.4.0.zip)**　PPTX · PDF · Word 讲稿
+**[下载学术蓝四份完整稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-reports-v4.4.2.zip)**　PPTX · PDF · Word 讲稿
 
 <details>
-<summary><a name="academic-paper"></a><strong>组会文献汇报</strong>　自注意力如何处理长句 · 10&nbsp;页</summary>
+<summary><a name="academic-paper"></a><strong>组会文献汇报</strong>　自注意力如何处理长句 · 8&nbsp;页</summary>
 
-结合论文原图解释远距离联系，再用两项翻译实验区分整句得分和单个词的作用。
+放大论文原图中两个词的连线落点。把头数、层数和随机失活率放在同一刻度下，比较翻译得分。
 
-[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-paper.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-paper.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-paper.docx) · [整稿清单](research-ppt-skill/assets/reports/academic/paper.json)
+[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-paper.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-paper.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-paper.docx) · [整稿清单](research-ppt-skill/assets/reports/academic/paper.json)
 
 <table>
   <tr>
     <td width="33%" align="center"><a href="docs/images/academic/paper/01.jpg"><img src="docs/images/academic/paper/01.jpg" width="320" alt="组会文献汇报 01　封面"></a><br><sub>01　封面</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/paper/02.jpg"><img src="docs/images/academic/paper/02.jpg" width="320" alt="组会文献汇报 02　研究问题与模型结构"></a><br><sub>02　研究问题与模型结构</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/paper/03.jpg"><img src="docs/images/academic/paper/03.jpg" width="320" alt="组会文献汇报 03　多头注意力怎样计算"></a><br><sub>03　多头注意力怎样计算</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/paper/02.jpg"><img src="docs/images/academic/paper/02.jpg" width="320" alt="组会文献汇报 02　自注意力怎样联系相隔很远的词"></a><br><sub>02　自注意力怎样联系相隔很远的词</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/paper/03.jpg"><img src="docs/images/academic/paper/03.jpg" width="320" alt="组会文献汇报 03　动词 making 和远处的词怎样联系？"></a><br><sub>03　动词 making 和远处的词怎样联系？</sub></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="docs/images/academic/paper/04.jpg"><img src="docs/images/academic/paper/04.jpg" width="320" alt="组会文献汇报 04　一个动词与远处的词怎样联系"></a><br><sub>04　一个动词与远处的词怎样联系</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/paper/05.jpg"><img src="docs/images/academic/paper/05.jpg" width="320" alt="组会文献汇报 05　两项翻译任务的测试结果"></a><br><sub>05　两项翻译任务的测试结果</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/paper/06.jpg"><img src="docs/images/academic/paper/06.jpg" width="320" alt="组会文献汇报 06　注意力头数与开发集得分"></a><br><sub>06　注意力头数与开发集得分</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/paper/04.jpg"><img src="docs/images/academic/paper/04.jpg" width="320" alt="组会文献汇报 04　两项翻译任务的测试结果"></a><br><sub>04　两项翻译任务的测试结果</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/paper/05.jpg"><img src="docs/images/academic/paper/05.jpg" width="320" alt="组会文献汇报 05　哪些设置对翻译得分影响最大？"></a><br><sub>05　哪些设置对翻译得分影响最大？</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/paper/06.jpg"><img src="docs/images/academic/paper/06.jpg" width="320" alt="组会文献汇报 06　三类证据分别能说明什么"></a><br><sub>06　三类证据分别能说明什么</sub></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="docs/images/academic/paper/07.jpg"><img src="docs/images/academic/paper/07.jpg" width="320" alt="组会文献汇报 07　层数和随机失活率的影响"></a><br><sub>07　层数和随机失活率的影响</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/paper/08.jpg"><img src="docs/images/academic/paper/08.jpg" width="320" alt="组会文献汇报 08　论文中的证据能回答哪些问题"></a><br><sub>08　论文中的证据能回答哪些问题</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/paper/09.jpg"><img src="docs/images/academic/paper/09.jpg" width="320" alt="组会文献汇报 09　如何验证远距离联系的作用"></a><br><sub>09　如何验证远距离联系的作用</sub></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="docs/images/academic/paper/10.jpg"><img src="docs/images/academic/paper/10.jpg" width="320" alt="组会文献汇报 10　致谢与讨论"></a><br><sub>10　致谢与讨论</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/paper/07.jpg"><img src="docs/images/academic/paper/07.jpg" width="320" alt="组会文献汇报 07　如何检验远距离联系的作用"></a><br><sub>07　如何检验远距离联系的作用</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/paper/08.jpg"><img src="docs/images/academic/paper/08.jpg" width="320" alt="组会文献汇报 08　致谢与讨论"></a><br><sub>08　致谢与讨论</sub></td>
   </tr>
 </table>
 
 </details>
 
 <details>
-<summary><a name="academic-defense"></a><strong>开题或中期答辩</strong>　西向教室外遮阳 · 11&nbsp;页</summary>
+<summary><a name="academic-defense"></a><strong>开题或中期答辩</strong>　西向教室外遮阳 · 8&nbsp;页</summary>
 
-按座位对照遮阳前后的桌面照度。九组读数为教学假设，现场复测与学生反馈列入下一阶段。
+用九个座位的假设读数对照遮阳前后的采光，讲清已完成的计算和三周复测计划。开题时可换成可行性与预期检验。
 
-[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-defense.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-defense.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-defense.docx) · [整稿清单](research-ppt-skill/assets/reports/academic/defense.json)
+[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-defense.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-defense.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-defense.docx) · [整稿清单](research-ppt-skill/assets/reports/academic/defense.json)
 
 <table>
   <tr>
     <td width="33%" align="center"><a href="docs/images/academic/defense/01.jpg"><img src="docs/images/academic/defense/01.jpg" width="320" alt="开题或中期答辩 01　封面"></a><br><sub>01　封面</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/defense/02.jpg"><img src="docs/images/academic/defense/02.jpg" width="320" alt="开题或中期答辩 02　一间教室里的两种采光需求"></a><br><sub>02　一间教室里的两种采光需求</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/defense/03.jpg"><img src="docs/images/academic/defense/03.jpg" width="320" alt="开题或中期答辩 03　同一座位的两次测量"></a><br><sub>03　同一座位的两次测量</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/defense/02.jpg"><img src="docs/images/academic/defense/02.jpg" width="320" alt="开题或中期答辩 02　同一间教室，哪里最需要遮阳？"></a><br><sub>02　同一间教室，哪里最需要遮阳？</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/defense/03.jpg"><img src="docs/images/academic/defense/03.jpg" width="320" alt="开题或中期答辩 03　西向教室外遮阳的验证步骤"></a><br><sub>03　西向教室外遮阳的验证步骤</sub></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="docs/images/academic/defense/04.jpg"><img src="docs/images/academic/defense/04.jpg" width="320" alt="开题或中期答辩 04　外遮阳效果的验证步骤"></a><br><sub>04　外遮阳效果的验证步骤</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/defense/05.jpg"><img src="docs/images/academic/defense/05.jpg" width="320" alt="开题或中期答辩 05　九个座位的桌面照度"></a><br><sub>05　九个座位的桌面照度</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/defense/06.jpg"><img src="docs/images/academic/defense/06.jpg" width="320" alt="开题或中期答辩 06　离窗越远，照度降幅越小"></a><br><sub>06　离窗越远，照度降幅越小</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/defense/04.jpg"><img src="docs/images/academic/defense/04.jpg" width="320" alt="开题或中期答辩 04　百叶展开后，三个区域的照度各降了多少？"></a><br><sub>04　百叶展开后，三个区域的照度各降了多少？</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/defense/05.jpg"><img src="docs/images/academic/defense/05.jpg" width="320" alt="开题或中期答辩 05　照度降得最多的座位，遮阳后最暗吗？"></a><br><sub>05　照度降得最多的座位，遮阳后最暗吗？</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/defense/06.jpg"><img src="docs/images/academic/defense/06.jpg" width="320" alt="开题或中期答辩 06　同一组读数为什么有两种平均降幅？"></a><br><sub>06　同一组读数为什么有两种平均降幅？</sub></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="docs/images/academic/defense/07.jpg"><img src="docs/images/academic/defense/07.jpg" width="320" alt="开题或中期答辩 07　照度降幅与遮阳后的采光"></a><br><sub>07　照度降幅与遮阳后的采光</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/defense/08.jpg"><img src="docs/images/academic/defense/08.jpg" width="320" alt="开题或中期答辩 08　为什么全班平均降幅有两种结果"></a><br><sub>08　为什么全班平均降幅有两种结果</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/defense/09.jpg"><img src="docs/images/academic/defense/09.jpg" width="320" alt="开题或中期答辩 09　中期进度与待验证的问题"></a><br><sub>09　中期进度与待验证的问题</sub></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="docs/images/academic/defense/10.jpg"><img src="docs/images/academic/defense/10.jpg" width="320" alt="开题或中期答辩 10　现场复测要控制哪些条件"></a><br><sub>10　现场复测要控制哪些条件</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/defense/11.jpg"><img src="docs/images/academic/defense/11.jpg" width="320" alt="开题或中期答辩 11　致谢与讨论"></a><br><sub>11　致谢与讨论</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/defense/07.jpg"><img src="docs/images/academic/defense/07.jpg" width="320" alt="开题或中期答辩 07　中期进度与三周复测安排"></a><br><sub>07　中期进度与三周复测安排</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/defense/08.jpg"><img src="docs/images/academic/defense/08.jpg" width="320" alt="开题或中期答辩 08　致谢与讨论"></a><br><sub>08　致谢与讨论</sub></td>
   </tr>
 </table>
 
 </details>
 
 <details>
-<summary><a name="academic-talent"></a><strong>人才竞选</strong>　长江学者候选人模拟答辩 · 17&nbsp;页</summary>
+<summary><a name="academic-talent"></a><strong>人才竞选</strong>　长江学者模拟答辩 · 12&nbsp;页</summary>
 
-按五章介绍个人经历、教学工作、学术贡献、社会服务和研究计划。人物、业绩和经费均为模拟。
+用一页目录串起五章。结合教学案例、团队分工和项目经费，交代候选人的具体贡献。人物与业绩均为虚构示例。
 
-[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-talent.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-talent.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-talent.docx) · [整稿清单](research-ppt-skill/assets/reports/academic/talent.json)
+[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-talent.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-talent.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-talent.docx) · [整稿清单](research-ppt-skill/assets/reports/academic/talent.json)
 
 <table>
   <tr>
     <td width="33%" align="center"><a href="docs/images/academic/talent/01.jpg"><img src="docs/images/academic/talent/01.jpg" width="320" alt="人才竞选 01　封面"></a><br><sub>01　封面</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/02.jpg"><img src="docs/images/academic/talent/02.jpg" width="320" alt="人才竞选 02　个人基本情况"></a><br><sub>02　个人基本情况</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/talent/02.jpg"><img src="docs/images/academic/talent/02.jpg" width="320" alt="人才竞选 02　五章汇报提纲"></a><br><sub>02　五章汇报提纲</sub></td>
     <td width="33%" align="center"><a href="docs/images/academic/talent/03.jpg"><img src="docs/images/academic/talent/03.jpg" width="320" alt="人才竞选 03　教育与工作经历"></a><br><sub>03　教育与工作经历</sub></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/04.jpg"><img src="docs/images/academic/talent/04.jpg" width="320" alt="人才竞选 04　科研与教学荣誉"></a><br><sub>04　科研与教学荣誉</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/05.jpg"><img src="docs/images/academic/talent/05.jpg" width="320" alt="人才竞选 05　立德树人成效"></a><br><sub>05　立德树人成效</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/06.jpg"><img src="docs/images/academic/talent/06.jpg" width="320" alt="人才竞选 06　把神经科学研究带进本科课堂"></a><br><sub>06　把神经科学研究带进本科课堂</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/talent/04.jpg"><img src="docs/images/academic/talent/04.jpg" width="320" alt="人才竞选 04　教学建设与科研工作"></a><br><sub>04　教学建设与科研工作</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/talent/05.jpg"><img src="docs/images/academic/talent/05.jpg" width="320" alt="人才竞选 05　把科研读图训练带进本科课堂"></a><br><sub>05　把科研读图训练带进本科课堂</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/talent/06.jpg"><img src="docs/images/academic/talent/06.jpg" width="320" alt="人才竞选 06　我怎样指导学生确定研究问题"></a><br><sub>06　我怎样指导学生确定研究问题</sub></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/07.jpg"><img src="docs/images/academic/talent/07.jpg" width="320" alt="人才竞选 07　两个学生项目如何确定研究问题"></a><br><sub>07　两个学生项目如何确定研究问题</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/08.jpg"><img src="docs/images/academic/talent/08.jpg" width="320" alt="人才竞选 08　学术创新贡献"></a><br><sub>08　学术创新贡献</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/09.jpg"><img src="docs/images/academic/talent/09.jpg" width="320" alt="人才竞选 09　神经信号研究的三个观察层次"></a><br><sub>09　神经信号研究的三个观察层次</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/talent/07.jpg"><img src="docs/images/academic/talent/07.jpg" width="320" alt="人才竞选 07　神经信号研究的三个观察层次"></a><br><sub>07　神经信号研究的三个观察层次</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/talent/08.jpg"><img src="docs/images/academic/talent/08.jpg" width="320" alt="人才竞选 08　我怎样组织跨组复核"></a><br><sub>08　我怎样组织跨组复核</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/talent/09.jpg"><img src="docs/images/academic/talent/09.jpg" width="320" alt="人才竞选 09　主持的五项科研项目"></a><br><sub>09　主持的五项科研项目</sub></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/10.jpg"><img src="docs/images/academic/talent/10.jpg" width="320" alt="人才竞选 10　我负责设计两类记录的比较方案"></a><br><sub>10　我负责设计两类记录的比较方案</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/11.jpg"><img src="docs/images/academic/talent/11.jpg" width="320" alt="人才竞选 11　主持的科研项目及本人职责"></a><br><sub>11　主持的科研项目及本人职责</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/12.jpg"><img src="docs/images/academic/talent/12.jpg" width="320" alt="人才竞选 12　服务国家战略"></a><br><sub>12　服务国家战略</sub></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/13.jpg"><img src="docs/images/academic/talent/13.jpg" width="320" alt="人才竞选 13　与合作院校共享医学教学资源"></a><br><sub>13　与合作院校共享医学教学资源</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/14.jpg"><img src="docs/images/academic/talent/14.jpg" width="320" alt="人才竞选 14　工作发展潜力"></a><br><sub>14　工作发展潜力</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/15.jpg"><img src="docs/images/academic/talent/15.jpg" width="320" alt="人才竞选 15　下一阶段的研究和培养计划"></a><br><sub>15　下一阶段的研究和培养计划</sub></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/16.jpg"><img src="docs/images/academic/talent/16.jpg" width="320" alt="人才竞选 16　合作团队的任务分工"></a><br><sub>16　合作团队的任务分工</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/talent/17.jpg"><img src="docs/images/academic/talent/17.jpg" width="320" alt="人才竞选 17　致谢与讨论"></a><br><sub>17　致谢与讨论</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/talent/10.jpg"><img src="docs/images/academic/talent/10.jpg" width="320" alt="人才竞选 10　医学教学案例如何跨校共享"></a><br><sub>10　医学教学案例如何跨校共享</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/talent/11.jpg"><img src="docs/images/academic/talent/11.jpg" width="320" alt="人才竞选 11　下一阶段的研究分工与学生培养"></a><br><sub>11　下一阶段的研究分工与学生培养</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/talent/12.jpg"><img src="docs/images/academic/talent/12.jpg" width="320" alt="人才竞选 12　致谢与讨论"></a><br><sub>12　致谢与讨论</sub></td>
   </tr>
 </table>
 
@@ -274,15 +258,15 @@
 <details>
 <summary><a name="academic-research"></a><strong>科研汇报</strong>　城市热浪与住宅降温 · 15&nbsp;页</summary>
 
-用 72 小时的室温教学模拟，比较遮阳和夜间通风的效果，再讨论如何在住宅中验证。
+从 72 小时室温曲线放大关键时段，解释室内峰值为什么更晚，再比较遮阳和夜间通风的效果。数据来自教学模拟。
 
-[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-research.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-research.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/academic-research.docx) · [整稿清单](research-ppt-skill/assets/reports/academic/research.json)
+[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-research.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-research.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/academic-research.docx) · [整稿清单](research-ppt-skill/assets/reports/academic/research.json)
 
 <table>
   <tr>
     <td width="33%" align="center"><a href="docs/images/academic/research/01.jpg"><img src="docs/images/academic/research/01.jpg" width="320" alt="科研汇报 01　封面"></a><br><sub>01　封面</sub></td>
     <td width="33%" align="center"><a href="docs/images/academic/research/02.jpg"><img src="docs/images/academic/research/02.jpg" width="320" alt="科研汇报 02　西晒的卧室为何入夜仍热？"></a><br><sub>02　西晒的卧室为何入夜仍热？</sub></td>
-    <td width="33%" align="center"><a href="docs/images/academic/research/03.jpg"><img src="docs/images/academic/research/03.jpg" width="320" alt="科研汇报 03　楼板蓄热与室温峰值的延迟"></a><br><sub>03　楼板蓄热与室温峰值的延迟</sub></td>
+    <td width="33%" align="center"><a href="docs/images/academic/research/03.jpg"><img src="docs/images/academic/research/03.jpg" width="320" alt="科研汇报 03　室外降温后，室内为什么还在升温？"></a><br><sub>03　室外降温后，室内为什么还在升温？</sub></td>
   </tr>
   <tr>
     <td width="33%" align="center"><a href="docs/images/academic/research/04.jpg"><img src="docs/images/academic/research/04.jpg" width="320" alt="科研汇报 04　外遮阳怎样减少西窗得热？"></a><br><sub>04　外遮阳怎样减少西窗得热？</sub></td>

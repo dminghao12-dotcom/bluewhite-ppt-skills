@@ -59,7 +59,11 @@ img{width:100%;background:white;display:block}p{margin:.3em 0}li{color:#7d4016}
             f.write(f"<h2>{STYLES[style]['name']} 原页 {n}　{escape(card['name'])}　／　成稿 {i}</h2>")
             f.write(f"""<figure><img loading="lazy" alt="原页 {n}" src="data:image/png;base64,{originals[n]}">
 <a href="slide-{i:02d}.png"><img loading="lazy" src="slide-{i:02d}.png" alt="成稿 {i}"></a></figure>""")
-            f.write(f"<p>正文折算字宽　原文 {row['original']}　成稿 {row['actual']}</p>")
+            stats=row.get('body_text')
+            if stats:
+                f.write(f"<p>正文折算字宽　原文 {stats['original']}　成稿 {stats['actual']}。不含页题和章号，图中数据另看。</p>")
+            else:
+                f.write(f"<p>整页折算字宽　原文 {row['original']}　成稿 {row['actual']}</p>")
             warnings = row["messages"] + [a["message"] for a in report["findings"] if i in a["pages"]]
             if warnings:
                 f.write("<ul>" + "".join("<li>" + escape(m) + "</li>" for m in warnings) + "</ul>")
@@ -101,6 +105,9 @@ def finish(source, path, template, engine="auto", notes=False, no_render=False):
         if not preview.is_file():
             raise ValueError("未导出预览 PDF，请用本地办公软件另存并检查")
     report = review(path, template, preview, style, job, source.resolve().parent)
+    if style=='academic':
+        from academic_fit import assess
+        report['findings'].extend(assess(job,source.resolve().parent,rows))
     report["renderer"] = renderer
     for row, actual in zip(rows, report["pages"]):
         if row["page"] != actual["template_page"]:

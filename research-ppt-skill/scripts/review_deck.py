@@ -186,12 +186,16 @@ def _overflow(page, root, blocks):
     The final line may exist in the PDF text stream but be covered by a later
     chart or background. Its centre must still fit the owning template box.
     """
+    def fragment(raw):
+        # PowerPoint bullets are paragraph properties. LibreOffice writes them
+        # into the rendered text stream, sometimes as a separate glyph run.
+        return _norm(raw).lstrip('\uf0d8\uf0a7\uf0b7•▪➢')
     lines = []
     for block in blocks:
         for line in block.get("lines", []):
             if line.get("dir", (1, 0))[0] < 0.98:
                 continue
-            text = _norm("".join(s["text"] for s in line["spans"]))
+            text = fragment("".join(s["text"] for s in line["spans"]))
             if text:
                 lines.append((text, line["bbox"]))
     if not lines:
@@ -206,7 +210,7 @@ def _overflow(page, root, blocks):
             './p:spPr/a:xfrm[@rot] | ./p:txBody/a:bodyPr[@vert and @vert!="horz"]', namespaces=NS
         ):
             continue
-        value = _norm("".join(body.xpath(".//a:t/text()", namespaces=NS)))
+        value = fragment("".join(body.xpath(".//a:t/text()", namespaces=NS)))
         if len(value) < 4:
             continue
         try:

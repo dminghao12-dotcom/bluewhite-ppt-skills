@@ -168,7 +168,7 @@ class PlotCases(unittest.TestCase):
             raw = scaffold(base.add_slide(n).root, n)
             keep = {
                 f"keep_{k}": [sid for sid in raw.get(k, {}) if sid not in ids]
-                for k in ("text", "images", "charts")
+                for k in ("text", "images", "charts", "tables")
             }
             items.append(dict(page=n, **keep, plots={str(sid): inline() for sid in ids}))
         items.append(deepcopy(items[1]))

@@ -18,7 +18,7 @@ from plot_data import resolve_plots
 from template_slots import frame, seed_empty_cell
 from scholar_native import recenter
 from template_package import NS, R, TemplatePackage, _rels, _target
-from template_slots import activate, file_bytes, objects, picture_fill, paragraph_text, paragraphs, EMBED
+from template_slots import activate, detail_rect, image_for_slot, objects, picture_fill, paragraph_text, paragraphs, EMBED
 
 
 def links(package, name):
@@ -186,9 +186,13 @@ def check(spec_path, out, template, pdf=None):
             for sid, data in job.get('images', {}).items():
                 sh = slots['images'][int(sid)]
                 rid = picture_fill(sh).find('a:blip', NS).get(EMBED)
-                blob, _, _ = file_bytes(data['file'] if isinstance(data,dict) else data, spec_path.parent)
+                blob, _, ratio = image_for_slot(source_slots["images"][int(sid)], data, spec_path.parent, academic=style==DEFAULT and n<=73)
                 if package.read(rels[rid]) != blob:
                     problems.append(f'{label} 图片 #{sid} 不符')
+                if isinstance(data,dict) and 'region' in data:
+                    crop=picture_fill(sh).find('a:srcRect',NS)
+                    if crop is None or dict(crop.attrib)!=detail_rect(sh,data['region'],ratio):
+                        problems.append(f'{label} 图片 #{sid} 与指定的原图放大区域不符')
             for sid, data in job.get('charts', {}).items():
                 ref = slots['charts'][int(sid)].find('.//c:chart', NS)
                 if not _check_chart(package, rels[ref.get(f'{{{R}}}id')], data):

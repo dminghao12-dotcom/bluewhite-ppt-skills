@@ -16,6 +16,40 @@ REPORTS = {
 }
 
 
+# The original academic PowerPoint has 73 pages. Preserve its page numbers.
+# Alternatives share a purpose, never a coordinate system or sample data.
+BLUE_ORIGINALS = (
+    ('开场', (1,2,3,4)),
+    ('提纲', (5,)),
+    ('主图、来源与多组证据', (6,7,10,16,18,20,22,23,24,27,38,46,47)),
+    ('两组观察或案例', (8,12,13,21,26,32,33,35,40)),
+    ('问题与研究依据', (14,28,29,34,42,49,50)),
+    ('并列分类或方案', (9,30,31,41,52)),
+    ('方法与机理', (11,15,25,36,37,39,43,51,53,54,55)),
+    ('数据与逐项核算', (19,44,48,69)),
+    ('候选人和团队', (56,57,58,59,60,61,62,63,64,65)),
+    ('进展和下一阶段', (17,45,66,67,68,70)),
+    ('致谢', (71,72,73)),
+)
+
+
+def original_guidance(n, catalog):
+    """Preserve the meaning of the original page and its actual picture count."""
+    from academic_fit import reasons
+    from native_plots import STYLE_SLOTS
+    for purpose,pages in BLUE_ORIGINALS:
+        if n not in pages:
+            continue
+        def entry(i):
+            meta=catalog[i]
+            return dict(page=i,layout=meta['name'],use=meta['use'],
+                        pictures=len(meta['pictures']),native=meta.get('native',''),
+                        plot_slots=list(STYLE_SLOTS['academic'].get(i,())),relations=reasons(i))
+        return dict(purpose=purpose,original=n,relations=reasons(n),
+                    alternatives=[entry(i) for i in pages if i!=n])
+    return None
+
+
 def source(key, style='scholar'):
     from style_library import style_id
     if key not in REPORTS:
@@ -96,6 +130,8 @@ def start(key, folder, pages=None, style='scholar'):
         root=deck.add_slide(n).root
         slots=read_slots(root,n,style)
         new=scaffold(root,n,style) if ref is None else _new_slide(ref)
+        if style=='academic' and n==5 and 'active' in new:
+            new['active']=0 if order.count(5)==1 else index%5+1
         draft['slides'].append(new)
         texts={k:{'reference':ref['text'].get(str(k),v['original']) if ref else v['original'],
                   'approx_widths':v['widths']} for k,v in slots['text'].items()}
@@ -104,6 +140,12 @@ def start(key, folder, pages=None, style='scholar'):
         caption={k:rows[0] for k,rows in ref.get('tables',{}).items()} if ref else {}
         guide.append(dict(slide=number, page=n, layout=catalog[n]['name'], use=catalog[n]['use'],
                           example_text=texts, figures=figures, table_headers=caption))
+        if style=='academic' and n<=73:
+            if ref:
+                for image_id,pic in ref.get('images',{}).items():
+                    if isinstance(pic,dict) and 'region' in pic:
+                        figures[int(image_id)]['detail_note']='按新原图选局部范围。不要沿用示例的裁切坐标。'
+            guide[-1]['blue_template']=original_guidance(n,catalog)
     folder=Path(folder)
     folder.mkdir(parents=True,exist_ok=False)
     (folder/'media').mkdir()

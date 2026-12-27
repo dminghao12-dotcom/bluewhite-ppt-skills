@@ -59,7 +59,9 @@ class PublicPackageTests(unittest.TestCase):
 
             self.assertEqual(len(run('scripts/blueprint.py', 'list').splitlines()), 85)
             self.assertEqual(run('scripts/blueprint.py','styles').count('就绪'),2)
-            self.assertEqual(run('scripts/check_install.py','--full').count('通过 '),8)
+            checked = run('scripts/check_install.py','--full')
+            self.assertEqual(checked.count('通过 '),8)
+            self.assertEqual(checked.count('新材料验证完成'),2)
             run('scripts/finish.py','assets/room-curve.json','-o','out/curves.pptx','--no-render')
             result=json.loads((root/'out/curves-review/report.json').read_text(encoding='utf-8'))
             self.assertEqual([s['template_page'] for s in result['pages']],[21,41])

@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 from template_package import NS
+from academic_fit import STRUCTURAL, USES, parse_ratios, rank
 from scholar_native import recenter
 from extended_layouts import DESIGNS, PRIMARY, RESERVE
 from style_library import ORIGINAL_INDEX, featured
@@ -181,7 +182,7 @@ def _fill(page, spec, base, messages, style=DEFAULT):
                     raise ValueError(f'{label} 为隐藏辅助文字')
                 set_text(sh.find('p:txBody', NS), value, label, messages)
             elif kind == 'images':
-                set_image(page, sh, value, base, 0)
+                set_image(page, sh, value, base, 0, academic=style==DEFAULT and n<=73)
             elif kind == 'charts':
                 page.set_chart(sid, value)
                 if n == 68:
@@ -226,6 +227,10 @@ def build(template, job, base, out):
         n = spec.get('page')
         page = deck.add_slide(n)
         orig = density(page.root, catalog[n]['ignore'])
+        fit = style=='academic' and n<=73 and n not in STRUCTURAL
+        if fit:
+            omit=set(catalog[n]['ignore'])|{90,92}
+            body_original=density(page.root,omit)
         messages = []
         try:
             _fill(page, spec, base, messages, style)
@@ -233,9 +238,15 @@ def build(template, job, base, out):
             raise ValueError(f'第 {index} 页（原版 P{n}）：{exc}') from exc
         current = density(page.root, catalog[n]['ignore'])
         content = catalog[n]['group'] not in ('封面','目录','过渡','致谢','结束页')
-        if content and orig and not 0.75 <= current/orig <= 1.16:
+        if content and orig and not fit and not 0.75 <= current/orig <= 1.16:
             messages.append(f'总字宽为原稿的 {current/orig:.0%}，请检查信息密度')
         report.append(dict(slide=index, page=n, original=orig, actual=current, messages=messages))
+        if fit:
+            body_actual=density(page.root,omit)
+            report[-1]['body_text']=dict(original=body_original,actual=body_actual,
+                       relative=round(body_actual/body_original,4) if body_original else None)
+            if body_original and body_actual>body_original*1.16:
+                messages.append('正文比原页更密，请检查末行和图注。')
     deck.save(out)
     return report
 
@@ -329,6 +340,8 @@ def main():
     listing.add_argument('--images', type=int, help='只显示内容图位数相符的版式，装饰不计')
     listing.add_argument('--width', type=int, help='按与预估文字宽度的接近程度排序')
     listing.add_argument('--plots', type=int, help='指定要在原页容纳的可编辑科研图表数')
+    listing.add_argument('--relation',choices=tuple(USES),help='按证据之间的关系选学术蓝原页')
+    listing.add_argument('--ratios',help='按顺序列出本页全部图片宽高比，例 16:9,4:3。另需原生图时加 --plots')
     for name in ('inspect','plan','build','sample'):
         p = commands.add_parser(name, help=dict(inspect='查看图位、文字与字号', plan='生成可填写 JSON',
                 build='按 JSON 生成新文件', sample='原样抽页比对，不用于正式汇报')[name])
@@ -370,12 +383,22 @@ def main():
             if args.plots < 1:
                 raise ValueError('--plots 应为正整数')
             matched = [n for n in matched if len(STYLE_SLOTS[style].get(n,())) >= args.plots]
+        placements={}
+        if args.relation or args.ratios:
+            if style!='academic':
+                raise ValueError('原页关系和图片比例匹配仅适用于学术蓝。')
+            ratios=parse_ratios(args.ratios)
+            deck=open_deck(template_path(style=style),style) if ratios else None
+            placements=dict(rank(matched,args.relation,ratios,args.plots,args.width,catalog,STYLE_SLOTS[style],deck))
+            matched=list(placements)
         if not matched:
             raise ValueError('没有符合条件的版式，请调整关键词或拆分页内材料。')
         for n in matched:
             row = catalog[n]
             slots = ','.join(map(str,STYLE_SLOTS[style].get(n,())))
             extra = f'  可绘图 #{slots}' if slots else ''
+            if placements.get(n):
+                extra+='  按给图顺序填入 '+', '.join('#'+str(i) for i in placements[n])
             print(f"{n:02d}  {row['name']}  {len(row['pictures'])} 图  约 {row['width']} 字宽{extra}  "
                   f"{row.get('native', '')}  {row['use']}")
         return
