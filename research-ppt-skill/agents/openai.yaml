@@ -1,4 +1,4 @@
 interface:
   display_name: "科研 PPT"
   short_description: "学者红与学术蓝，按汇报场合组织内容，保留可编辑图表"
-  default_prompt: "请用 $research-ppt-skill 制作科研 PPT。使用学者红时，如果我还没说汇报场合，请先问我这次要做什么汇报，等我回答后再组织内容。"
+  default_prompt: "请用 $research-ppt-skill 制作科研 PPT。使用学者红时，如果我还没说汇报场合，请先问我这次要做什么汇报，等我回答后再组织内容。先看对应整稿，再用包内脚本和我的材料生成可编辑文件。"

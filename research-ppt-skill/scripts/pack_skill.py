@@ -7,6 +7,7 @@ from blueprint import FILENAME, template_path
 from style_library import STYLES, EDITION_DIGESTS, load_job, job_style
 from hashlib import sha256
 from scholar_pages import MATERIAL
+from reports import REPORTS
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'research-ppt-skill/'
@@ -14,7 +15,13 @@ FILES = [
     'SKILL.md', 'README.md', 'INSTALL.md', 'LICENSE', 'requirements.txt', 'agents/openai.yaml',
     'scripts/scholar_native.py', 'scripts/scholar_pages.py',
     'scripts/extended_layouts.py', 'references/extended-pages.md',
-    'assets/dual-scholar.json', 'assets/dual-academic.json', 'assets/scholar-thermal.json', 'assets/scholar-cases.json',
+    'assets/dual-scholar.json', 'assets/dual-academic.json', 'scripts/reports.py',
+    *[f'assets/reports/{key}.{ext}' for key in REPORTS for ext in ('json','jpg')],
+    'assets/reports/media/long.png',
+    *[f'assets/reports/media/talent-{name}.jpg' for name in (
+        '03-10','03-3','04-111','04-120','04-70','06-91','07-25','07-26','07-32',
+        '09-76','09-5122','09-5124','09-5126','10-6146','10-6148','10-6150',
+        '11-12','13-44','13-45','13-46','16-76','16-82')],
     'references/report-types.md',
     'assets/style-pages.json', 'scripts/style_library.py', 'scripts/check_install.py',
     'assets/blueprint-pages.json', 'assets/forest-study.json',
@@ -31,7 +38,7 @@ FILES = [
 
 def _samples():
     files = {}
-    for name in ('scholar-thermal','scholar-cases','dual-scholar','dual-academic'):
+    for name in ('dual-scholar','dual-academic',*('reports/'+k for k in REPORTS)):
         item = ROOT/'assets'/(name+'.json')
         job = load_job(item)
         if job_style(job) != ('academic' if name=='dual-academic' else 'scholar'):

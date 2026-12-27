@@ -91,7 +91,8 @@ def template_path(path=None, style=DEFAULT):
     cfg = STYLES[style]
     filename = cfg['file']
     if style == DEFAULT:
-        path = path or os.environ.get('PPT_BLUE_TEMPLATE') or os.environ.get('BLUEWHITE_TEMPLATE')
+        if not (ASSETS/filename).is_file():
+            path = path or os.environ.get('PPT_BLUE_TEMPLATE') or os.environ.get('BLUEWHITE_TEMPLATE')
         options = [ASSETS/filename, Path.cwd()/filename]
     else:
         # Repository and release use the same de-identified native layouts.

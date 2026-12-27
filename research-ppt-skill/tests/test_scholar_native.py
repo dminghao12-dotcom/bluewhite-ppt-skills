@@ -38,18 +38,20 @@ class ScholarDesignTests(unittest.TestCase):
         self.assertIn('听众和目标',scholar_outline('其他场合'))
 
     def test_published_examples_keep_the_donor_header(self):
-        spec=ROOT/'assets'/'scholar-cases.json'
-        job=json.loads(spec.read_text(encoding='utf-8'))
-        self.assertEqual([s['page'] for s in job['slides']],[21,34,46,31])
-        with tempfile.TemporaryDirectory() as tmp:
-            target=Path(tmp)/'四类样页.pptx'
-            build(self.template,job,spec.parent,target)
-            doc=TemplatePackage(target)
-            for i,s in enumerate(job['slides'],1):
-                root=doc.add_slide(i).root
-                self.assertFalse(root.xpath('.//p:cNvPr[contains(@name,"导航")]',namespaces=NS))
-                self.assertEqual(set(objects(root)['text']),set(map(int,s['text'])))
-                self.assertTrue(all(frame(objects(root)['text'][idx])[1]<.15 for idx in (7,8)))
+        from reports import REPORTS, source
+        for key in REPORTS:
+            spec=source(key)
+            job=json.loads(spec.read_text(encoding='utf-8'))
+            with tempfile.TemporaryDirectory() as tmp:
+                target=Path(tmp)/'整稿.pptx'
+                build(self.template,job,spec.parent,target)
+                doc=TemplatePackage(target)
+                for i,s in enumerate(job['slides'],1):
+                    root=doc.add_slide(i).root
+                    self.assertFalse(root.xpath('.//p:cNvPr[contains(@name,"导航")]',namespaces=NS))
+                    self.assertEqual(set(objects(root)['text']),set(map(int,s['text'])))
+                    if s['page']>=18 and s['page']!=33:
+                        self.assertTrue(all(frame(objects(root)['text'][idx])[1]<.15 for idx in (7,8)))
 
     def test_original_tab_paths_and_semantic_emphasis(self):
         def xml(node):

@@ -3,7 +3,7 @@ name: research-ppt-skill
 description: 将论文、实验数据、课题材料或已有幻灯片制作、改版为可编辑科研 PPT。用于组会文献汇报、开题或中期答辩、人才竞选、科研汇报和项目验收。学者红先确认汇报场合。在学者红、学术蓝内按证据选页，支持主图精读、原始曲线、局部放大、项目考核和经费表。普通述职和工作复盘用 blue-report-ppt。
 license: MIT
 metadata:
-  version: 4.2.0
+  version: 4.3.0
 ---
 
 # 科研 PPT
@@ -55,7 +55,14 @@ metadata:
 
 用 `list --style 风格 --images 图数 --width 折算字宽` 查候选，`inspect` 检查原文字宽、分段、图位、内边距、字号与颜色。先把图文关系和图片宽高比配好。材料少时优先选大图与简短批注，逐项核验时才用密表。连续几页避免机械重复，相同条件下的对照保留一致的排法。先精简句子或换页，不缩小字号或编造内容来凑密度。
 
-[学者红四类典型页](assets/scholar-cases.json) 供单页试排。另有 [住宅降温答辩](assets/scholar-thermal.json) 和 [红](assets/dual-scholar.json)、[蓝](assets/dual-academic.json) 两份教室采光样稿。正式汇报的数据和结论须来自当前材料。
+### 让不同助手沿用同一套版式
+
+从当前 SKILL.md 所在目录解析脚本、索引和模板的路径。无需其他工作区、联网制图服务或特定助手插件。若工作目录不同，用脚本的绝对路径。所有新稿和检查文件写入本次项目目录，避免写入已安装的技能目录。
+
+1. 先按场合找到对应的整稿。标识为 `paper`、`defense`、`talent`、`research`。先看 `assets/reports/标识.jpg` 的全稿顺序和图文密度，再读同名 JSON 中与本页相近的几页。仅需复现样稿时用 `python scripts/reports.py demo all -o 输出目录`，也可以只复现一个标识。加 `--render` 会生成 PDF 和对照预览。
+2. 用户提供材料时，先按上文确定每页的观点和依据，再用 `python scripts/reports.py start defense --pages 1,34,39,41,45,17 -o 新稿目录` 获取所需版式。标识、顺序和页数按本次需要修改。省略 `--pages` 可按该示例的整套顺序起稿。学术蓝使用下文的 `blueprint.py plan`。
+3. 将 `guide.json` 的文字位置、字数和图位比例与样稿比对。只填写 `content.json`，其中的文字、图片、数值和讲稿已经留空。图和数据放在同级 `media`，用 `media/具体文件名` 引用。按原来的 `runs` 段数填写不同颜色的文字。替换示例署名、业绩和图表出处。不要把新稿写成对样稿的解说。
+4. 必须调用包内 `scripts/finish.py` 用原生版式生成文件。不要把缩略图铺成整页，不要改用助手自己的通用 PPT 样式。参照下文核对文字、图片、工作簿和讲稿。如果只能生成结构检查稿，向用户说明还缺哪一步。
 
 ### 学者红的专项页
 
@@ -75,7 +82,7 @@ metadata:
 
 ## 生成
 
-以本技能目录为根，工作文件放在本次任务独立目录。检查依赖并按需使用 `requirements.txt`。首次使用或换电脑时用 `python scripts/check_install.py` 试跑，需核对实际渲染时加 `--render`。用 `--full` 同时试跑带 Word 讲稿的示例。详见 [安装与修复](INSTALL.md)。
+以本技能目录为根，工作文件放在本次任务独立目录。检查依赖并按需使用 `requirements.txt`。首次使用或换电脑时用 `python scripts/check_install.py` 试跑，需核对实际渲染时加 `--render`。用 `--full` 同时试跑四份学者红整稿和一份学术蓝样稿，检查 Word 讲稿。详见 [安装与修复](INSTALL.md)。
 
 1. 旧稿可先运行 `python scripts/review_deck.py 输入.pptx --style 学者红`，风格按实际替换。在命令中加 `--pdf 预览.pdf` 可查该次渲染的数字重叠。用户明确指定的其他模板无需符合本模板的几何检查。
 2. 使用 `blueprint.py` 选版式并填写内容。以下仅为一段示范，实际顺序由材料决定。

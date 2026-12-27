@@ -36,8 +36,9 @@ class PublicPackageTests(unittest.TestCase):
                 self.assertFalse(any(n.lower().endswith('.html') or 'gallery' in n for n in z.namelist()))
                 self.assertNotIn(PREFIX+'scripts/dense_deck.py', z.namelist())
                 self.assertIn(PREFIX+'references/report-types.md', z.namelist())
-                cases=json.loads(z.read(PREFIX+'assets/scholar-cases.json'))
-                self.assertEqual([s['page'] for s in cases['slides']],[21,34,46,31])
+                for kind,count in [('paper',10),('defense',11),('talent',17),('research',12)]:
+                    cases=json.loads(z.read(PREFIX+'assets/reports/'+kind+'.json'))
+                    self.assertEqual(len(cases['slides']),count)
                 digest = hashlib.sha256()
                 with z.open(template) as data:
                     for chunk in iter(lambda: data.read(1 << 20), b''):
@@ -58,7 +59,7 @@ class PublicPackageTests(unittest.TestCase):
 
             self.assertEqual(len(run('scripts/blueprint.py', 'list').splitlines()), 85)
             self.assertEqual(run('scripts/blueprint.py','styles').count('就绪'),2)
-            self.assertEqual(run('scripts/check_install.py','--full').count('通过 '),2)
+            self.assertEqual(run('scripts/check_install.py','--full').count('通过 '),5)
             run('scripts/finish.py','assets/room-curve.json','-o','out/curves.pptx','--no-render')
             result=json.loads((root/'out/curves-review/report.json').read_text(encoding='utf-8'))
             self.assertEqual([s['template_page'] for s in result['pages']],[21,41])
@@ -71,8 +72,8 @@ class PublicPackageTests(unittest.TestCase):
             run('scripts/blueprint.py', 'build', 'assets/shading-defense.json', '-o', 'out/defense.pptx')
             run('scripts/blueprint_check.py', 'assets/shading-defense.json', 'out/defense.pptx')
             self.assertEqual(len(Presentation(root / 'out/defense.pptx').slides), 8)
-            run('scripts/finish.py','assets/scholar-cases.json','-o','out/cases.pptx','--no-render')
-            self.assertEqual(len(Presentation(root/'out/cases.pptx').slides),4)
+            run('scripts/reports.py','demo','人才竞选','-o','out/examples')
+            self.assertEqual(len(Presentation(root/'out/examples/talent/人才竞选.pptx').slides),17)
 
     def test_public_package_rejects_mismatched_edition(self):
         with tempfile.TemporaryDirectory() as tmp, patch('pack_skill.EDITION_DIGESTS',{'scholar':'invalid'}):

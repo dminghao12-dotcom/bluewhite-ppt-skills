@@ -7,13 +7,13 @@
 
 ## 快速开始
 
-把这句话发给 Codex 即可安装。
+把下面这句话发给 Codex，或交给能运行 Python 的本地助手。
 
 ```text
 请按 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 的 INSTALL.md 安装科研 PPT 技能，配好依赖，用学者红和学术蓝各做一份样稿。
 ```
 
-[科研轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/research-ppt-skill-lite-v4.2.0.zip) · [科研完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/research-ppt-skill-v4.2.0.zip) · [工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip) · [安装说明](INSTALL.md)
+[科研轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/research-ppt-skill-lite-v4.3.0.zip) · [科研完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/research-ppt-skill-v4.3.0.zip) · [工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip) · [安装说明](INSTALL.md)
 
 ## 科研汇报
 
@@ -21,33 +21,158 @@
 
 ### 学者红
 
-附上材料，说“用学者红帮我做一份 PPT”。如果还没说用途，助手会先问 **“这次要做什么汇报？”** 已经说清楚的，直接按场合组织。点击样页可放大。
+用途还没说清时，助手会先问“这次要做什么汇报？” 下面四份都能从头讲到尾，点击任意一页可放大。
+
+[组会文献汇报](#paper)　·　[开题或中期答辩](#defense)　·　[人才竞选](#talent)　·　[科研汇报](#research)
+
+**[打包下载四份完整稿、PDF 和讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-reports-v4.3.0.zip)**　·　[用自己的材料起稿](research-ppt-skill/README.md#用自己的内容起稿)　·　[示例材料来源](research-ppt-skill/references/sample-sources.md)
+
+安装包内也有四份整稿、配图和数据。装好依赖后，在技能目录运行下列命令即可离线生成全部 50 页。
+
+```bash
+python scripts/reports.py demo all -o out/学者红
+```
+
+<a name="paper"></a>
+
+#### 01　组会文献汇报 · 自注意力如何处理长句
+
+从一个英文长句入手，对照论文里的模型图、公式和两项翻译实验，讨论注意力图能解释什么。
+
+**10 页**　[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-paper.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-paper.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-paper.docx) · [整稿清单](research-ppt-skill/assets/reports/paper.json)
 
 <table>
   <tr>
-    <td width="50%" valign="top"><strong>组会文献汇报</strong><br>对照论文原图和公式，解释作者的方法。<br><br><a href="docs/images/scholar-paper.jpg"><img src="docs/images/scholar-paper.jpg" alt="组会文献汇报，Transformer 的多头注意力"></a></td>
-    <td width="50%" valign="top"><strong>开题或中期答辩</strong><br>从研究问题讲到对照设计，按阶段交代进展。<br><br><a href="docs/images/scholar-defense.jpg"><img src="docs/images/scholar-defense.jpg" alt="开题或中期答辩，西向教室的采光问题与对照设计"></a></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/paper/01.jpg"><img src="docs/images/scholar/paper/01.jpg" width="320" alt="组会文献汇报 01　封面"></a><br><sub>01　封面</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/paper/02.jpg"><img src="docs/images/scholar/paper/02.jpg" width="320" alt="组会文献汇报 02　汇报目录"></a><br><sub>02　汇报目录</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/paper/03.jpg"><img src="docs/images/scholar/paper/03.jpg" width="320" alt="组会文献汇报 03　长句中的远距离依赖"></a><br><sub>03　长句中的远距离依赖</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><strong>人才竞选</strong><br>用一项代表作说明团队成果和本人贡献。<br><br><a href="docs/images/scholar-talent.jpg"><img src="docs/images/scholar-talent.jpg" alt="人才竞选，代表性成果与本人贡献，模拟分工"></a></td>
-    <td width="50%" valign="top"><strong>科研汇报</strong><br>用全程曲线和局部放大图解释峰值时差。<br><br><a href="docs/images/scholar-research.jpg"><img src="docs/images/scholar-research.jpg" alt="科研汇报，室内外气温的峰值时差"></a></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/paper/04.jpg"><img src="docs/images/scholar/paper/04.jpg" width="320" alt="组会文献汇报 04　多头注意力"></a><br><sub>04　多头注意力</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/paper/05.jpg"><img src="docs/images/scholar/paper/05.jpg" width="320" alt="组会文献汇报 05　原文图 3 精读"></a><br><sub>05　原文图 3 精读</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/paper/06.jpg"><img src="docs/images/scholar/paper/06.jpg" width="320" alt="组会文献汇报 06　翻译任务对照"></a><br><sub>06　翻译任务对照</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/paper/07.jpg"><img src="docs/images/scholar/paper/07.jpg" width="320" alt="组会文献汇报 07　注意力头数"></a><br><sub>07　注意力头数</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/paper/08.jpg"><img src="docs/images/scholar/paper/08.jpg" width="320" alt="组会文献汇报 08　层数与失活率"></a><br><sub>08　层数与失活率</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/paper/09.jpg"><img src="docs/images/scholar/paper/09.jpg" width="320" alt="组会文献汇报 09　研究局限"></a><br><sub>09　研究局限</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/paper/10.jpg"><img src="docs/images/scholar/paper/10.jpg" width="320" alt="组会文献汇报 10　组会讨论"></a><br><sub>10　组会讨论</sub></td>
   </tr>
 </table>
 
-[下载四类典型页 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/scholar-cases.pptx) · [预览 PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/scholar-cases.pdf) · [看完整 8 页住宅降温示例](docs/images/scholar-thermal.jpg) · [四种汇报的讲法](research-ppt-skill/references/report-types.md)
+<a name="defense"></a>
 
-<sub>文献页的模型图和公式来自 Vaswani 等的《Attention Is All You Need》。采光和室温均为教学算例，人才页的个人分工为虚构示例。[材料来源](research-ppt-skill/references/sample-sources.md)</sub>
+#### 02　开题或中期答辩 · 西向教室的外遮阳设计
+
+这份中期答辩从九个座位的采光差异讲到测量方案、假设读数和现场复测。用于开题时可把进展部分换成可行性与预期检验。
+
+**11 页**　[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-defense.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-defense.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-defense.docx) · [整稿清单](research-ppt-skill/assets/reports/defense.json)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/defense/01.jpg"><img src="docs/images/scholar/defense/01.jpg" width="320" alt="开题或中期答辩 01　封面"></a><br><sub>01　封面</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/defense/02.jpg"><img src="docs/images/scholar/defense/02.jpg" width="320" alt="开题或中期答辩 02　汇报目录"></a><br><sub>02　汇报目录</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/defense/03.jpg"><img src="docs/images/scholar/defense/03.jpg" width="320" alt="开题或中期答辩 03　采光问题"></a><br><sub>03　采光问题</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/defense/04.jpg"><img src="docs/images/scholar/defense/04.jpg" width="320" alt="开题或中期答辩 04　测点与编号"></a><br><sub>04　测点与编号</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/defense/05.jpg"><img src="docs/images/scholar/defense/05.jpg" width="320" alt="开题或中期答辩 05　配对测量"></a><br><sub>05　配对测量</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/defense/06.jpg"><img src="docs/images/scholar/defense/06.jpg" width="320" alt="开题或中期答辩 06　照度计算"></a><br><sub>06　照度计算</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/defense/07.jpg"><img src="docs/images/scholar/defense/07.jpg" width="320" alt="开题或中期答辩 07　分区比较"></a><br><sub>07　分区比较</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/defense/08.jpg"><img src="docs/images/scholar/defense/08.jpg" width="320" alt="开题或中期答辩 08　两种平均算法"></a><br><sub>08　两种平均算法</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/defense/09.jpg"><img src="docs/images/scholar/defense/09.jpg" width="320" alt="开题或中期答辩 09　研究进展"></a><br><sub>09　研究进展</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/defense/10.jpg"><img src="docs/images/scholar/defense/10.jpg" width="320" alt="开题或中期答辩 10　复测计划"></a><br><sub>10　复测计划</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/defense/11.jpg"><img src="docs/images/scholar/defense/11.jpg" width="320" alt="开题或中期答辩 11　答辩交流"></a><br><sub>11　答辩交流</sub></td>
+  </tr>
+</table>
+
+<a name="talent"></a>
+
+#### 03　人才竞选 · 长江学者候选人模拟答辩
+
+沿用长江学者候选人答辩示例的五章顺序，完整呈现个人经历、立德树人、学术贡献、社会服务和发展计划。人物与业绩为模拟情境。
+
+**17 页**　[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-talent.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-talent.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-talent.docx) · [整稿清单](research-ppt-skill/assets/reports/talent.json)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/01.jpg"><img src="docs/images/scholar/talent/01.jpg" width="320" alt="人才竞选 01　封面"></a><br><sub>01　封面</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/02.jpg"><img src="docs/images/scholar/talent/02.jpg" width="320" alt="人才竞选 02　个人基本情况"></a><br><sub>02　个人基本情况</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/03.jpg"><img src="docs/images/scholar/talent/03.jpg" width="320" alt="人才竞选 03　教育与工作经历"></a><br><sub>03　教育与工作经历</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/04.jpg"><img src="docs/images/scholar/talent/04.jpg" width="320" alt="人才竞选 04　科研教学荣誉"></a><br><sub>04　科研教学荣誉</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/05.jpg"><img src="docs/images/scholar/talent/05.jpg" width="320" alt="人才竞选 05　立德树人成效"></a><br><sub>05　立德树人成效</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/06.jpg"><img src="docs/images/scholar/talent/06.jpg" width="320" alt="人才竞选 06　教学成果"></a><br><sub>06　教学成果</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/07.jpg"><img src="docs/images/scholar/talent/07.jpg" width="320" alt="人才竞选 07　学生培养"></a><br><sub>07　学生培养</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/08.jpg"><img src="docs/images/scholar/talent/08.jpg" width="320" alt="人才竞选 08　学术创新贡献"></a><br><sub>08　学术创新贡献</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/09.jpg"><img src="docs/images/scholar/talent/09.jpg" width="320" alt="人才竞选 09　研究背景"></a><br><sub>09　研究背景</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/10.jpg"><img src="docs/images/scholar/talent/10.jpg" width="320" alt="人才竞选 10　学术贡献"></a><br><sub>10　学术贡献</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/11.jpg"><img src="docs/images/scholar/talent/11.jpg" width="320" alt="人才竞选 11　科研项目与分工"></a><br><sub>11　科研项目与分工</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/12.jpg"><img src="docs/images/scholar/talent/12.jpg" width="320" alt="人才竞选 12　服务国家战略"></a><br><sub>12　服务国家战略</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/13.jpg"><img src="docs/images/scholar/talent/13.jpg" width="320" alt="人才竞选 13　教育资源共享"></a><br><sub>13　教育资源共享</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/14.jpg"><img src="docs/images/scholar/talent/14.jpg" width="320" alt="人才竞选 14　工作发展潜力"></a><br><sub>14　工作发展潜力</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/15.jpg"><img src="docs/images/scholar/talent/15.jpg" width="320" alt="人才竞选 15　后续工作计划"></a><br><sub>15　后续工作计划</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/16.jpg"><img src="docs/images/scholar/talent/16.jpg" width="320" alt="人才竞选 16　团队与平台"></a><br><sub>16　团队与平台</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/talent/17.jpg"><img src="docs/images/scholar/talent/17.jpg" width="320" alt="人才竞选 17　致谢"></a><br><sub>17　致谢</sub></td>
+  </tr>
+</table>
+
+<a name="research"></a>
+
+#### 04　科研汇报 · 西向卧室的热响应与夜间降温策略
+
+用三天的室温模拟解释卧室为何比室外晚四小时达到峰值，再比较遮阳和夜间通风各自适用的时段。
+
+**12 页**　[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-research.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-research.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/scholar-research.docx) · [整稿清单](research-ppt-skill/assets/reports/research.json)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/research/01.jpg"><img src="docs/images/scholar/research/01.jpg" width="320" alt="科研汇报 01　封面"></a><br><sub>01　封面</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/research/02.jpg"><img src="docs/images/scholar/research/02.jpg" width="320" alt="科研汇报 02　汇报目录"></a><br><sub>02　汇报目录</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/research/03.jpg"><img src="docs/images/scholar/research/03.jpg" width="320" alt="科研汇报 03　西晒与蓄热"></a><br><sub>03　西晒与蓄热</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/research/04.jpg"><img src="docs/images/scholar/research/04.jpg" width="320" alt="科研汇报 04　热平衡模型"></a><br><sub>04　热平衡模型</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/research/05.jpg"><img src="docs/images/scholar/research/05.jpg" width="320" alt="科研汇报 05　对照方案"></a><br><sub>05　对照方案</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/research/06.jpg"><img src="docs/images/scholar/research/06.jpg" width="320" alt="科研汇报 06　温度峰值时差"></a><br><sub>06　温度峰值时差</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/research/07.jpg"><img src="docs/images/scholar/research/07.jpg" width="320" alt="科研汇报 07　措施起效时段"></a><br><sub>07　措施起效时段</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/research/08.jpg"><img src="docs/images/scholar/research/08.jpg" width="320" alt="科研汇报 08　分时降温效果"></a><br><sub>08　分时降温效果</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/research/09.jpg"><img src="docs/images/scholar/research/09.jpg" width="320" alt="科研汇报 09　组合效果"></a><br><sub>09　组合效果</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/images/scholar/research/10.jpg"><img src="docs/images/scholar/research/10.jpg" width="320" alt="科研汇报 10　开窗与温差"></a><br><sub>10　开窗与温差</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/research/11.jpg"><img src="docs/images/scholar/research/11.jpg" width="320" alt="科研汇报 11　现场验证"></a><br><sub>11　现场验证</sub></td>
+    <td width="33%" align="center"><a href="docs/images/scholar/research/12.jpg"><img src="docs/images/scholar/research/12.jpg" width="320" alt="科研汇报 12　讨论"></a><br><sub>12　讨论</sub></td>
+  </tr>
+</table>
 
 <a name="academic"></a>
 
 ### 学术蓝
 
-同一份《西向教室的外遮阳设计》，学术蓝用两幅并列图比较降幅和遮阳后的照度，学者红用三幅同尺度的图比较不同区域。两稿各 5 页，照度为教学假设。
+以下是《西向教室的外遮阳设计》的两份短稿。学术蓝用两幅并列图比较降幅和遮阳后的照度，学者红用三幅同尺度的图比较不同区域。两稿各 5 页，照度为教学假设。
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/images/dual-scholar.jpg"><img src="docs/images/dual-scholar.jpg" alt="学者红教室采光完整五页"><br><strong>学者红 · 46 种推荐版式</strong></a><br><a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/dual-scholar.pptx">下载 PPTX</a></td>
-    <td width="50%" align="center"><a href="docs/images/dual-academic.jpg"><img src="docs/images/dual-academic.jpg" alt="学术蓝教室采光完整五页"><br><strong>学术蓝 · 85 种推荐版式</strong></a><br><a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/dual-academic.pptx">下载 PPTX</a></td>
+    <td width="50%" align="center"><a href="docs/images/dual-scholar.jpg"><img src="docs/images/dual-scholar.jpg" alt="学者红教室采光完整五页"><br><strong>学者红 · 46 种推荐版式</strong></a><br><a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/dual-scholar.pptx">下载 PPTX</a></td>
+    <td width="50%" align="center"><a href="docs/images/dual-academic.jpg"><img src="docs/images/dual-academic.jpg" alt="学术蓝教室采光完整五页"><br><strong>学术蓝 · 85 种推荐版式</strong></a><br><a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/dual-academic.pptx">下载 PPTX</a></td>
   </tr>
 </table>
 

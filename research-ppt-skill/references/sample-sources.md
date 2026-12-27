@@ -1,10 +1,19 @@
-# 学者红与学术蓝的示例材料
+# 四份整稿的材料与口径
 
-[四类典型页](../assets/scholar-cases.json) 分别展示论文方法、课题设计、个人贡献与科研结果。它们是独立样页。
+### 组会文献汇报
 
-1. **组会文献汇报**　模型图和公式来自 Vaswani 等的 [Attention Is All You Need，2017 年会议版](https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf) 图 1、图 2、式（1）及第 3.2.2 节。其他论文版式的数值来自原文表 2 与表 3。保留原图号和来源，图内公式随论文原图展示。
-2. **开题或中期答辩**　教室、百叶、窗框均为场景示意。测点方案是教学设计。[学者红](../assets/dual-scholar.json) 和 [学术蓝](../assets/dual-academic.json) 用同一组 [九个座位的照度假设值](../assets/shading-defense.json) 比较不同排法。降幅等于收起和展开时的照度差除以收起时的照度。现场复测仍是计划。
-3. **人才竞选**　分工为虚构教学示例。图中比较室温初值为 34 ℃ 时，在四种室外气温下开窗和关窗一小时的室温差。申报需更换为候选人的真实工作、分工和证明材料。
-4. **科研汇报**　[住宅降温算例](../assets/scholar-thermal.json) 的房间与设备图为 AI 示意图。从首日 6 时起连续模拟 72 小时，每 15 分钟取值。P31 右图截取第 55–70 小时。降幅按取整前的数据计算。[模型和参数](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/blob/v4.2.0/research-ppt-skill/assets/showcase/academic/model.py) 随完整包提供。
+[自注意力如何处理长句](../assets/reports/paper.json) 使用 Vaswani 等的 [Attention Is All You Need，2017 年会议版](https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf) 图 1、图 2、式（1）和第 3.2.2 节。比较结果使用会议版表 2 和表 3。表 2 的英法大模型得分为 41.0。表 3 的头数、层数与随机失活率比较均纳入同一基础版。注意力可视化单独引用 [arXiv 第七版第 13 页图 3](https://arxiv.org/pdf/1706.03762v7#page=13)。图内公式随论文原图展示。分组验证是组会讨论建议。
 
-[其他版式](extended-pages.md) 中的室温估计误差来自 [室温教学模拟](../assets/room-trace.csv)，每 5 分钟一次。经费、验收和项目分工为教学设定。教学数据与示意图均不能用作实际项目证明。
+### 开题或中期答辩
+
+[西向教室的外遮阳设计](../assets/reports/defense.json) 是中期答辩示范。教室和窗框为场景示意，照度来自 [九个测点的教学假设](../assets/shading-defense.json) 第 6 页。单点降幅按两次照度差除以百叶收起时的照度。九个单点降幅的算术平均值为 32.0%，按九个点平均照度计算的降幅约为 37.8%。现场复测尚属计划。另有同题短例 [学者红](../assets/dual-scholar.json) 和 [学术蓝](../assets/dual-academic.json)。
+
+### 人才竞选
+
+[长江学者候选人模拟答辩](../assets/reports/talent.json) 沿用《长江学者（神经信号 红色）》示例的 17 个原生页面与五章结构，图件取自原模板展示画面。封面和备注均标记模拟情境。姓名、履历、荣誉、团队分工、文章数和经费均为示范内容。人员与证书等使用模板的示例画面，不能用作真实申报证明。图片、论文图表和标识的权利归各自权利人。
+
+### 科研汇报
+
+[西向卧室热平衡算例](../assets/reports/research.json) 使用 AI 建筑示意图和单房间教学模型。从首日早上 6 时起模拟 72 小时，每 15 分钟取值。全程曲线和第 55–70 小时的局部图共用同一份数据。第三夜均温按 22 时至次日 5 时 45 分的 32 次读数计算，降幅取舍入前的差。开窗敏感性比较另设室温初值 34 ℃。现场测量仍为计划。[模型和参数](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/blob/v4.3.0/research-ppt-skill/assets/showcase/academic/model.py) 随完整包提供。
+
+[其他版式](extended-pages.md) 中的室温估计误差来自 [室温教学模拟](../assets/room-trace.csv)，每 5 分钟一次。经费、验收和项目分工为教学设定。

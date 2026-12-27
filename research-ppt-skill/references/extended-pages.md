@@ -12,7 +12,7 @@ python scripts/blueprint.py plan --style 学者红 论文首页与研究定位,�
 
 学者红新增正文页用 #7、#8 分别填写章号与页题，P33 用三组目录项。学术蓝使用 #90、#92。正文从 #101 起，图位从 #201 起，表格从 #301 起。仅在表中列明的图位可将对应编号从 `images` 移至 `plots`。详见 [填写格式](blueprint-input.md) 与 [原生数据图](research-plots.md)。
 
-试做一份 [学者红完整答辩](../assets/scholar-thermal.json)，也可用 [红稿](../assets/dual-scholar.json) 和 [蓝稿](../assets/dual-academic.json) 比较同一间教室的采光。各页的模拟数据、论文图片及使用范围见 [样稿来源](sample-sources.md)。
+试做一份 [学者红完整答辩](../assets/reports/research.json)，也可用 [红稿](../assets/dual-scholar.json) 和 [蓝稿](../assets/dual-academic.json) 比较同一间教室的采光。各页的模拟数据、论文图片及使用范围见 [样稿来源](sample-sources.md)。
 
 ## 学者红
 

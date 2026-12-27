@@ -25,9 +25,9 @@ class LiteTests(unittest.TestCase):
             env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONPATH="",
                        PPT_BLUE_TEMPLATE="", BLUEWHITE_TEMPLATE="")
             subprocess.run([sys.executable, "-B", "-c", VERIFY], cwd=root, env=env, check=True)
-            result = subprocess.check_output([sys.executable, "-B", "scripts/check_install.py"],
+            result = subprocess.check_output([sys.executable, "-B", "scripts/check_install.py", "--full"],
                                              cwd=root, env=env, encoding="utf-8")
-            self.assertEqual(result.count("通过 "), 2)
+            self.assertEqual(result.count("通过 "), 5)
 
 
 VERIFY = """

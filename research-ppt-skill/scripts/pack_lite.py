@@ -142,7 +142,7 @@ def compact():
         if name in photos:
             continue
         data=(ROOT/name).read_bytes()
-        if name in ('assets/scholar-thermal.json','assets/scholar-cases.json'):
+        if name.startswith('assets/reports/') and name.endswith('.json'):
             story=data.decode('utf-8')
             for figure in HEAT_MEDIA:
                 story=story.replace('@/showcase/'+figure,'@/evidence/'+figure[:-4]+'.jpg')

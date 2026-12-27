@@ -5,6 +5,7 @@ from importlib.metadata import version
 import json
 import os
 from pathlib import Path
+from reports import REPORTS
 import subprocess
 import sys
 import tempfile
@@ -31,26 +32,22 @@ def main():
     cli = argparse.ArgumentParser(description='核对安装环境，试跑结束后自动清理本次临时目录。')
     cli.add_argument('--style',help='仅检查指定风格。省略时检查两套主风格。')
     cli.add_argument('--render',action='store_true',help='同时测试本机导出 PDF 与原页对照')
-    cli.add_argument('--full',action='store_true',help='试做住宅降温答辩和教室采光样稿，含 Word 讲稿')
+    cli.add_argument('--full',action='store_true',help='复现学者红四份整稿及学术蓝示例，同时检查 Word 讲稿')
     args = cli.parse_args()
     print('Python',sys.version.split()[0],sys.executable,flush=True)
     dependencies()
     from style_library import DEFAULT, STYLES, PRIMARY, style_id, template_path, load_job
-    installed = ROOT/'assets'/'editions'
-    full_bundle = installed.exists() or (ROOT/'assets'/'showcase').exists()
     selected = [style_id(args.style)] if args.style else list(PRIMARY)
     failed = []
+    tasks=[]
     for key in selected:
-        label = STYLES[key]['name']
+        if args.full and key=='scholar':
+            tasks.extend((key, 'reports/'+k, label) for k,label in REPORTS.items())
+        else:
+            tasks.append((key,'dual-'+key,STYLES[key]['name']))
+    for key,example,label in tasks:
         try:
-            try:
-                template_path(style=key)
-            except ValueError as exc:
-                if not args.style and not full_bundle and key!=DEFAULT and '未找到' in str(exc):
-                    print(f'  {label} 未安装，跳过可选风格')
-                    continue
-                raise
-            example = 'scholar-thermal' if args.full and key=='scholar' else 'dual-'+key
+            template_path(style=key)
             source = ROOT/'assets'/(example+'.json')
             job = load_job(source)
             with tempfile.TemporaryDirectory(prefix='PPT test ') as tmp:

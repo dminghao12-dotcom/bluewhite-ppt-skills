@@ -153,7 +153,7 @@ class Portable(unittest.TestCase):
     def test_current_report_examples(self):
         from pack_skill import _samples
         self.assertIn('assets/showcase/academic/model.py',_samples())
-        for name in ('scholar-cases','dual-scholar','dual-academic','scholar-thermal'):
+        for name in ('reports/paper','reports/defense','reports/talent','reports/research','dual-scholar','dual-academic'):
             job=load_job(ASSETS/(name+'.json'))
             self.assertTrue(all(s.get('notes','').strip() for s in job['slides']))
             self.assertTrue(all('section' not in s for s in job['slides']))
