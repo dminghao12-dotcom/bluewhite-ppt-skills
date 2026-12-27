@@ -19,7 +19,7 @@ from notes_docx import slide_title, spoken_length, split_notes
 from pack_skill import pack
 from plot_data import read_plot
 from render import libreoffice
-from style_library import load_job, open_deck, STYLES_INDEX, template_path
+from style_library import load_job, open_deck, ORIGINAL_INDEX, STYLES_INDEX, template_path
 from template_package import NS
 from template_slots import ASSETS, frame, objects
 
@@ -79,7 +79,7 @@ class Portable(unittest.TestCase):
     def test_wrong_style_cannot_write(self):
         out = self.path/'wrong.pptx'
         run = subprocess.run([sys.executable, '-B', str(BASE/'scripts/blueprint.py'),'build',
-                              str(ASSETS/'room-scholar.json'),'--style','组会蓝','-o', str(out)],
+                              str(ASSETS/'room-scholar.json'),'--style','学术蓝','-o', str(out)],
                              cwd=self.path,capture_output=True,text=True,encoding='utf-8')
         self.assertNotEqual(run.returncode,0)
         self.assertIn('风格与命令行不一致',run.stderr)
@@ -96,9 +96,9 @@ class Portable(unittest.TestCase):
                            x_title='类别',y_title='值',source='测'),self.path)
 
     def test_grouped_headings(self):
-        for key in ('scholar','project','journal'):
+        for key in ('scholar',):
             ppt = Presentation(self.require(key))
-            for n in STYLES_INDEX[key]:
+            for n in ORIGINAL_INDEX[key]:
                 with self.subTest(style=key, page=n):
                     heading = slide_title(ppt.slides[n-1],key,n)
                     self.assertTrue(heading.strip())
@@ -122,25 +122,6 @@ class Portable(unittest.TestCase):
             axis=c.find('.//c:valAx',NS)
             self.assertEqual(float(axis.find('c:majorUnit',NS).get('val')),step)
             self.assertEqual(float(axis.find('c:scaling/c:max',NS).get('val')),x[-1])
-
-    def test_journal_pair_and_border(self):
-        deck=open_deck(self.require('journal'),'journal')
-        spec=dict(kind='bar',x=['一','二','三'],series=[dict(name=k,values=[1,2,3]) for k in '甲乙'],
-                  x_title='夜次',y_title='温度',source='压力测试')
-        for n,sids in [(21,(10,12)),(27,(6,8))]:
-            images=objects(deck.add_slide(n).root)['images']
-            for sid in sids:
-                sh=images[sid]
-                f=make_frame(sh,n,sid,'rId20','journal')
-                x,y,w,h=frame(f)
-                self.assertAlmostEqual(frame(sh)[3]-h,0.14,places=4)
-                root=ET.fromstring(chart_xml(read_plot(spec,self.path),w,h,'journal'))
-                self.assertIsNotNone(root.find('.//c:dLbls/c:showVal',NS))
-
-    def test_table_above_decoration(self):
-        slide = open_deck(self.require('journal'),'journal').add_slide(37)
-        tree = slide.root.find('p:cSld/p:spTree',NS)
-        self.assertLess(tree.index(tree.find('p:grpSp',NS)),tree.index(tree.find('p:graphicFrame',NS)))
 
     def test_reject_conflicting_public_pack_flags(self):
         out=self.path/'public.zip'
@@ -169,19 +150,10 @@ class Portable(unittest.TestCase):
         lo,hi,unit,fmt=_scale(list(range(24)),4,horizontal=True)
         self.assertEqual((lo,hi,unit,fmt),(0,23,5,'0'))
 
-    def test_complete_samples_when_present(self):
+    def test_current_report_examples(self):
         from pack_skill import _samples
-        folder = ASSETS/'showcase'
-        if not all((folder/k/'content.json').exists() for k in STYLES_INDEX):
-            self.skipTest('未提供长稿素材')
-        examples = _samples()
-        unique = set()
-        for key in STYLES_INDEX:
-            job = load_job(folder/key/'content.json')
-            unique.add(job['title'])
-            pages = [s['page'] for s in job['slides']]
-            self.assertGreaterEqual(len(set(pages)),10)
-            self.assertGreaterEqual(sum(STYLES_INDEX[key][n]['group'] not in ('封面','目录','过渡','致谢') for n in pages),10)
+        self.assertIn('assets/showcase/academic/model.py',_samples())
+        for name in ('scholar-cases','dual-scholar','dual-academic','scholar-thermal'):
+            job=load_job(ASSETS/(name+'.json'))
             self.assertTrue(all(s.get('notes','').strip() for s in job['slides']))
-            self.assertIn(f'assets/showcase/{key}/content.json',examples)
-        self.assertEqual(len(unique),4)
+            self.assertTrue(all('section' not in s for s in job['slides']))

@@ -1,4 +1,4 @@
 interface:
   display_name: "科研 PPT"
-  short_description: "按材料选择学术蓝、结题蓝、学者红或组会蓝，复用原页并保留可编辑图表"
-  default_prompt: "请用 $research-ppt-skill 根据所给材料制作科研 PPT，按用途选风格、按证据选原页，核对图表与原始数据并检查渲染结果。"
+  short_description: "学者红与学术蓝，按汇报场合组织内容，保留可编辑图表"
+  default_prompt: "请用 $research-ppt-skill 制作科研 PPT。使用学者红时，如果我还没说汇报场合，请先问我这次要做什么汇报，等我回答后再组织内容。"

@@ -5,7 +5,10 @@ import re
 from pathlib import Path
 import sys
 
-from template_package import TemplatePackage, NS
+from template_package import NS
+from scholar_native import recenter
+from extended_layouts import DESIGNS, PRIMARY, RESERVE
+from style_library import ORIGINAL_INDEX, featured
 from native_plots import STYLE_SLOTS, attach
 from style_library import DEFAULT, STYLES, STYLES_INDEX, job_style, open_deck, style_id, template_path, load_job, validate_job
 from plot_data import resolve_plots
@@ -13,7 +16,7 @@ from template_slots import (PALETTE, activate, text_plan, frame, objects, paragr
                             paragraph_text, run_details, set_image, set_table, set_text, weighted)
 
 FILENAME, DIGEST = STYLES[DEFAULT]['file'], STYLES[DEFAULT]['digest']
-INDEX = STYLES_INDEX[DEFAULT]  # existing academic API
+INDEX = ORIGINAL_INDEX[DEFAULT]  # existing academic API
 KEEP = {'text':'keep_text', 'images':'keep_images', 'charts':'keep_charts', 'tables':'keep_tables'}
 CHART_LAYOUT = {(44, 5):(3, 12), (48, 8):(1, 9), (68, 75):(1, 2), (68, 77):(1, 2), (68, 79):(1, 2)}
 
@@ -22,8 +25,6 @@ def palette(style):
     if style == DEFAULT:
         return PALETTE
     accents = {
-        'project': ('ED7D31','A5A5A5','FFC000','5B9BD5','70AD47'),
-        'journal': ('A8CBF2','CEE5FA','FF5050','5B9BD5','70AD47'),
         'scholar': ('0563C1',)*5,
     }
     return dict(PALETTE, tx2='44546A', dk2='44546A', accent1=STYLES[style]['color'],
@@ -79,11 +80,7 @@ def read_slots(root, n, style=DEFAULT):
                 record['cells'] = [[''.join(t.text or '' for t in cell.findall('.//a:t', NS))
                                     for cell in row.findall('a:tc', NS)] for row in sh.findall('.//a:tbl/a:tr', NS)]
             else:
-                if style == 'journal':
-                    record['required'] = 'plots'
-                    record['original_cache'] = {'series':1, 'categories':9}
-                else:
-                    record['series'], record['categories'] = CHART_LAYOUT[n,sid]
+                record['series'], record['categories'] = CHART_LAYOUT[n,sid]
             result[key][sid] = record
     return result
 
@@ -101,7 +98,7 @@ def scaffold(root, n, style=DEFAULT):
         parts = [text_plan(p, colors) for p in paragraphs(sh.find('p:txBody', NS))]
         job['text'][sid] = parts[0] if len(parts) == 1 else parts
     for sid in meta['pictures']:
-        cover = (style == DEFAULT and n == 9) or (style == 'journal' and n in (3,60))
+        cover = (style == DEFAULT and n == 9)
         job.setdefault('images', {})[sid] = {'file':'', 'fit':'cover' if cover else 'contain'}
     for sid, sh in source['tables'].items():
         rows = []
@@ -114,14 +111,9 @@ def scaffold(root, n, style=DEFAULT):
             rows.append(cells)
         job.setdefault('tables', {})[sid] = rows
     for sid in source['charts']:
-        if style == 'journal':
-            # P52 has a chart cache only. Require new data and a real workbook.
-            job.setdefault('plots', {})[sid] = dict(kind='bar', x=[], x_title='', y_title='',
-                                                      series=[dict(name='', values=[])], source='')
-        else:
-            series, count = CHART_LAYOUT[n,sid]
-            job.setdefault('charts', {})[sid] = dict(categories=[''] * count,
-                series=[{'name':'', 'values':[None]*count} for _ in range(series)])
+        series, count = CHART_LAYOUT[n,sid]
+        job.setdefault('charts', {})[sid] = dict(categories=[''] * count,
+            series=[{'name':'', 'values':[None]*count} for _ in range(series)])
     return job
 
 
@@ -144,12 +136,14 @@ def _fill(page, spec, base, messages, style=DEFAULT):
     unknown = set(spec) - {'page','notes','active','plots',*KEEP,*KEEP.values()}
     if unknown:
         raise ValueError(f'未知字段 {sorted(unknown)}')
+    if style == 'scholar' and meta.get('extended') and n != 33:
+        labels = {str(k) for k in spec.get('text', {})} | {str(k) for k in spec.get('keep_text', [])}
+        if '8' in labels and '7' not in labels:
+            raise ValueError('学者红章号 #7 和标题 #8 分开填写。')
     plots = spec.get('plots', {})
     if not isinstance(plots, dict):
         raise ValueError('plots 应按原图框 ID 填写')
     plot_ids = _ids(plots, STYLE_SLOTS[style].get(n, ()), 'plots')
-    if style == 'journal' and n == 52 and 20 not in plot_ids:
-        raise ValueError('原图只有缓存，请用 plots 填写 #20 的数据和来源')
     if 'active' in spec:
         if style != DEFAULT or n != 5:
             raise ValueError('active 只用于学术蓝第 5 页')
@@ -187,8 +181,7 @@ def _fill(page, spec, base, messages, style=DEFAULT):
                     raise ValueError(f'{label} 为隐藏辅助文字')
                 set_text(sh.find('p:txBody', NS), value, label, messages)
             elif kind == 'images':
-                reserve = 0.28 if style == 'journal' and n in (21,27) else 0
-                set_image(page, sh, value, base, reserve)
+                set_image(page, sh, value, base, 0)
             elif kind == 'charts':
                 page.set_chart(sid, value)
                 if n == 68:
@@ -205,8 +198,19 @@ def _fill(page, spec, base, messages, style=DEFAULT):
         if sh is None:
             sh = slots['charts'][sid]
         attach(page, n, sid, sh, data, style)
+    if style == 'scholar' and meta.get('extended'):
+        recenter(page.root)
     if spec.get('notes'):
         page.set_notes(spec['notes'])
+
+
+def preview_slide(deck, n, style):
+    """Render the teaching figures for extended layouts. Keep plan fields blank."""
+    page = deck.add_slide(n)
+    design = DESIGNS.get(style, {}).get(n)
+    if design:
+        _fill(page, design.manifest(style,n), None, [], style)
+    return page
 
 
 def build(template, job, base, out):
@@ -228,7 +232,7 @@ def build(template, job, base, out):
         except (KeyError, TypeError, ValueError, OSError) as exc:
             raise ValueError(f'第 {index} 页（原版 P{n}）：{exc}') from exc
         current = density(page.root, catalog[n]['ignore'])
-        content = 6 <= n <= 70 if style == DEFAULT else catalog[n]['group'] not in ('封面','目录','过渡','致谢')
+        content = catalog[n]['group'] not in ('封面','目录','过渡','致谢','结束页')
         if content and orig and not 0.75 <= current/orig <= 1.16:
             messages.append(f'总字宽为原稿的 {current/orig:.0%}，请检查信息密度')
         report.append(dict(slide=index, page=n, original=orig, actual=current, messages=messages))
@@ -236,13 +240,15 @@ def build(template, job, base, out):
     return report
 
 
-def candidates(query='', images=None, width=None, style=DEFAULT):
+def candidates(query='', images=None, width=None, style=DEFAULT, include_all=False):
     """Find pages by the evidence on one slide. Never infer a whole deck from its topic."""
     if (images is not None and images < 0) or (width is not None and width < 0):
         raise ValueError('图数和字宽不能为负数')
     terms = query.strip().casefold().split()
     rows = []
     for row in STYLES_INDEX[style].values():
+        if not include_all and row['page'] in RESERVE.get(style, ()):
+            continue
         if images is not None and len(row['pictures']) != images:
             continue
         names = [row['name'], *row['keywords']]
@@ -269,7 +275,7 @@ def parse_pages(raw, style=DEFAULT):
             continue
         if not part:
             raise ValueError('请提供每页要表达的内容或原页号，例如 3,三图对照,技术路线,72')
-        matches = candidates(part,style=style)
+        matches = candidates(part,style=style,include_all=True)
         exact = [n for n in matches if part in [catalog[n]['name'], *catalog[n]['keywords']]]
         matches = exact or matches
         if not matches:
@@ -291,11 +297,34 @@ def _dump(data, out):
             f.write(value+'\n')
 
 
+def scholar_outline(kind=''):
+    """Read the matching discussion guide. The user's material determines the slide count."""
+    guide = (Path(__file__).resolve().parents[1]/'references'/'report-types.md').read_text(encoding='utf-8')
+    question = next(line[2:] for line in guide.splitlines() if line.startswith('> '))
+    topic = kind.strip()
+    if not topic:
+        return question
+    aliases = {
+        '组会文献汇报': ('组会','文献汇报','文献精读','论文组会','组会文献','论文精读'),
+        '开题或中期答辩': ('开题','开题报告','开题答辩','中期','中期答辩','中期汇报','开题或中期','开题/中期答辩'),
+        '人才竞选': ('人才申报','人才答辩','长江学者答辩','人才项目答辩'),
+        '科研汇报': ('科研','研究汇报','科研进展','课题进展','项目结题','科研进展汇报'),
+    }
+    for title, names in aliases.items():
+        if topic == title or topic in names:
+            section = guide.split('\n## '+title+'\n',1)[1].split('\n## ',1)[0].strip()
+            return title+'\n\n'+section
+    return '请说明这次汇报的听众和目标，再按材料安排内容。'+question
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest='command', required=True)
-    commands.add_parser('styles', help='显示风格、页码与原件状态')
+    commands.add_parser('styles', help='显示风格和可用版式')
+    outline = commands.add_parser('outline', help='先确认学者红的汇报场合，再查相应的组织方式')
+    outline.add_argument('kind', nargs='?', default='', help='组会文献汇报、开题或中期答辩、人才竞选、科研汇报')
     listing = commands.add_parser('list', help='按图文内容、图位和字宽查找原页')
+    listing.add_argument('--all',action='store_true',help='包括其他目录状态和备用页')
     listing.add_argument('query', nargs='?', default='', help='例如 技术路线、柱状图、表格')
     listing.add_argument('--images', type=int, help='只显示内容图位数相符的版式，装饰不计')
     listing.add_argument('--width', type=int, help='按与预估文字宽度的接近程度排序')
@@ -310,21 +339,23 @@ def main():
             p.add_argument('--report', type=Path)
         else:
             p.add_argument('pages', help='按内容或页号选页，例如 3,技术路线,三图对照,72，可重复')
-            if name == 'plan':
-                # Accept the old flag only as a no-op alongside an explicit page selection.
-                p.add_argument('--scene', help=argparse.SUPPRESS)
     for name in ('list','inspect','plan','sample','build'):
-        commands.choices[name].add_argument('--style', help='学术蓝、结题蓝、学者红或组会蓝，也可用英文标识')
+        commands.choices[name].add_argument('--style', help='学者红或学术蓝，也可用英文标识')
     args = cli.parse_args()
+    if args.command == 'outline':
+        print(scholar_outline(args.kind))
+        return
     if args.command == 'styles':
-        for style, cfg in STYLES.items():
+        for style in PRIMARY:
+            cfg = STYLES[style]
             try:
                 template_path(style=style)
                 state = '就绪'
             except ValueError as exc:
                 state = str(exc)
             cc = STYLES_INDEX[style]
-            print(f"{cfg['name']}  {style}  P{min(cc)}–{max(cc)}  {state}  {cfg['description']}")
+            label = '推荐'
+            print(f"{cfg['name']}  {style}  {label} {len(featured(style))} 种  P{min(cc)}–{max(cc)}  {state}  {cfg['description']}")
         return
     data = load_job(args.content) if args.command == 'build' else {}
     style = style_id(args.style) if args.style else job_style(data)
@@ -334,7 +365,7 @@ def main():
         raise ValueError('请先在清单顶层写明 style，避免套错原页')
     catalog = STYLES_INDEX[style]
     if args.command == 'list':
-        matched = candidates(args.query, args.images, args.width, style)
+        matched = candidates(args.query, args.images, args.width, style, args.all)
         if args.plots is not None:
             if args.plots < 1:
                 raise ValueError('--plots 应为正整数')
@@ -367,10 +398,10 @@ def main():
         print(f'{len(report)} 页已生成 → {args.out}')
         return
     seq = parse_pages(args.pages,style)
-    deck = TemplatePackage(template) if args.command == 'sample' else open_deck(template,style)
+    deck = open_deck(template,style)
     if args.command == 'sample':
         for n in seq:
-            deck.add_slide(n)
+            preview_slide(deck,n,style)
         deck.save(args.out)
         print(f'{len(seq)} 页原版样张 → {args.out}')
         return

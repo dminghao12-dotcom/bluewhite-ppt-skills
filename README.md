@@ -1,109 +1,57 @@
 ![BlueWhite PPT Skills](docs/images/bluewhite.svg)
 
 <p align="center">
-  <strong>把论文和工作记录做成可编辑的 PPT</strong><br>
-  <a href="#快速开始">快速开始</a> · <a href="#科研汇报">科研样稿</a> · <a href="#工作汇报">工作样稿</a> · <a href="#手动安装">手动安装</a>
+  <strong>把论文、实验数据和工作记录做成可编辑的 PPT</strong><br>
+  <a href="#快速开始">快速开始</a> · <a href="#scholar">学者红</a> · <a href="#academic">学术蓝</a> · <a href="#工作汇报">工作汇报</a>
 </p>
 
 ## 快速开始
 
-**把下面两行一起复制给 Codex。** 它会下载、安装并试跑两个技能，你不用手动解压。
+把这句话发给 Codex 即可安装。
 
 ```text
-https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
-请按根目录的 INSTALL.md 安装科研轻量包和工作汇报包，配好依赖并试跑。
+请按 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 的 INSTALL.md 安装科研 PPT 技能，配好依赖，用学者红和学术蓝各做一份样稿。
 ```
 
-只需一种技能时，在提示词里保留对应的包名即可。[查看安装说明](INSTALL.md)
-
-<table>
-  <tr>
-    <td align="center" width="25%"><a href="#scholar"><img src="docs/images/sample-scholar.jpg" alt="学者红《月球撞击坑形态与成因》内页"><br><strong>学者红</strong></a><br><sub>答辩</sub></td>
-    <td align="center" width="25%"><a href="#journal"><img src="docs/images/sample-journal.jpg" alt="组会蓝《自注意力如何处理序列》内页"><br><strong>组会蓝</strong></a><br><sub>精读</sub></td>
-    <td align="center" width="25%"><a href="#academic"><img src="docs/images/sample-academic.jpg" alt="学术蓝《城市热浪下的住宅降温策略》内页"><br><strong>学术蓝</strong></a><br><sub>研究</sub></td>
-    <td align="center" width="25%"><a href="#project"><img src="docs/images/sample-project.jpg" alt="结题蓝《园区光伏与储能调度》内页"><br><strong>结题蓝</strong></a><br><sub>验收</sub></td>
-  </tr>
-</table>
-
-**安装好后，直接附上材料，说清楚想做什么。**
-
-- **学术答辩**　用学者红做一份 10 分钟的答辩 PPT，重点讲附件里的两项代表作和我的贡献，附逐页讲稿。
-- **论文组会**　用组会蓝讲这篇论文，先解释主图，再说结论和局限，听众是刚入组的同学。
-- **工作汇报**　根据周报和进度表做季度复盘，对照目标和实际进度，列出延期原因与下一步安排。
-
-<a name="手动安装"></a>
-
-<details>
-<summary>手动安装与其他 AI 助手的用法</summary>
-
-- **[科研汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-lite-v3.3.2.zip)**（3.6 MB）　论文组会、开题答辩、项目结题。准备论文、实验图或数据表。
-- **[工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip)**（22 MB）　季度复盘、年终述职。准备周报、进度表或已有 PPT。
-
-下载并解压一个包，把材料和解压出的技能文件夹放在一起。用能读写文件、运行命令的助手打开这个目录。科研汇报请它先读 `research-ppt-skill/SKILL.md`，工作汇报请它先读 `blue-report-ppt/SKILL.md`，再发上面的制稿要求。
-
-没有材料时，可让助手用科研包里的 `room-curve.json` 生成两页室温曲线示例。[查看示例效果](docs/images/room-curve.png) · [科研包排错](research-ppt-skill/INSTALL.md) · [工作包说明](blue-report-ppt/README.md)
-
-</details>
+[科研轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/research-ppt-skill-lite-v4.2.0.zip) · [科研完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/research-ppt-skill-v4.2.0.zip) · [工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip) · [安装说明](INSTALL.md)
 
 ## 科研汇报
 
-四份样稿共 60 页，每份都可单独下载 PPTX、PDF 和 Word 讲稿。
-
-助手会按材料从 **4 种风格、169 个版式** 中选页。喜欢某一页可以直接说「用学者红，像月球撞击坑样稿第 6 页那样，把对比图表和实物照片放在一起」。
-
-[学者红](#scholar)　·　[组会蓝](#journal)　·　[学术蓝](#academic)　·　[结题蓝](#project)　·　[数据与图片来源](research-ppt-skill/references/sample-sources.md)
-
-<a name="先试跑一份样稿"></a>
-
 <a name="scholar"></a>
 
-### 学者红 · 月球撞击坑形态与成因
+### 学者红
 
-照片里最亮的山峰比坑缘更高吗？第 6 页将 NASA 月表影像和高度测量放在一起，第 12 页把判读方法变成课堂练习。
+附上材料，说“用学者红帮我做一份 PPT”。如果还没说用途，助手会先问 **“这次要做什么汇报？”** 已经说清楚的，直接按场合组织。点击样页可放大。
 
-**14 页**　[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-scholar.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-scholar.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-scholar.docx) · [放大看全部页面](docs/images/bluewhite-scholar-all.jpg)
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>组会文献汇报</strong><br>对照论文原图和公式，解释作者的方法。<br><br><a href="docs/images/scholar-paper.jpg"><img src="docs/images/scholar-paper.jpg" alt="组会文献汇报，Transformer 的多头注意力"></a></td>
+    <td width="50%" valign="top"><strong>开题或中期答辩</strong><br>从研究问题讲到对照设计，按阶段交代进展。<br><br><a href="docs/images/scholar-defense.jpg"><img src="docs/images/scholar-defense.jpg" alt="开题或中期答辩，西向教室的采光问题与对照设计"></a></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>人才竞选</strong><br>用一项代表作说明团队成果和本人贡献。<br><br><a href="docs/images/scholar-talent.jpg"><img src="docs/images/scholar-talent.jpg" alt="人才竞选，代表性成果与本人贡献，模拟分工"></a></td>
+    <td width="50%" valign="top"><strong>科研汇报</strong><br>用全程曲线和局部放大图解释峰值时差。<br><br><a href="docs/images/scholar-research.jpg"><img src="docs/images/scholar-research.jpg" alt="科研汇报，室内外气温的峰值时差"></a></td>
+  </tr>
+</table>
 
-[![学者红《月球撞击坑形态与成因》完整 14 页，按从左到右、从上到下的顺序排列](docs/images/bluewhite-scholar-all.jpg)](docs/images/bluewhite-scholar-all.jpg)
+[下载四类典型页 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/scholar-cases.pptx) · [预览 PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/scholar-cases.pdf) · [看完整 8 页住宅降温示例](docs/images/scholar-thermal.jpg) · [四种汇报的讲法](research-ppt-skill/references/report-types.md)
 
-<a name="journal"></a>
-
-### 组会蓝 · 自注意力如何处理序列
-
-读《Attention Is All You Need》时，怎么把一张复杂的模型图讲清楚？第 4 页先标明读图顺序，第 5 页再拆开讲注意力计算。
-
-**16 页**　[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-journal.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-journal.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-journal.docx) · [放大看全部页面](docs/images/bluewhite-journal-all.jpg)
-
-[![组会蓝《自注意力如何处理序列》完整 16 页，按从左到右、从上到下的顺序排列](docs/images/bluewhite-journal-all.jpg)](docs/images/bluewhite-journal-all.jpg)
+<sub>文献页的模型图和公式来自 Vaswani 等的《Attention Is All You Need》。采光和室温均为教学算例，人才页的个人分工为虚构示例。[材料来源](research-ppt-skill/references/sample-sources.md)</sub>
 
 <a name="academic"></a>
 
-### 学术蓝 · 城市热浪下的住宅降温策略
+### 学术蓝
 
-室外气温开始下降，卧室为什么还在升温？第 8 页把三天的温度曲线和第三天下午的局部放大图放在一起。数据来自教学模拟，配有 16 幅 AI 示意图。
+同一份《西向教室的外遮阳设计》，学术蓝用两幅并列图比较降幅和遮阳后的照度，学者红用三幅同尺度的图比较不同区域。两稿各 5 页，照度为教学假设。
 
-**15 页**　[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-academic.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-academic.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-academic.docx) · [放大看全部页面](docs/images/bluewhite-heat-all.jpg)
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="docs/images/dual-scholar.jpg"><img src="docs/images/dual-scholar.jpg" alt="学者红教室采光完整五页"><br><strong>学者红 · 46 种推荐版式</strong></a><br><a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/dual-scholar.pptx">下载 PPTX</a></td>
+    <td width="50%" align="center"><a href="docs/images/dual-academic.jpg"><img src="docs/images/dual-academic.jpg" alt="学术蓝教室采光完整五页"><br><strong>学术蓝 · 85 种推荐版式</strong></a><br><a href="https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/dual-academic.pptx">下载 PPTX</a></td>
+  </tr>
+</table>
 
-[![学术蓝《城市热浪下的住宅降温策略》完整 15 页，按从左到右、从上到下的顺序排列](docs/images/bluewhite-heat-all.jpg)](docs/images/bluewhite-heat-all.jpg)
-
-<a name="project"></a>
-
-### 结题蓝 · 园区光伏与储能调度
-
-储能削掉晚高峰后，全天购电峰值去了哪里？第 8–10 页先比较两种充电策略，再用逐时数据表核对关键时段。数据来自教学模拟。
-
-**15 页**　[可编辑 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.pptx) · [PDF](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.pdf) · [Word 讲稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.1/bluewhite-project.docx) · [放大看全部页面](docs/images/bluewhite-project-all.jpg)
-
-[![结题蓝《园区光伏与储能调度》完整 15 页，按从左到右、从上到下的顺序排列](docs/images/bluewhite-project-all.jpg)](docs/images/bluewhite-project-all.jpg)
-
-[返回快速开始](#快速开始) · [科研使用指南](research-ppt-skill/README.md) · [字体与版式](research-ppt-skill/references/style-guide.md) · [复现四套样稿的完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-v3.3.2.zip)
-
-<details>
-<summary>更多学术蓝示例</summary>
-
-- 西向教室的外遮阳设计　[看精选页](docs/images/blueprint-preview.jpg) · [下载 8 页 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/bluewhite-example.pptx)
-- 室温曲线与局部放大　[看图表](docs/images/room-curve.png) · [下载 2 页 PPTX](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.2.0/research-charts.pptx)
-
-</details>
+[科研技能使用说明](research-ppt-skill/README.md) · [版式索引](research-ppt-skill/references/extended-pages.md) · [可编辑数据图](research-ppt-skill/references/research-plots.md)
 
 ## 工作汇报
 
@@ -143,7 +91,7 @@ https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
 
 ---
 
-[更新记录](CHANGELOG.md) · [历史版本](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases) · [反馈问题](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/issues)
+[更新记录](CHANGELOG.md) · [反馈问题](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/issues)
 
 **共同作者**　[@d2dmh](https://github.com/d2dmh) · [@YifanWang-AI](https://github.com/YifanWang-AI) · [@hust-changge](https://github.com/hust-changge)
 

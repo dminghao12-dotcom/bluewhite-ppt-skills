@@ -7,7 +7,7 @@ from math import ceil, floor, isfinite, isclose, log10
 from lxml import etree as ET
 from template_package import NS, A, C, P, R, _bytes
 from template_slots import frame, weighted
-from style_library import DEFAULT, STYLES
+from style_library import DEFAULT, STYLES, STYLES_INDEX, PRIMARY
 
 # Only content frames with a verified plot area. P41 captions overlay the image's bottom.
 SLOTS = {
@@ -20,13 +20,12 @@ SLOTS = {
     48: (8,),
 }
 STYLE_SLOTS = {
-    DEFAULT: SLOTS,
-    'project': {10:(40,), 11:(52,)},
+    DEFAULT: dict(SLOTS),  # SLOTS remains the original 73-page API.
     'scholar': {7:(25,), 9:(76,), 10:(6148,), 13:(44,45,46)},
-    'journal': {13:(7,), 14:(6,), 15:(23,), 16:(15,), 17:(13,11), 21:(10,12),
-                23:(12,23), 27:(8,6), 44:(16,), 45:(15,), 46:(5,7,9), 48:(11,18,20),
-                50:(4,9), 52:(20,)},
 }
+for family in PRIMARY:
+    STYLE_SLOTS[family].update({n:tuple(row['plots']) for n,row in STYLES_INDEX[family].items()
+                                 if row.get('plots')})
 INK = "18395F"
 COLORS = ("164690", "CD5525", "008572", "7447A5")
 FACE = "微软雅黑"
@@ -380,10 +379,6 @@ def make_frame(sh, page, sid, rid, style=DEFAULT):
         # Caption bands start at 5.53 inches. Keep the entire x axis visible above them.
         h = trans.find("a:ext", NS)
         h.set("cy", str(round(5.47 * 914400) - int(trans.find("a:off", NS).get("y"))))
-    if style == 'journal' and page in (21,27):
-        # Original image frames meet the blue border. An editable X-axis needs a margin.
-        extent = trans.find("a:ext", NS)
-        extent.set("cy",str(int(extent.get("cy"))-round(0.14*914400)))
     f.append(trans)
     payload = _a(_a(f, "graphic"), "graphicData", uri=C)
     ET.SubElement(payload, f"{{{C}}}chart", nsmap={"c": C, "r": R}).set(f"{{{R}}}id", rid)

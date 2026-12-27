@@ -1,33 +1,36 @@
-# 科研 PPT 轻量包
+# 科研 PPT 技能 v4.2.0
 
-内置组会蓝、学术蓝、结题蓝和学者红，共 169 个版式。直接给材料，助手会按每页内容选版。
+用 Codex 打开解压后的目录，说“请安装当前目录里的科研 PPT 技能，配好依赖，用学者红和学术蓝各试做一份样稿”。保留既有安装中的个人修改。若当前目录已指向这份源码，直接检查即可。
 
-## 先做第一份 PPT
+## 使用
 
-解压后，把 `research-ppt-skill` 文件夹和论文 PDF 放在同一目录。用能读写文件、执行命令的 AI 助手打开这个目录，例如 Codex。把这段话发给它。
+附上论文、实验记录或项目材料，说明汇报时长。学者红会先确认是组会文献汇报、开题或中期答辩、人才竞选，还是科研汇报。用途说清后直接按场合组织内容。学术蓝可按材料直接选页。
 
-```text
-请先读 research-ppt-skill/SKILL.md，配置依赖。
-用我的论文做一份 10 分钟的组会 PPT，重点解释主图和研究局限。
-把可编辑的 PPTX 和逐页讲稿放进成稿文件夹。
-```
+[四类汇报的讲法](references/report-types.md) · [新增版式](references/extended-pages.md) · [材料与数据来源](references/sample-sources.md)
 
-还没准备材料时，可以直接让助手“用包内的 room-curve.json 生成两页室温曲线示例，附讲稿”。需要指定风格时加一句“用组会蓝”即可。
+## 安装检查
 
-## 命令行试跑
-
-在本目录运行以下命令。生成 PDF 和原页对照需要 LibreOffice，Windows 也可使用 PowerPoint 和 pywin32。没有渲染器时去掉自检命令的 `--render`，给生成命令加 `--no-render`。
+将含有 SKILL.md 的 research-ppt-skill 文件夹放到 Codex 的技能目录。从该文件夹运行下列命令，使用同一 Python 3.9 或更高版本环境。
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/check_install.py --render
-python scripts/finish.py assets/room-curve.json -o out/demo.pptx --notes
+python scripts/blueprint.py styles
+python scripts/check_install.py
 ```
 
-打开 `out/demo.pptx` 和 `out/demo.docx`。第一张幻灯片展示整段曲线与局部放大，第二张并列比较三个指标。已渲染时还可查看 `out/demo.pdf` 和 `out/demo-review/compare.html`。再次运行请换一个文件名。
+应显示学者红和学术蓝均通过。可用 `--full` 同时检查逐页讲稿，用 `--render` 检查本机渲染。优先使用思源黑体 CN、思源宋体 CN Heavy 和微软雅黑。缺字体时，预览的断行和实际 PowerPoint 可能不同。
 
-## 样稿与帮助
+## 从样页开始
 
-[浏览并下载四套样稿](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills#科研汇报) · [风格与组件](references/style-guide.md) · [图表说明](references/research-plots.md) · [素材来源](references/sample-sources.md) · [安装排错](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/blob/v3.3.2/research-ppt-skill/INSTALL.md)
+```bash
+python scripts/blueprint.py outline
+python scripts/blueprint.py outline 组会文献汇报
+python scripts/finish.py assets/scholar-cases.json -o out/四类典型页.pptx --notes
+python scripts/finish.py assets/scholar-thermal.json -o out/住宅降温.pptx --notes
+python scripts/finish.py assets/dual-scholar.json -o out/教室采光红.pptx --notes
+python scripts/finish.py assets/dual-academic.json -o out/教室采光蓝.pptx --notes
+```
 
-轻量包压缩了模板背景和示例图片，你插入的图片保留原文件质量。演示前请在目标设备核对微软雅黑、思源宋体和思源黑体的显示与折行。需要完整样稿的数据、配图或 `check_install.py --full` 时，另行解压 [完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-v3.3.2.zip)。两个版本的脚本和模板请分开存放。
+输出请使用新路径。没有渲染器时可在制稿命令末尾加 `--no-render`，只检查结构和数据。遇到模板指纹不符时，从同一版本的安装包恢复文件。轻量包和完整包的模板压缩方式不同，请分别使用。
+
+[填写方法](references/blueprint-input.md) · [图表说明](references/research-plots.md) · [示例与下载](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills#scholar)

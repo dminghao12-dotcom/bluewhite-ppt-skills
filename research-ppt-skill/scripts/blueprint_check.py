@@ -16,7 +16,8 @@ from style_library import DEFAULT, STYLES_INDEX, job_style, template_path, open_
 from native_plots import replace_frame, chart_xml
 from plot_data import resolve_plots
 from template_slots import frame, seed_empty_cell
-from template_package import NS, R, TemplatePackage
+from scholar_native import recenter
+from template_package import NS, R, TemplatePackage, _rels, _target
 from template_slots import activate, file_bytes, objects, picture_fill, paragraph_text, paragraphs, EMBED
 
 
@@ -155,12 +156,15 @@ def check(spec_path, out, template, pdf=None):
             after = deck.add_slide(index).root
             path = deck._order[index-1]
             rels = links(package, path)
-            src = links(source, original._order[n-1])
-            expected = next(k for k in src.values() if k.startswith('ppt/slideLayouts/'))
+            src = original._order[n-1]
+            expected = next(_target(src, r) for r in _rels(original._parts,src)
+                            if r.get('Type').endswith('/slideLayout'))
             if expected not in rels.values() or ET.tostring(ET.fromstring(package.read(expected)), method='c14n') != ET.tostring(ET.fromstring(original._parts[expected]), method='c14n'):
                 problems.append(label+' 版式变化')
             slots = objects(after)
             source_slots = objects(before)
+            if style=='scholar' and catalog[n].get('extended') and n!=33:
+                recenter(before,[''.join(slots['text'][sid].xpath('.//a:t/text()',namespaces=NS)) for sid in (7,8)])
             for sid, plot in resolve_plots(job.get('plots', {}),spec_path.parent).items():
                 key = int(sid)
                 figure = slots['charts'].get(key)

@@ -8,8 +8,9 @@ import subprocess
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from pack_skill import ROOT, PREFIX, FILES
-from style_library import DEFAULT, STYLES, EDITION_DIGESTS, STYLES_INDEX
+from pack_skill import ROOT, PREFIX, FILES, MATERIAL
+from scholar_pages import HEAT_MEDIA
+from style_library import DEFAULT, STYLES, EDITION_DIGESTS, ORIGINAL_INDEX
 from template_package import CSU_LOGO, TemplatePackage, _bytes, _target, _xml, _references, _rels
 from template_slots import objects, picture_fill
 
@@ -34,7 +35,7 @@ def sample_media(path):
     # Only shrink content slots aggressively. Headers, masks and backgrounds are shared.
     deck = TemplatePackage(path)
     roles = {}
-    for n, meta in STYLES_INDEX[DEFAULT].items():
+    for n, meta in ORIGINAL_INDEX[DEFAULT].items():
         slide = deck.add_slide(n)
         refs = {r.get('Id'):_target(slide._source,r) for r in slide._rels}
         for sid, shape in objects(slide.root)['images'].items():
@@ -116,6 +117,22 @@ def compact():
             data=template(ROOT/name,key,Path(t))
         digests[key]=sha256(data).hexdigest()
         yield name,data
+    # Retain academic labels and every numeric sample. Reduce only
+    # the classroom/thermal artwork, never the source charts or paper figures.
+    thermal=[]
+    for rel in MATERIAL:
+        path=ROOT/'assets'/'showcase'/rel
+        if path.resolve()!=path or not path.is_file():
+            raise ValueError(f'缺少版式示例资料：{rel}')
+        if rel in HEAT_MEDIA:
+            thermal.append((path.read_bytes(),'illustration'))
+        else:
+            yield 'assets/evidence/'+rel,path.read_bytes()
+    with tempfile.TemporaryDirectory() as t:
+        for rel,(ext,blob) in zip(HEAT_MEDIA,encode(Path(t),thermal)):
+            if ext!='.jpeg':
+                raise ValueError('示意图片压缩格式错误')
+            yield 'assets/evidence/'+rel[:-4]+'.jpg',blob
     photos=[f for f in FILES if f.startswith('assets/images/')]
     with tempfile.TemporaryDirectory() as t:
         jobs=[((ROOT/f).read_bytes(),'tutorial') for f in photos]
@@ -125,19 +142,17 @@ def compact():
         if name in photos:
             continue
         data=(ROOT/name).read_bytes()
-        if name=='scripts/style_library.py':
+        if name in ('assets/scholar-thermal.json','assets/scholar-cases.json'):
+            story=data.decode('utf-8')
+            for figure in HEAT_MEDIA:
+                story=story.replace('@/showcase/'+figure,'@/evidence/'+figure[:-4]+'.jpg')
+            data=story.replace('@/showcase/','@/evidence/').encode('utf-8')
+        elif name=='scripts/style_library.py':
             if data.count(b'LITE_DIGESTS = {}')!=1:
                 raise ValueError('无法写入轻量包模板指纹')
             data=data.replace(b'LITE_DIGESTS = {}', ('LITE_DIGESTS = '+repr(digests)).encode())
         elif name in ('README.md','INSTALL.md'):
             data=(ROOT/'LITE.md').read_bytes()
-        elif name.endswith('.md'):
-            text=data.decode()
-            text=text.replace('../assets/showcase/', 'https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/blob/v3.3.2/research-ppt-skill/assets/showcase/')
-            text=text.replace('../README.md#四份完整样稿','https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/blob/v3.3.2/research-ppt-skill/README.md#四份完整样稿')
-            if name=='references/sample-sources.md':
-                text=text.replace('在技能根目录运行', '在完整包或源码的技能根目录运行')
-            data=text.encode()
         yield name,data
 
 

@@ -29,17 +29,16 @@ def dependencies():
 
 def main():
     cli = argparse.ArgumentParser(description='核对安装环境，试跑结束后自动清理本次临时目录。')
-    cli.add_argument('--style',help='仅检查指定风格。省略时检查当前安装的全部风格。')
+    cli.add_argument('--style',help='仅检查指定风格。省略时检查两套主风格。')
     cli.add_argument('--render',action='store_true',help='同时测试本机导出 PDF 与原页对照')
-    cli.add_argument('--full',action='store_true',help='使用四风格包中的整套样稿，含 Word 讲稿')
+    cli.add_argument('--full',action='store_true',help='试做住宅降温答辩和教室采光样稿，含 Word 讲稿')
     args = cli.parse_args()
     print('Python',sys.version.split()[0],sys.executable,flush=True)
     dependencies()
-    from style_library import DEFAULT, STYLES, style_id, template_path, load_job
+    from style_library import DEFAULT, STYLES, PRIMARY, style_id, template_path, load_job
     installed = ROOT/'assets'/'editions'
-    # Older single-style installations may lack the other three libraries.
     full_bundle = installed.exists() or (ROOT/'assets'/'showcase').exists()
-    selected = [style_id(args.style)] if args.style else list(STYLES)
+    selected = [style_id(args.style)] if args.style else list(PRIMARY)
     failed = []
     for key in selected:
         label = STYLES[key]['name']
@@ -51,12 +50,8 @@ def main():
                     print(f'  {label} 未安装，跳过可选风格')
                     continue
                 raise
-            if args.full:
-                source = ROOT/'assets'/'showcase'/key/'content.json'
-                if not source.is_file():
-                    raise ValueError('本包未附整稿素材，去掉 --full 可运行四份短例。如需完整复现请使用完整包')
-            else:
-                source = ROOT/'assets'/('room-curve.json' if key==DEFAULT else f'room-{key}.json')
+            example = 'scholar-thermal' if args.full and key=='scholar' else 'dual-'+key
+            source = ROOT/'assets'/(example+'.json')
             job = load_job(source)
             with tempfile.TemporaryDirectory(prefix='PPT test ') as tmp:
                 out = Path(tmp)/'trial.pptx'

@@ -11,7 +11,8 @@ from html import escape
 from pathlib import Path
 from zipfile import BadZipFile
 
-from blueprint import build
+from blueprint import build, preview_slide
+from style_library import open_deck
 from style_library import DEFAULT, STYLES, STYLES_INDEX, job_style, template_path, load_job
 from blueprint_check import check
 from render import render
@@ -19,16 +20,16 @@ from review_deck import review, show
 from template_package import TemplatePackage
 
 
-def reference_images(template, pages, engine):
+def reference_images(template, pages, engine, style=None):
     """Render just the distinct template pages used in this report with the actual renderer."""
     numbers = list(dict.fromkeys(pages))
     if not numbers:
         return {}
     with tempfile.TemporaryDirectory(prefix="ppt-reference-") as tmp:
         tmp = Path(tmp)
-        deck = TemplatePackage(template)
+        deck = open_deck(template, style) if style else TemplatePackage(template)
         for n in numbers:
-            deck.add_slide(n)
+            preview_slide(deck,n,style)
         selected = tmp / "reference.pptx"
         deck.save(selected)
         del deck
@@ -41,7 +42,7 @@ def compare(folder, report, template=None):
     """Create a per-deck proof without depending on a prebuilt selector or network access."""
     style = report.get('style', DEFAULT)
     originals = reference_images(template_path(template, style), (r["page"] for r in report["pages"]),
-                                 report.get("renderer") or "auto")
+                                 report.get("renderer") or "auto", style)
     by_page = STYLES_INDEX[style]
     out = folder / "compare.html"
     with out.open("x", encoding="utf-8") as f:

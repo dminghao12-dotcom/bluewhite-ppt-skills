@@ -1,35 +1,32 @@
-# 让 Codex 安装 BlueWhite PPT Skills
+# 安装 BlueWhite PPT Skills
 
-复制下面两行，一起发给 Codex。安装完成后，直接附上材料和制稿要求即可。
+用 Codex 打开仓库地址，说明要安装科研 PPT、工作汇报或两者。只安装所选的技能。
 
 ```text
-https://github.com/dminghao12-dotcom/bluewhite-ppt-skills
-请按根目录的 INSTALL.md 安装科研轻量包和工作汇报包，配好依赖并试跑。
+请按 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 的 INSTALL.md 安装科研 PPT 技能，配好依赖，用学者红和学术蓝各做一份样稿。
 ```
 
-只需一种技能时，在提示词中只写对应的包名。[查看学者红样稿](README.md#scholar) · [返回首页](README.md)
+### 1. 选择安装包
 
-## Codex 执行步骤
+科研汇报默认使用 v4.2.0 轻量包，包含两种风格、四类典型页和教室采光样稿。需要高分辨率图片或重跑热平衡模型时选完整包。工作汇报使用独立安装包。下载到临时目录，解压前核对 SHA-256。
 
-### 1. 按用户要求下载
-
-从 [v3.3.2 发布页](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/tag/v3.3.2) 下载所选 ZIP 到临时目录。用下面的直链即可，无需克隆整个仓库。科研轻量包已含四种风格和 169 个版式。
-
-| 选择 | 下载 | 解压后的技能目录 |
-| --- | --- | --- |
-| 科研轻量包 | [3.6 MB](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/research-ppt-skill-lite-v3.3.2.zip) | `research-ppt-skill` |
-| 工作汇报包 | [22 MB](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip) | `blue-report-ppt` |
-
-解压前核对 ZIP 文件的 SHA-256。下载不完整时重新下载，校验值仍不符时停止使用该文件。
+| 安装包 | 技能目录 |
+| --- | --- |
+| [科研轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/research-ppt-skill-lite-v4.2.0.zip) | `research-ppt-skill` |
+| [科研完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.2.0/research-ppt-skill-v4.2.0.zip) | `research-ppt-skill` |
+| [工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip) | `blue-report-ppt` |
 
 ```text
-7dd770af9952eecb67c3f179ce34becca50542033accbd8806f822e9c4dcb651  research-ppt-skill-lite-v3.3.2.zip
+a779bd318e224f5b0d46d24b7efae9fd38dfe4e59826c17e09da5e0280e36125  research-ppt-skill-lite-v4.2.0.zip
+293364353ce1caa658b741448c169fc377647b251a5234d8a4ff63bddfa72be8  research-ppt-skill-v4.2.0.zip
 c22fa6891cabbb9e2104c6cfff8e165c7a27467663c9ea66bce5c6c4141b16d5  blue-report-ppt.zip
 ```
 
+<a name="安装目录"></a>
+
 ### 2. 安装到当前用户的技能目录
 
-先检查当前 Codex 能发现的同名技能及其来源，包括已有的符号链接。能用的安装直接复用并验证，保留用户已有的文件和本地修改。新安装使用 [Codex 用户技能目录](https://developers.openai.com/codex/skills/)，默认在用户主目录下的 `.agents/skills`。用户指定项目内安装时，使用项目根目录的 `.agents/skills`。
+先检查当前 Codex 能发现的同名技能及其来源，包括已有的符号链接。已有安装和请求版本一致时直接复用并验证。不同版本请分开存放，保留已有文件和本地修改，检查正在使用的路径。新安装使用 [Codex 用户技能目录](https://developers.openai.com/codex/skills/)，默认在用户主目录下的 `.agents/skills`。用户指定项目内安装时，使用项目根目录的 `.agents/skills`。
 
 将所选文件夹整体放入技能目录。确认文件结构如下，避免多套一层目录。
 
@@ -57,13 +54,15 @@ python -m pip install -r requirements.txt
 
 ### 4. 用自带材料验证
 
-两组命令中的 `out/` 都代表本次试跑用的输出目录。运行前先在技能目录外创建空目录，将命令中的 `out/` 替换为它的绝对路径。不要覆盖已有文件。
+请按所选包和版本执行对应命令。`out/` 代表本次试跑用的输出目录。运行前先在技能目录外创建空目录，将命令中的 `out/` 替换为它的绝对路径。不要覆盖已有文件。
 
-**科研轻量包**　运行四种风格的自检，再生成一页学者红 PPTX 和 Word 讲稿。以下命令里的 `python` 代表上一步的解释器。
+**科研 PPT**　运行自检，用两种风格各做一份课堂采光样稿。要看学者红四类典型页，可把输入换为 `assets/scholar-cases.json`，另取输出文件名。
 
 ```bash
+python scripts/blueprint.py styles
 python scripts/check_install.py
-python scripts/finish.py assets/room-scholar.json -o out/scholar.pptx --notes --no-render
+python scripts/finish.py assets/dual-scholar.json -o out/scholar.pptx --notes --no-render
+python scripts/finish.py assets/dual-academic.json -o out/academic.pptx --notes --no-render
 ```
 
 **工作汇报包**　用包里的模拟数据生成 12 页述职示例，检查页数、文件结构和模板文字残留。

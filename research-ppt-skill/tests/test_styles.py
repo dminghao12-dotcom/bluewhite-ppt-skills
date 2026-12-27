@@ -16,11 +16,11 @@ from blueprint_check import check
 from native_plots import STYLE_SLOTS
 from pack_skill import pack
 from review_deck import review
-from style_library import STYLES, STYLES_INDEX, open_deck, style_id, template_path
+from style_library import STYLES, STYLES_INDEX, featured, open_deck, style_id, template_path
 from template_package import NS, TemplatePackage, _rels, _target, _xml, _references
 from template_slots import objects, paragraphs
 
-NEW = ('project', 'scholar', 'journal')
+NEW = ('scholar',)
 
 
 def fill(value):
@@ -37,12 +37,6 @@ def fixture(slide, n, key, plots=True):
     job['notes'] = f'核对第 {n} 页'
     for k,vals in job.get('tables',{}).items():
         job['tables'][k] = fill(vals)
-        if key=='project' and n==17:
-            rows = objects(slide.root)['tables'][k].findall('.//a:tr',NS)
-            for i,row in enumerate(rows):
-                for j,cell in enumerate(row.findall('a:tc',NS)):
-                    if not cell.get('vMerge') and not cell.get('hMerge') and job['tables'][k][i][j] is None:
-                        job['tables'][k][i][j] = '1.20'
     for sid in job.get('images',{}):
         job['images'][sid] = '@/images/sunlit.jpg'
     for sid in STYLE_SLOTS[key].get(n,()):
@@ -64,17 +58,18 @@ class StyleTests(unittest.TestCase):
             raise
 
     def test_catalog(self):
-        self.assertEqual([len(STYLES_INDEX[k]) for k in NEW], [20,17,59])
+        self.assertEqual([len(STYLES_INDEX[k]) for k in NEW], [50])
         for key in NEW:
             self.assertEqual(style_id(STYLES[key]['name']),key)
             for n,row in STYLES_INDEX[key].items():
                 for label in [row['name'], *row['keywords']]:
                     self.assertEqual(parse_pages(label,key),[n])
-            self.assertEqual(len(candidates(style=key)),len(STYLES_INDEX[key]))
+            self.assertEqual(candidates(style=key),featured(key))
+            self.assertEqual(candidates(style=key,include_all=True),list(STYLES_INDEX[key]))
         self.assertEqual(parse_pages('3,学术贡献,3','scholar'),[3,10,3])
-        for bad in ['1','61-65','0','60-2']:
+        for bad in ['51','61-65','0','60-2']:
             with self.assertRaises(ValueError):
-                parse_pages(bad,'journal')
+                parse_pages(bad,'scholar')
         with self.assertRaises(ValueError):
             style_id('红蓝')
         with self.assertRaises(ValueError):
@@ -90,13 +85,13 @@ class StyleTests(unittest.TestCase):
             for i in (1,2):
                 (folder/f'slide-{i:02d}.png').write_bytes(bytes([i]))
         with patch('finish.render',side_effect=fake_render) as renderer:
-            images=reference_images(self.require('journal'),[50,13,50],'powerpoint')
+            images=reference_images(self.require('academic'),[50,13,50],'powerpoint')
         renderer.assert_called_once()
         self.assertEqual(list(images),[50,13])
         self.assertEqual([b64decode(images[n]) for n in (50,13,50)],[bytes([1]),bytes([2]),bytes([1])])
 
     def test_theme_and_brand(self):
-        for key,page,sid in [('project',3,41),('scholar',9,8),('journal',13,3)]:
+        for key,page,sid in [('scholar',9,8)]:
             with self.subTest(style=key):
                 template = self.require(key)
                 doc = open_deck(template,key)
@@ -150,21 +145,15 @@ class StyleTests(unittest.TestCase):
                     raw = dict(style=key,slides=jobs+[jobs[-1]])
                     p.write_text(json.dumps(raw),encoding='utf-8')
                     result = self.verify(template,p,raw,p.with_suffix('.pptx'))
-                    if key=='journal':
-                        self.assertNotIn('ppt/media/image1.png',result._parts)
-                        self.assertNotIn('ppt/media/image2.svg',result._parts)
                     if key=='scholar':
                         self.assertNotIn('ppt/media/image4.png',result._parts)
-                    if key=='project':
-                        self.assertNotIn(b'id="8" name="',result._parts['ppt/slideLayouts/slideLayout1.xml'])
 
-    def test_mismatch_and_empty_graph(self):
+    def test_reject_unavailable_styles_and_mismatched_source(self):
         with self.assertRaisesRegex(ValueError,'指纹'):
-            template_path(self.require('project'),'scholar')
-        path = self.require('journal')
-        job = {'style':'journal','slides':[{'page':52,'keep_charts':[20]}]}
-        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(ValueError,'plots'):
-            build(path,job,Path(tmp),Path(tmp)/'wrong.pptx')
+            template_path(self.require('academic'),'scholar')
+        for bad in ('journal','project','组会蓝','结题蓝'):
+            with self.assertRaisesRegex(ValueError,'学者红或学术蓝'):
+                style_id(bad)
 
     def test_simulation_examples(self):
         for key in NEW:
@@ -172,12 +161,3 @@ class StyleTests(unittest.TestCase):
                 path = ROOT/'assets'/f'room-{key}.json'
                 job = json.loads(path.read_text(encoding='utf-8'))
                 doc = self.verify(self.require(key),path,job,Path(tmp)/'demo.pptx')
-                if key == 'journal':
-                    charts = [_xml(data) for part,data in doc._parts.items()
-                              if part.startswith('ppt/charts/chart') and part.endswith('.xml')]
-                    self.assertEqual(len(charts),2)
-                    self.assertEqual(sorted(len(c.findall('.//c:ser/c:yVal/c:numRef/c:numCache/c:pt',NS)) for c in charts), [146,1730])
-                    for c in charts:
-                        axis = c.findall('.//c:valAx',NS)[-1]
-                        self.assertEqual(axis.find('c:majorUnit',NS).get('val'),'2')
-                        self.assertEqual(axis.find('c:numFmt',NS).get('formatCode'),'0')

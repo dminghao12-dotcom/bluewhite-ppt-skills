@@ -35,6 +35,10 @@ def slide_title(slide, style=None, page=None):
     # These titles are nested in groups. Top-level point-size heuristics pick a body
     # paragraph or chapter number instead. IDs apply only to the verified page.
     if style == 'scholar':
+        if page==33:
+            return '汇报目录'
+        if page is not None and page >= 18:
+            return (by_id.get(7,'')+' '+by_id[8]).strip()
         active = {2:103, 5:113, 8:123, 12:118, 14:108}
         if page in active:
             return '目录　' + by_id[active[page]]
@@ -42,29 +46,6 @@ def slide_title(slide, style=None, page=None):
             return by_id[11]
         num, heading = (129,130) if page == 3 else (7,8)
         return by_id[num] + ' ' + by_id[heading]
-    if style == 'project':
-        if page == 2:
-            return by_id[40]
-        if page in (1,20):
-            return by_id[4]
-        # For the three results pages, use the actual sub-project heading.
-        if page in (10,11,12):
-            return by_id[23]
-        if page < 16:
-            return by_id[6 if page < 9 else 7]
-        return by_id[{16:4, 17:5, 18:5, 19:46}[page]]
-    if style == 'journal' and page in (12,22,28,42,53):
-        return by_id[9] + ' ' + by_id[6]
-    if style == 'journal' and page in (9,10,11):
-        return by_id[{9:34, 10:69, 11:55}[page]]
-    if style == 'journal' and page is not None and 13 <= page <= 58:
-        for shape in slide._element.findall('.//{*}sp'):
-            sid = int(shape[0][0].get('id'))
-            if not by_id.get(sid):
-                continue
-            x,y,w,h = frame(shape)
-            if y < 0.9 and x > 1.0 and h >= 0.38 and not by_id[sid].isdigit():
-                return by_id[sid]
     if by_id.get(81) == '汇报提纲' and by_id.get(82) == 'CONTENTS':
         return '汇报提纲'
     for num, header in ((90, 92), (33, 32)):

@@ -6,11 +6,12 @@ sharp.concurrency(2);
 async function encode(file, kind) {
   const img = sharp(file, { failOn: 'error' });
   const source = await img.metadata();
-  let max = {sample: 128, decor: 1440, tutorial: 480}[kind];
+  let max = {sample: 128, decor: 1440, tutorial: 480, illustration: 760}[kind];
   if (!max) throw Error('Unknown media type');
   const alpha = source.hasAlpha && !(await img.stats()).isOpaque;
   if (alpha && kind === "decor") max=1200;
   const scaled = img.resize({width:max,height:max,fit:'inside',withoutEnlargement:true});
+  if (kind==='illustration') return ['jpeg',await scaled.flatten({background:'#fff'}).jpeg({quality:82,mozjpeg:true}).toBuffer()];
   if (alpha || (kind==='tutorial' && source.format==='png')) {
     return ['png', await scaled.png({palette:true, colours:kind==="sample"?32:96, effort:5, dither:0}).toBuffer()];
   }

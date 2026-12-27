@@ -19,7 +19,7 @@ class LiteTests(unittest.TestCase):
                 names = archive.namelist()
                 self.assertEqual(len(set(names)), len(names))
                 self.assertFalse(any("showcase/" in n or n.lower().endswith(".html") for n in names))
-                self.assertEqual(sum(n.endswith(".pptx") for n in names), 4)
+                self.assertEqual(sum(n.endswith(".pptx") for n in names), 2)
                 archive.extractall(folder)
             root = Path(folder) / "research-ppt-skill"
             env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONPATH="",
@@ -27,20 +27,23 @@ class LiteTests(unittest.TestCase):
             subprocess.run([sys.executable, "-B", "-c", VERIFY], cwd=root, env=env, check=True)
             result = subprocess.check_output([sys.executable, "-B", "scripts/check_install.py"],
                                              cwd=root, env=env, encoding="utf-8")
-            self.assertEqual(result.count("通过 "), 4)
+            self.assertEqual(result.count("通过 "), 2)
 
 
 VERIFY = """
 import sys
 sys.path.insert(0, "scripts")
-from style_library import STYLES, STYLES_INDEX, open_deck, template_path
-from blueprint import scaffold
+from style_library import STYLES, STYLES_INDEX, featured, PRIMARY, open_deck, template_path
+from blueprint import scaffold, preview_slide
 assert set(STYLES_INDEX) == set(STYLES)
-assert sum(len(pages) for pages in STYLES_INDEX.values()) == 169
+assert sum(len(pages) for pages in STYLES_INDEX.values()) == 139
+assert [len(featured(s)) for s in PRIMARY]==[46,85]
 for key, pages in STYLES_INDEX.items():
     deck = open_deck(template_path(style=key), key)
     for n in pages:
         plan = scaffold(deck.add_slide(n).root,n,key)
         assert plan['page'] == n
         assert set(plan.get('images', {})) == set(pages[n]['pictures'])
+        if pages[n].get('extended'):
+            preview_slide(deck,n,key)
 """

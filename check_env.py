@@ -128,14 +128,17 @@ def check_research_libraries():
     scripts = ROOT / "research-ppt-skill" / "scripts"
     sys.path.insert(0, str(scripts))
     try:
-        from style_library import DEFAULT, STYLES, STYLES_INDEX, template_path
+        from style_library import PRIMARY, STYLES, featured, template_path, open_deck
         ready = True
-        for key, info in STYLES.items():
-            if key == DEFAULT:
-                continue
+        keys = list(PRIMARY)
+        for key in keys:
+            info = STYLES[key]
             try:
-                template_path(style=key)
-                print(f"   ✓ {info['name']} {len(STYLES_INDEX[key])} 页模板匹配")
+                deck = open_deck(template_path(style=key),key)
+                deck.add_slide(max(featured(key)))
+                del deck
+                label = "推荐"
+                print(f"   ✓ {info['name']} {label} {len(featured(key))} 种版式")
             except (ValueError, OSError) as err:
                 ready = False
                 print(f"   ! {info['name']} {err}")
@@ -149,7 +152,7 @@ def check_research_libraries():
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--legacy', action='store_true', help='额外检查旧版 JS 工程依赖')
+    cli.add_argument('--legacy', action='store_true', help='同时检查独立 JS 工程的依赖')
     args = cli.parse_args()
     print(f"=== 蓝白 PPT 技能包 · 环境体检（{platform.system()} {platform.machine()} / Python {sys.version.split()[0]}）===\n")
 

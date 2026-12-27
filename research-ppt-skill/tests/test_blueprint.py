@@ -57,7 +57,7 @@ class BlueprintTests(unittest.TestCase):
         self.assertEqual(parse_pages('单图精读,技术路线,56,三图对照,单图精读,71-72'),
                          [28,15,56,31,28,71,72])
         self.assertEqual(candidates('原生图表', images=2), [48])
-        self.assertEqual(candidates('表格', images=1), [])
+        self.assertEqual(candidates('表格', images=1), [79])
         self.assertEqual(candidates(images=3, width=INDEX[31]['width'])[0], 31)
         with self.assertRaisesRegex(ValueError, '对应多页'):
             parse_pages('双图')

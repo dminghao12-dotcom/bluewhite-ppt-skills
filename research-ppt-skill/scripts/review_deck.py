@@ -16,6 +16,7 @@ from lxml import etree as ET
 from native_plots import STYLE_SLOTS
 from template_package import NS, R, TemplatePackage, _rels, _target, _xml
 from template_slots import frame
+from scholar_native import heading_boxes
 
 
 def _shapes(root):
@@ -27,12 +28,31 @@ def _key(shape):
 
 
 def _signature(root):
+    # A red heading may shift when the title changes. Normalize only the
+    # verified two-piece transformation, never arbitrary movement of other slots.
+    flexible = {}
+    for group in root.findall('p:cSld/p:spTree/p:grpSp',NS):
+        if group[0][0].get('name') != '章节与页题':
+            continue
+        shapes = list(group)[2:]
+        if [_key(sh) for sh in shapes] != [7,8]:
+            break
+        labels = [''.join(sh.xpath('.//a:t/text()',namespaces=NS)) for sh in shapes]
+        try:
+            boxes = heading_boxes(*labels)
+            if all(abs(a-b)<.001 for sh,expected in zip(shapes,boxes)
+                   for a,b in zip(frame(sh), expected)):
+                flexible = {7,8}
+        except (ValueError,AttributeError,TypeError):
+            pass
     out = set()
     for sh in _shapes(root):
         try:
             box = tuple(round(n, 2) for n in frame(sh))
         except (ValueError, AttributeError, TypeError):
             box = ()
+        if _key(sh) in flexible:
+            box = ('scholar-centred',)
         out.add((_key(sh), ET.QName(sh).localname, box))
     return out
 
@@ -65,8 +85,6 @@ def _match(sig, catalog, style=DEFAULT, preferred=None):
                 kind = "graphicFrame"
                 if style == DEFAULT and page == 41:
                     box = (*box[:3], round(5.47 - box[1], 2))
-                if style == 'journal' and page in (21,27):
-                    box = (*box[:3], round(box[3] - 0.14, 2))
             expected.add((sid, kind, box))
         if sig == expected:
             return page
@@ -242,9 +260,11 @@ def _pdf_issues(page, root):
     ]
     # Look for a unit beginning the next rendered line of the same paragraph.
     for block in blocks:
-        lines = [''.join(s['text'] for s in line['spans']).strip() for line in block.get('lines',[])]
+        # A font change can produce two PDF text records on the same baseline.
+        lines = [(''.join(s['text'] for s in line['spans']).strip(),line['bbox']) for line in block.get('lines',[])]
         if any(re.search(r'\d$',a) and re.match(r'^(℃|°[CF]|%|％|kWh|kW|MPa|MW|mm|km)(?![A-Za-z])',b)
-               for a,b in zip(lines,lines[1:])):
+               and (bb[1]+bb[3]-ab[1]-ab[3])/2 > max(2, .45*(ab[3]-ab[1]))
+               for (a,ab),(b,bb) in zip(lines,lines[1:])):
             add('split_unit','warning','数字与单位可能分行，请看预览并改用不换行空格或精简句子。')
             break
     for sid, message in _overflow(page, root, blocks):
