@@ -1,4 +1,4 @@
-"""Run the four self-contained Scholar examples, or create an empty job for new material."""
+"""Run the self-contained Scholar and Academic examples, or create an empty job for new material."""
 import argparse
 import json
 from pathlib import Path
@@ -16,10 +16,14 @@ REPORTS = {
 }
 
 
-def source(key):
+def source(key, style='scholar'):
+    from style_library import style_id
     if key not in REPORTS:
         raise ValueError('请从四种汇报中选择一种')
-    return ASSETS / 'reports' / (key + '.json')
+    root = ASSETS / 'reports'
+    if style_id(style) == 'academic':
+        root = root / 'academic'
+    return root / (key + '.json')
 
 
 def get_key(topic):
@@ -47,6 +51,9 @@ def _new_slide(example):
     # notes or citations. An agent must supply the current user's evidence.
     item = {'page': example['page'], 'notes': '',
             'text': {k:_empty(v) for k,v in example['text'].items()}}
+    if 'active' in example:
+        # The blue agenda uses the same page with five different highlights.
+        item.update(active=example['active'],keep_text=list(example['keep_text']))
     if example.get('tables'):
         item['tables'] = {k:_empty(v) for k,v in example['tables'].items()}
     for k,pic in example.get('images',{}).items():
@@ -65,23 +72,30 @@ def _new_slide(example):
     return item
 
 
-def start(key, folder, pages=None):
+def start(key, folder, pages=None, style='scholar'):
     from blueprint import scaffold,parse_pages,read_slots
-    from style_library import STYLES_INDEX,load_job,open_deck,template_path
-    sample=load_job(source(key))
-    catalog=STYLES_INDEX['scholar']
-    available={s['page']:s for s in sample['slides']}
-    order=parse_pages(pages,'scholar') if pages else [s['page'] for s in sample['slides']]
+    from style_library import STYLES_INDEX,load_job,open_deck,template_path,style_id
+    style=style_id(style)
+    sample=load_job(source(key,style))
+    catalog=STYLES_INDEX[style]
+    available={}
+    for slide in sample['slides']:
+        available.setdefault(slide['page'],[]).append(slide)
+    occurrences={}
+    order=parse_pages(pages,style) if pages else [s['page'] for s in sample['slides']]
     if not order:
         raise ValueError('请选至少一个版式')
-    draft={'style':'scholar','title':'','slides':[]}
+    draft={'style':style,'title':'','slides':[]}
     guide=[]
-    deck=open_deck(template_path(style='scholar'),'scholar')
+    deck=open_deck(template_path(style=style),style)
     for number,n in enumerate(order,1):
-        ref=available.get(n)
+        variants=available.get(n,[])
+        index=occurrences.get(n,0)
+        ref=variants[index % len(variants)] if variants else None
+        occurrences[n]=index+1
         root=deck.add_slide(n).root
-        slots=read_slots(root,n,'scholar')
-        new=scaffold(root,n,'scholar') if ref is None else _new_slide(ref)
+        slots=read_slots(root,n,style)
+        new=scaffold(root,n,style) if ref is None else _new_slide(ref)
         draft['slides'].append(new)
         texts={k:{'reference':ref['text'].get(str(k),v['original']) if ref else v['original'],
                   'approx_widths':v['widths']} for k,v in slots['text'].items()}
@@ -100,15 +114,15 @@ def start(key, folder, pages=None):
     return draft
 
 
-def example(key, folder, render=False):
+def example(key, folder, render=False, style='scholar'):
     from finish import finish
     from style_library import load_job
     target=Path(folder)/key
     title=REPORTS[key]
-    job=load_job(source(key))
+    job=load_job(source(key,style))
     target.mkdir(parents=True,exist_ok=True)
     path=target/(title+'.pptx')
-    report=finish(source(key),path,None,notes=True,no_render=not render)
+    report=finish(source(key,style),path,None,notes=True,no_render=not render)
     if [p['template_page'] for p in report['pages']]!=[s['page'] for s in job['slides']]:
         raise ValueError(f'{title} 的页序和版式与清单不符')
     if not path.with_suffix('.docx').is_file() or (render and not path.with_suffix('.pdf').is_file()):
@@ -117,9 +131,9 @@ def example(key, folder, render=False):
 
 
 def main():
-    cli=argparse.ArgumentParser(description='学者红整稿。先确认用途，再按材料和时长选页。')
+    cli=argparse.ArgumentParser(description='学者红和学术蓝整稿。先确认用途，再按材料和时长选页。')
     cmds=cli.add_subparsers(dest='mode')
-    cmds.add_parser('list',help='列出四份可复现的整稿')
+    listing=cmds.add_parser('list',help='列出各类整稿和页数')
     demo=cmds.add_parser('demo',help='复现样稿并附讲稿，可选择输出 PDF')
     demo.add_argument('kind',help='中文名称、英文标识或 all')
     demo.add_argument('-o','--out',type=Path,required=True)
@@ -128,25 +142,34 @@ def main():
     create.add_argument('kind')
     create.add_argument('-o','--out',type=Path,required=True)
     create.add_argument('--pages',help='按本次报告需要调整版式顺序，如 1,34,40,41,17')
+    for cmd in (demo,listing):
+        cmd.add_argument('--style',default='both' if cmd is listing else 'scholar',
+                         help='学者红 / scholar、学术蓝 / academic，或 both 同时选择两套')
+    create.add_argument('--style',default='scholar',help='学者红 / scholar 或学术蓝 / academic')
     args=cli.parse_args()
-    if args.mode in (None,'list'):
-        if args.mode is None:
-            print('这次要做什么汇报？是组会文献汇报、开题或中期答辩、人才竞选，还是科研汇报？')
-            return
-        for k,label in REPORTS.items():
-            job=json.loads(source(k).read_text(encoding='utf-8'))
-            print(k,label,job['title'],str(len(job['slides']))+' 页')
+    if args.mode is None:
+        print('这次要做什么汇报？是组会文献汇报、开题或中期答辩、人才竞选，还是科研汇报？')
         return
+    from style_library import STYLES,style_id
     if args.mode=='start':
-        start(get_key(args.kind),args.out,args.pages)
+        start(get_key(args.kind),args.out,args.pages,args.style)
+        return
+    styles=['scholar','academic'] if args.style=='both' else [style_id(args.style)]
+    if args.mode=='list':
+        for style in styles:
+            for k,label in REPORTS.items():
+                job=json.loads(source(k,style).read_text(encoding='utf-8'))
+                print(STYLES[style]['name'],k,label,job['title'],str(len(job['slides']))+' 页')
         return
     keys=list(REPORTS) if args.kind in ('all','全部') else [get_key(args.kind)]
-    for key in keys:
-        target=args.out/key/REPORTS[key]
+    jobs=[(style,key,args.out/style if len(styles)>1 else args.out)
+          for style in styles for key in keys]
+    for style,key,directory in jobs:
+        target=directory/key/REPORTS[key]
         if any(target.with_suffix(ext).exists() for ext in ('.pptx','.pdf','.docx')) or (target.parent/(target.name+'-review')).exists():
             raise ValueError('输出目录已有同名文件，请保留原稿并使用新的输出目录。')
-    for key in keys:
-        print(example(key,args.out.resolve(),args.render),flush=True)
+    for style,key,directory in jobs:
+        print(example(key,directory.resolve(),args.render,style),flush=True)
 
 
 if __name__=='__main__':

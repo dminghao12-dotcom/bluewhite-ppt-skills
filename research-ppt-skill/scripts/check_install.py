@@ -5,7 +5,7 @@ from importlib.metadata import version
 import json
 import os
 from pathlib import Path
-from reports import REPORTS
+from reports import REPORTS, source as report_source
 import subprocess
 import sys
 import tempfile
@@ -32,7 +32,7 @@ def main():
     cli = argparse.ArgumentParser(description='核对安装环境，试跑结束后自动清理本次临时目录。')
     cli.add_argument('--style',help='仅检查指定风格。省略时检查两套主风格。')
     cli.add_argument('--render',action='store_true',help='同时测试本机导出 PDF 与原页对照')
-    cli.add_argument('--full',action='store_true',help='复现学者红四份整稿及学术蓝示例，同时检查 Word 讲稿')
+    cli.add_argument('--full',action='store_true',help='复现所选风格的全部整稿，同时检查 Word 讲稿')
     args = cli.parse_args()
     print('Python',sys.version.split()[0],sys.executable,flush=True)
     dependencies()
@@ -41,14 +41,14 @@ def main():
     failed = []
     tasks=[]
     for key in selected:
-        if args.full and key=='scholar':
-            tasks.extend((key, 'reports/'+k, label) for k,label in REPORTS.items())
+        if args.full:
+            tasks.extend((key, report_source(k,key), STYLES[key]['name']+' '+label)
+                         for k,label in REPORTS.items())
         else:
-            tasks.append((key,'dual-'+key,STYLES[key]['name']))
-    for key,example,label in tasks:
+            tasks.append((key,ROOT/'assets'/('dual-'+key+'.json'),STYLES[key]['name']))
+    for key,source,label in tasks:
         try:
             template_path(style=key)
-            source = ROOT/'assets'/(example+'.json')
             job = load_job(source)
             with tempfile.TemporaryDirectory(prefix='PPT test ') as tmp:
                 out = Path(tmp)/'trial.pptx'

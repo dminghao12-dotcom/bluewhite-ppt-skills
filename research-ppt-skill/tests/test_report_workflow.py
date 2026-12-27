@@ -82,3 +82,50 @@ class ReportWorkflows(unittest.TestCase):
             file.write_text(json.dumps(job),encoding='utf-8')
             build(None,job,path,path/'demo.pptx')
             check(file,path/'demo.pptx',None)
+
+    def test_academic_samples_and_new_drafts(self):
+        self.assertEqual(source('paper','学术蓝'),source('paper','academic'))
+        with tempfile.TemporaryDirectory() as td, redirect_stdout(StringIO()):
+            for kind,expected in zip(REPORTS,(10,11,17,15)):
+                path=source(kind,'academic')
+                job=load_job(path)
+                self.assertEqual(job['style'],'academic')
+                self.assertTrue(path.with_suffix('.jpg').is_file())
+                self.assertEqual(len(job['slides']),expected)
+                for slide in job['slides']:
+                    narration,reference=slide['notes'].split('资料与口径')
+                    self.assertTrue(narration.strip() and reference.strip())
+                    for field in ('images','plots'):
+                        for obj in slide.get(field,{}).values():
+                            raw=obj if isinstance(obj,str) else obj.get('file')
+                            if raw:
+                                self.assertTrue(raw.startswith('@/'))
+                                self.assertNotIn('..',Path(raw).parts)
+                                self.assertTrue((BASE/'assets'/raw[2:]).is_file())
+                draft=start(kind,Path(td)/kind,style='学术蓝')
+                self.assertEqual(draft['style'],'academic')
+                self.assertEqual([s['page'] for s in draft['slides']],
+                                 [s['page'] for s in job['slides']])
+                for s in draft['slides']:
+                    self.assertEqual(s['notes'],'')
+                raw=json.dumps(draft,ensure_ascii=False)
+                for sample in ('林宁','自注意力','@/','示例大学','百叶','热浪'):
+                    self.assertNotIn(sample,raw)
+                if kind=='talent':
+                    agenda=[s for s in draft['slides'] if s['page']==5]
+                    self.assertEqual([s['active'] for s in agenda],list(range(1,6)))
+                    self.assertTrue(all(53 in s['keep_text'] for s in agenda))
+
+    def test_both_styles_preflight_before_writing(self):
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'academic'/'talent'
+            path.mkdir(parents=True)
+            protected=path/'人才竞选.pptx'
+            protected.write_bytes(b'original')
+            p=subprocess.run([sys.executable,'-B',str(BASE/'scripts/reports.py'),
+                  'demo','人才竞选','--style','both','-o',td],cwd=td,
+                  capture_output=True,encoding='utf-8')
+            self.assertNotEqual(p.returncode,0)
+            self.assertIn('已有同名文件',p.stderr)
+            self.assertFalse((Path(td)/'scholar').exists())
+            self.assertEqual(protected.read_bytes(),b'original')

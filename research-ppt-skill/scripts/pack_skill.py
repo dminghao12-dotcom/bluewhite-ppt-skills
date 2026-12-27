@@ -6,17 +6,20 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 from blueprint import FILENAME, template_path
 from style_library import STYLES, EDITION_DIGESTS, load_job, job_style
 from hashlib import sha256
-from scholar_pages import MATERIAL
+from scholar_pages import MATERIAL as SHARED_MATERIAL
 from reports import REPORTS
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'research-ppt-skill/'
+MATERIAL = SHARED_MATERIAL + ['academic/data/三方案降幅.csv','academic/data/独立开窗试算.csv']
+REPORT_FILES = {f'reports/{prefix}{key}':style
+                for style,prefix in (('scholar',''),('academic','academic/')) for key in REPORTS}
 FILES = [
     'SKILL.md', 'README.md', 'INSTALL.md', 'LICENSE', 'requirements.txt', 'agents/openai.yaml',
     'scripts/scholar_native.py', 'scripts/scholar_pages.py',
     'scripts/extended_layouts.py', 'references/extended-pages.md',
     'assets/dual-scholar.json', 'assets/dual-academic.json', 'scripts/reports.py',
-    *[f'assets/reports/{key}.{ext}' for key in REPORTS for ext in ('json','jpg')],
+    *[f'assets/{name}.{ext}' for name in REPORT_FILES for ext in ('json','jpg')],
     'assets/reports/media/long.png',
     *[f'assets/reports/media/talent-{name}.jpg' for name in (
         '03-10','03-3','04-111','04-120','04-70','06-91','07-25','07-26','07-32',
@@ -38,10 +41,11 @@ FILES = [
 
 def _samples():
     files = {}
-    for name in ('dual-scholar','dual-academic',*('reports/'+k for k in REPORTS)):
+    samples = {'dual-scholar':'scholar', 'dual-academic':'academic', **REPORT_FILES}
+    for name,style in samples.items():
         item = ROOT/'assets'/(name+'.json')
         job = load_job(item)
-        if job_style(job) != ('academic' if name=='dual-academic' else 'scholar'):
+        if job_style(job) != style:
             raise ValueError('样稿风格与清单不符')
         for slide in job['slides']:
             for field in ('images','plots'):
@@ -88,7 +92,7 @@ def pack(out, template=None, *, public=False, styles=False, showcase=False):
         rel='assets/showcase/'+name
         path=ROOT/rel
         if not path.is_file() or path.resolve()!=path:
-            raise ValueError(f'缺少学者红例图或原始数据：{rel}')
+            raise ValueError(f'缺少样稿例图或原始数据：{rel}')
         extra[rel]=path
     for name in FILES:
         path = ROOT / name

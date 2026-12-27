@@ -1,6 +1,6 @@
-# 学者红怎样按场合组织汇报
+# 学者红和学术蓝怎样按场合组织汇报
 
-用户只说“用学者红做 PPT”时，先问一个问题，等对方回答后再定结构。
+用户只说明风格，没说汇报用途时，先问一个问题，等对方回答后再定结构。
 
 > 这次要做什么汇报？是组会文献汇报、开题或中期答辩、人才竞选，还是科研汇报？
 
@@ -42,13 +42,13 @@
 
 ## 每种场合都有可运行的整稿
 
-下列页数只适用于示例。使用学者红时，先看对应的预览图，再读清单中的正文和讲稿。用户的真实材料决定选页和篇幅。演讲者备注中的“资料与口径”不计入朗读时长。
+下列页数只适用于示例。先看指定风格的预览图，再读清单中的正文和讲稿。用户的真实材料决定选页和篇幅。演讲者备注中的“资料与口径”不计入朗读时长。
 
-| 用途 | 示例 | 本地资料 |
+| 用途 | 学者红 | 学术蓝 |
 | --- | --- | --- |
-| 组会文献汇报 | 自注意力如何处理长句，10 页 | [看图](../assets/reports/paper.jpg) · [清单](../assets/reports/paper.json) |
-| 开题或中期答辩 | 西向教室的外遮阳设计，11 页 | [看图](../assets/reports/defense.jpg) · [清单](../assets/reports/defense.json) |
-| 人才竞选 | 长江学者候选人模拟答辩，17 页 | [看图](../assets/reports/talent.jpg) · [清单](../assets/reports/talent.json) |
-| 科研汇报 | 西向卧室的热响应与夜间降温策略，12 页 | [看图](../assets/reports/research.jpg) · [清单](../assets/reports/research.json) |
+| 组会文献汇报 | [10 页预览](../assets/reports/paper.jpg) · [清单](../assets/reports/paper.json) | [10 页预览](../assets/reports/academic/paper.jpg) · [清单](../assets/reports/academic/paper.json) |
+| 开题或中期答辩 | [11 页预览](../assets/reports/defense.jpg) · [清单](../assets/reports/defense.json) | [11 页预览](../assets/reports/academic/defense.jpg) · [清单](../assets/reports/academic/defense.json) |
+| 人才竞选 | [17 页预览](../assets/reports/talent.jpg) · [清单](../assets/reports/talent.json) | [17 页预览](../assets/reports/academic/talent.jpg) · [清单](../assets/reports/academic/talent.json) |
+| 科研汇报 | [12 页预览](../assets/reports/research.jpg) · [清单](../assets/reports/research.json) | [15 页预览](../assets/reports/academic/research.jpg) · [清单](../assets/reports/academic/research.json) |
 
-开题与中期使用同一入口。开题可把阶段数据换成前期基础、可行性与预期检验。中期可直接对照计划和已完成工作。人才竞选使用原模板 P1–17 的五章结构，目录高亮页可按时间删减。正式竞选时，履历、分工、荣誉、证书、肖像和项目数据逐一改用候选人的真实材料。
+开题与中期使用同一入口。开题可把阶段数据换成前期基础、可行性与预期检验。中期可直接对照计划和已完成工作。学者红人才竞选使用原模板 P1–17 的五章结构。学术蓝对应五章，重复使用 P5 标示当前章节。目录高亮页可按时间删减。正式竞选时，履历、分工、荣誉、证书、肖像和项目数据逐一改用候选人的真实材料。

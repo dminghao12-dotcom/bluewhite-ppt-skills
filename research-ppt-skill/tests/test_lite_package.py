@@ -27,7 +27,7 @@ class LiteTests(unittest.TestCase):
             subprocess.run([sys.executable, "-B", "-c", VERIFY], cwd=root, env=env, check=True)
             result = subprocess.check_output([sys.executable, "-B", "scripts/check_install.py", "--full"],
                                              cwd=root, env=env, encoding="utf-8")
-            self.assertEqual(result.count("通过 "), 5)
+            self.assertEqual(result.count("通过 "), 8)
 
 
 VERIFY = """

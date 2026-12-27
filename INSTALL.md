@@ -8,17 +8,17 @@
 
 ### 1. 选择安装包
 
-科研汇报默认使用 v4.3.0 轻量包，包含两种风格、四份学者红整稿、配图、数据和逐页预览。需要高分辨率图片或重跑热平衡模型时选完整包。工作汇报使用独立安装包。下载到临时目录，解压前核对 SHA-256。
+科研汇报默认使用 v4.4.0 轻量包，包含学者红和学术蓝各四份整稿、配图、数据和逐页预览。需要高分辨率图片或重跑热平衡模型时选完整包。工作汇报使用独立安装包。下载到临时目录，解压前核对 SHA-256。
 
 | 安装包 | 技能目录 |
 | --- | --- |
-| [科研轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/research-ppt-skill-lite-v4.3.0.zip) | `research-ppt-skill` |
-| [科研完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.3.0/research-ppt-skill-v4.3.0.zip) | `research-ppt-skill` |
+| [科研轻量包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/research-ppt-skill-lite-v4.4.0.zip) | `research-ppt-skill` |
+| [科研完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.0/research-ppt-skill-v4.4.0.zip) | `research-ppt-skill` |
 | [工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip) | `blue-report-ppt` |
 
 ```text
-dc5829d9a9f9314020edb780452e576c140ea80615009308d9794f6c985cf6f3  research-ppt-skill-lite-v4.3.0.zip
-264a8f99b833ec3f44b6a8da28bf6372f574ebf6b1234e1bbb6ea314655ac1f9  research-ppt-skill-v4.3.0.zip
+440ae00c8d10ed3826234edb0cf03e6593610d195bdc3459caa585030be8cd65  research-ppt-skill-lite-v4.4.0.zip
+e4674250cc163de7a0a4c0ab52b1c773b47b96d37b4526f553b2960be67bb908  research-ppt-skill-v4.4.0.zip
 c22fa6891cabbb9e2104c6cfff8e165c7a27467663c9ea66bce5c6c4141b16d5  blue-report-ppt.zip
 ```
 
@@ -63,11 +63,12 @@ python -m pip install -r requirements.txt
 ```bash
 python scripts/blueprint.py styles
 python scripts/check_install.py
-python scripts/reports.py demo all -o out/学者红
-python scripts/finish.py assets/dual-academic.json -o out/学术蓝.pptx --notes --no-render
+python scripts/reports.py demo defense --style both -o out/同题答辩
 ```
 
-四份学者红整稿合计 50 页，每份附独立 Word 讲稿。把 `all` 换成 `paper`、`defense`、`talent` 或 `research` 可以只做其中一份。若已安装 LibreOffice 或带 pywin32 的 Windows PowerPoint，在 `demo` 命令末尾加 `--render`，还可输出 PDF。完整版和轻量版均能离线生成这四份报告。更换材料时用 [新建清单](research-ppt-skill/README.md#用自己的内容起稿)，不要直接把示例业绩和数据用于正式汇报。
+上面的命令用学者红和学术蓝各生成一份 11 页答辩稿。将 `defense` 换为 `paper`、`talent` 或 `research` 可以更换场合，换为 `all` 可生成两种风格的八份整稿。只要一套时，用 `--style 学者红` 或 `--style 学术蓝`。每份均附逐页 Word 讲稿。若已安装 LibreOffice 或带 pywin32 的 Windows PowerPoint，在 `demo` 命令末尾加 `--render` 可同时输出 PDF。两种安装包均可离线生成八份整稿。
+
+更换材料时用 [新建清单](research-ppt-skill/README.md#用自己的内容起稿)，不要直接把示例业绩和数据用于正式汇报。
 
 **工作汇报包**　用包里的模拟数据生成 12 页述职示例，检查页数、文件结构和模板文字残留。
 
