@@ -1,12 +1,38 @@
 # 安装 BlueWhite PPT Skills
 
-将仓库地址交给 Codex 或能操作本地文件并运行 Python 的助手，说明需要科研 PPT、工作汇报或两者。只安装所选技能。
+## 一句话安装科研 PPT 技能
+
+复制下面这句话发给 Codex，或其他能联网、读写文件和运行 Python 的智能体。智能体负责获取文件、安装依赖和自检。
 
 ```text
-请按 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 的 INSTALL.md 安装科研 PPT 技能，配好依赖，用学者红和学术蓝各做一份样稿。
+请按 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 里的 INSTALL.md 安装科研 PPT 技能并自检。
 ```
 
-如果已经下载 ZIP，找到内含 `SKILL.md`、`assets/` 和 `scripts/` 的 `research-ppt-skill` 文件夹。解压后保留它的完整结构。用 GitHub 的 **Code → Download ZIP** 下载整个仓库时，只需把其中的技能文件夹交给助手即可。用 Releases 下载时，制稿请选择下表中的技能包。`academic-reports` 和 `scholar-reports` 是成品示例。
+安装成功后，直接发材料和要求即可。例如「请用学者红把附件做成 10 分钟的组会汇报，附逐页讲稿。」
+
+<a name="工作汇报安装"></a>
+
+## 一句话安装工作汇报技能
+
+```text
+请按 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 里的 INSTALL.md 安装工作汇报技能并自检。
+```
+
+## 已有技能包
+
+如果手头已有科研技能 ZIP，把文件和下面这句话一起发给智能体即可。
+
+```text
+请解压这个 ZIP，按 SKILL.md 安装并自检。
+```
+
+## 给智能体的安装步骤
+
+只安装用户指定的技能。科研 PPT 默认同时包含学者红和学术蓝。用户指定安装整套仓库时，同时安装科研 PPT 和工作汇报两个技能。使用当前环境的技能目录，按下列步骤完成安装并报告自检结果。
+
+- **通过仓库安装**　由智能体自行获取下方对应的发布文件，先核对校验值，再解压。用户无需另外下载或上传 ZIP。若发布附件无法获取而仓库可读，可从同版本仓库复制完整的技能文件夹，并按下文自检。
+- **通过本地包安装**　优先解压用户提供的技能包。如有多层目录，查找同时包含 `SKILL.md`、`requirements.txt`、`scripts/` 和 `assets/` 的对应技能目录。保持目录结构。若是仓库源码包，只取选中的技能文件夹。`academic-reports` 和 `scholar-reports` 是成品示例包。
+- **已有安装**　检查版本与路径。可复用时直接自检，保留本地改动。
 
 ### 1. 选择安装包
 
@@ -60,11 +86,16 @@ python -m pip install -r requirements.txt
 
 请按所选包和版本执行对应命令。`out/` 代表本次试跑用的输出目录。运行前先在技能目录外创建空目录，将命令中的 `out/` 替换为它的绝对路径。不要覆盖已有文件。
 
-**科研 PPT**　默认自检会试跑学者红与学术蓝。要保留样稿时，请为以下命令设置新的输出目录。
+**科研 PPT**　运行以下两条命令，确认学者红和学术蓝都能生成样稿。
 
 ```bash
 python scripts/blueprint.py styles
 python scripts/check_install.py
+```
+
+用户想保留样稿时，再选择新的输出目录运行以下命令。
+
+```bash
 python scripts/reports.py demo defense --style both -o out/同题答辩
 ```
 
@@ -108,6 +139,6 @@ python scripts/tpl.py check out/work.pptx --lib assets/library.pptx
 
 ### 7. 告知使用者如何开始
 
-分别说明安装位置、Python 环境和试跑结果，给出示例文件位置。区分结构检查与渲染检查。下一条消息可以直接发「用学者红把附件做成 10 分钟的答辩 PPT，附逐页讲稿」。如果技能列表没有刷新，再重启 Codex。
+说明安装位置、Python 环境和试跑结果。有保留的样稿时给出文件位置。区分结构检查与渲染检查。下一条消息可以直接发「用学者红把附件做成 10 分钟的答辩 PPT，附逐页讲稿」。如果技能列表没有刷新，再重启 Codex。
 
 [科研包安装与排错](research-ppt-skill/INSTALL.md) · [工作汇报说明](blue-report-ppt/README.md)

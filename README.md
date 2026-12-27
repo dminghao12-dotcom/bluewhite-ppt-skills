@@ -7,15 +7,17 @@
 
 ## 快速开始
 
-把下面这句话发给 Codex 或能读写文件、运行 Python 的 Agent。
+**把下面这句话发给智能体，就能安装学者红和学术蓝。** 适用于 Codex 等能联网、读写文件和运行 Python 的智能体。
 
 ```text
-请按 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 的 INSTALL.md 安装科研 PPT 技能，配好依赖，用学者红和学术蓝各做一份样稿。
+请按 https://github.com/dminghao12-dotcom/bluewhite-ppt-skills 里的 INSTALL.md 安装科研 PPT 技能并自检。
 ```
 
-**[下载科研制稿技能 ZIP（推荐）](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/research-ppt-skill-lite-v4.4.2.zip)** · [高清素材完整包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v4.4.2/research-ppt-skill-v4.4.2.zip) · [安装说明](INSTALL.md) · [工作汇报包](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/releases/download/v3.3.2/blue-report-ppt.zip)
+智能体会自动获取安装文件、配置依赖并自检。装好后发来材料和要求，比如「用学术蓝做一份 10 分钟的中期答辩 PPT，附逐页讲稿。」
 
-已经下载 ZIP？把整个包和你的材料交给 Agent，告诉它「解压后读 SKILL.md，按原模板帮我做一份 10 分钟的中期答辩，附逐页讲稿」。两种制稿包都能生成下面八份样稿。
+觉得好用，欢迎点一下右上角的 **Star**。遇到问题或想加新版式，可以[提 Issue](https://github.com/dminghao12-dotcom/bluewhite-ppt-skills/issues)。
+
+[安装与排错](INSTALL.md) · [工作汇报安装说明](INSTALL.md#工作汇报安装)
 
 ## 科研汇报
 
